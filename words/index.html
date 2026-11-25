@@ -234,6 +234,46 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .sentslots .ph { min-width: 64px; height: 48px; border-radius: 10px; border: 3px dashed var(--panel-edge); } .sentslots .done { font-family: var(--display); font-size: clamp(20px, 6vw, 28px); font-weight: 600; padding: 8px 12px; background: var(--tile); border-radius: 10px; animation: bounce .4s; }
 .worldbadge { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); border-radius: 999px; padding: 4px 10px; font-size: 14px; font-weight: 800; color: var(--muted); }
 .pop { animation: pop .4s; } @keyframes pop { 50% { transform: scale(1.15);} }
+/* block world (Luca): pixel blocks are drawn at boot (see TEX), so every .b-<type> class gets its texture from a generated style rule */
+.blk { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; background-size: 100% 100%; image-rendering: pixelated; border-radius: 2px; flex: none; }
+.mine { display: flex; align-items: center; gap: 14px; background: linear-gradient(#3b342e, #262019); border-radius: 10px; padding: 10px 14px; margin-top: 10px; min-height: 112px; }
+.mine[hidden] { display: none; } [data-kid="luca"] .progress { display: none; }
+.mface { display: flex; align-items: flex-end; gap: 6px; position: relative; flex: none; }
+.miner { position: relative; width: 60px; height: 75px; display: block; flex: none; }
+.miner img { image-rendering: pixelated; display: block; } .miner > img:first-child { width: 100%; height: 100%; }
+.miner .pk { position: absolute; left: 44px; top: 2px; width: 44px; height: 44px; transform-origin: 15% 85%; z-index: 2; pointer-events: none; }
+.miner.swing .pk { animation: swing .22s; } @keyframes swing { 0% { transform: rotate(-55deg);} 60% { transform: rotate(40deg);} 100% { transform: none;} }
+.blk.big { width: 88px; height: 88px; border: 0; padding: 0; cursor: pointer; position: relative; border-radius: 4px; box-shadow: inset 0 -7px 0 rgba(0,0,0,.25), inset 0 5px 0 rgba(255,255,255,.14); }
+#mblock { filter: brightness(.62); } #mblock.ready { filter: none; animation: glow .9s infinite; } #mblock.dud { filter: grayscale(1) brightness(.5); } #mblock.broken { visibility: hidden; animation: none; }
+@keyframes glow { 50% { box-shadow: 0 0 0 4px #ffe56a, 0 0 20px 8px rgba(255,229,106,.6); transform: scale(1.05);} }
+#mblock[data-crack]::after { content: ""; position: absolute; inset: 0; background-size: 100% 100%; image-rendering: pixelated; }
+.taphand { display: none; position: absolute; right: 12px; bottom: -8px; font-size: 34px; line-height: 1; pointer-events: none; animation: taphand .6s infinite; z-index: 3; } .mine.go .taphand { display: block; }
+@keyframes taphand { 50% { transform: translateY(-8px);} }
+.mqueue { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; align-items: center; font-size: 24px; min-width: 0; } .mqueue .b-chest { font-size: 30px; }
+.mhaul, .invline { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-family: var(--display); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.mhaul { color: #fff; justify-content: flex-end; max-width: 38%; } .invline { flex-basis: 100%; color: var(--fg); font-size: 16px; }
+.bit { position: fixed; width: 14px; height: 14px; z-index: 9; pointer-events: none; animation: bit .55s ease-out forwards; } @keyframes bit { to { transform: translate(var(--dx), calc(var(--dy) + 70px)) rotate(200deg); opacity: 0;} }
+.fly .blk { width: 26px; height: 26px; }
+.chestbtn { width: 128px; height: 128px; border: 0; padding: 0; cursor: pointer; background-size: 100% 100%; image-rendering: pixelated; animation: glow .9s infinite; border-radius: 6px; } .chestbtn.open { animation: bounce .45s; filter: brightness(1.15); cursor: default; }
+.haul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; font-family: var(--display); font-size: 24px; font-weight: 700; margin-top: 12px; } .haul .blk { width: 34px; height: 34px; }
+.wwrap { position: relative; container-type: inline-size; border-radius: 8px; overflow: hidden; background: linear-gradient(#7cc4ff, #d8f1ff 62%); margin: 10px 0; flex-basis: 100%; }
+.wwrap::before { content: "☀️"; position: absolute; right: 3%; top: 3%; font-size: 7cqw; line-height: 1; }
+.wwrap.night { background: radial-gradient(circle at 12% 18%, #fff 0 1px, #0000 2px), radial-gradient(circle at 38% 9%, #fff 0 1px, #0000 2px), radial-gradient(circle at 61% 24%, #fff 0 1px, #0000 2px), radial-gradient(circle at 78% 40%, #fff 0 1px, #0000 2px), radial-gradient(circle at 25% 42%, #fff 0 1px, #0000 2px), linear-gradient(#0a0f2c, #2c3672 62%); } .wwrap.night::before { content: "🌙"; }
+.wgrid { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); position: relative; }
+.wgrid i { aspect-ratio: 1; background-size: 100% 100%; image-rendering: pixelated; cursor: pointer; } .wgrid i:hover { outline: 2px solid rgba(255,255,255,.7); outline-offset: -2px; }
+.night .wgrid i { filter: brightness(.58); } .night .wgrid i.b-torch { filter: none; box-shadow: 0 0 6cqw 4cqw rgba(255,212,90,.3); position: relative; z-index: 1; }
+.wmobs { position: absolute; inset: 0; pointer-events: none; } .wmobs > * { position: absolute; width: calc(100% / 14); height: 10%; display: grid; place-items: center; font-size: 5.2cqw; line-height: 1; transition: left .8s linear, top .3s; } .wmobs img { image-rendering: pixelated; object-fit: contain; z-index: 2; }
+.wwrap.mini { cursor: pointer; } .wwrap.mini .wgrid i { cursor: pointer; }
+.hotbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; background: #3a342f; padding: 8px; border-radius: 8px; min-height: 76px; align-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+.hslot { border: 3px solid #6b635b; background: #544c45; border-radius: 6px; padding: 6px 8px 2px; cursor: pointer; color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; display: grid; justify-items: center; min-width: 54px; font-variant-numeric: tabular-nums; }
+.hslot .blk { width: 34px; height: 34px; } .hslot.sel { border-color: #fff; background: #7d7268; transform: translateY(-3px); }
+.ocard { background: #d9b98a; border: 3px solid #7a4e22; border-radius: 8px; padding: 10px 12px; color: #3a2510; font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ocard .num { font-family: var(--display); font-size: 44px; line-height: 1; } .ocard > .blk { width: 38px; height: 38px; }
+.oslots { display: flex; gap: 4px; flex-wrap: wrap; } .oslots i { width: 28px; height: 28px; border: 2px dashed #7a4e22; border-radius: 4px; background-size: 100% 100%; image-rendering: pixelated; } .oslots i.on { border-style: solid; } .oslots i.hit { animation: bounce .4s; }
+.ocard .speak { margin: 0 0 0 auto; width: auto; display: inline-flex; padding: 6px 12px; border-width: 2px; } .ocard .speak svg { width: 26px; height: 26px; }
+.recipe { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; border: 0; border-radius: 6px; background: var(--soft); border-bottom: 4px solid var(--panel-edge); padding: 10px 12px; margin-top: 8px; cursor: pointer; font-family: var(--body); font-weight: 800; font-size: 15px; color: var(--fg); text-align: left; }
+.recipe.no { opacity: .6; } .recipe .blk, .recipe img { width: 30px; height: 30px; image-rendering: pixelated; } .recipe .arrow { font-family: var(--display); font-size: 22px; padding: 0 4px; } .recipe .nm { margin-left: auto; text-align: right; } .recipe small { display: block; color: var(--muted); font-size: 13px; }
+@media (max-width: 420px) { .blk.big { width: 68px; height: 68px; } .miner { width: 48px; height: 60px; } .miner .pk { left: 35px; width: 36px; height: 36px; } .mhaul { display: none; } }
 </style>
 
 <div class="wrap">
@@ -265,7 +305,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
       <div class="rooms" id="mathRooms"></div>
     </div>
     <div class="panel" style="margin-top:16px">
-      <div class="row between"><h2 id="shelfTitle"></h2><button class="btn small" id="shopBtn"></button></div>
+      <div class="row between"><h2 id="shelfTitle"></h2><span class="row"><button class="btn mint small" id="worldBtn" hidden>🧱 Build</button><button class="btn small" id="shopBtn"></button></span></div>
       <div class="shelf" id="shelf"></div>
     </div>
     <div class="panel" style="margin-top:16px">
@@ -282,6 +322,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
         <span class="sub" id="counter"></span>
       </div>
       <div class="progress"><i id="bar"></i></div>
+      <div class="mine" id="mine" hidden></div>
       <div id="stage"></div>
       <div class="feedback" id="feedback"></div>
       <div class="row" style="justify-content:center;margin-top:6px" id="actions"></div>
@@ -294,6 +335,18 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
       <p class="hint" id="shopHint"></p>
       <div class="grid" id="itemGrid"></div>
       <div class="feedback" id="shopMsg"></div>
+    </div>
+  </section>
+
+  <section id="world" hidden>
+    <div class="panel">
+      <div class="row between"><button class="btn ghost small" id="worldBack">← Back</button><span class="badge" id="worldBadge"></span><button class="btn ghost small" id="dayBtn" aria-label="Day or night">🌙</button></div>
+      <div class="ocard" id="orderBox"></div>
+      <div class="wwrap" id="wwrap"><div class="wgrid" id="wgrid"></div><div class="wmobs" id="wmobs"></div></div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="feedback" id="worldMsg" style="min-height:34px;font-size:18px"></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost small" id="craftBtn">⚒️ Crafting table</button><button class="btn small" id="mineBtn">⛏️ Go mining</button></div>
+      <div id="craftPanel" hidden></div>
     </div>
   </section>
 
@@ -356,10 +409,10 @@ const PROFILES = {
     ],
   },
   luca: {
-    name: "Luca", face: "⛏️", tagline: "Minecraft World · sight words", worldTitle: `Luca's <span>Minecraft</span> World`,
+    name: "Luca", face: "⛏️", tagline: "Minecraft World · sight words", worldTitle: `Luca's <span>Minecraft</span> World`, mine: true,
     label: "Pre-K sight words · Set 1 + bonus",
     coin: "💎", coinName: "emeralds", mission: 30, shelfTitle: "My world", shopName: "Villager trades", shopHint: "Trade emeralds for blocks, tools and mobs to build your world.",
-    roomsHint: "Every quest uses sight words. Three in a row moves you up a level, and higher levels pay more emeralds.",
+    roomsHint: "Every right answer lets you mine a block. Keep the blocks to build your world. Three in a row moves you up a level.",
     titles: ["Miner", "Crafter", "Builder", "Knight", "Master Builder"],
     rooms: [
       { id: "signs",  icon: "🪧", name: "Chest Signs",    blurb: "Read the sign, open the right chest" },
@@ -429,7 +482,8 @@ function speak(text, rate) {
 const AUDIO_BASE = "audio/";
 const PHRASES = ["Yes!", "Nailed it!", "Super!", "You got it!", "Wow!", "Great job!", "Match!", "Try again.", "Not that one.", "Almost.", "Which word is missing?", "Find the word", "Level up!", "Perfect round!", "Great practice!", "Hello! Can you hear me? Sound is working.",
   "Read the sign. Which picture matches?", "Craft the word. Tap the letter blocks in order.", "A creeper blew a letter off the sign. Which one goes back?", "Read the villager's sign out loud, then tap it.", "Which word is spelled wrong? Tap it.", "Now type it the right way.", "Which spelling is right?", "Write the missing word.", "Spell it with the magnets.", "Mission complete!", "Which sign says", "Sort the loot. Which chest does it go in?", "Minecart dash! Tap the cart that says", "Oh no, the cart got away! Try again.", "Build the sentence. Tap the words in order.", "The word is",
-  "How many? Count them, then tap the number.", "Which chest has more? Tap it.", "Which chest has fewer? Tap it.", "Put them together. How many in all?", "A creeper blew some up! How many are left?", "Tap the number you hear.", "What number comes next?", "Which number is missing?", "Which number is bigger? Tap it.", "Count with me.", "plus", "take away", "equals what?", "The answer is", "Which number is smaller? Tap it."];
+  "How many? Count them, then tap the number.", "Which chest has more? Tap it.", "Which chest has fewer? Tap it.", "Put them together. How many in all?", "A creeper blew some up! How many are left?", "Tap the number you hear.", "What number comes next?", "Which number is missing?", "Which number is bigger? Tap it.", "Count with me.", "plus", "take away", "equals what?", "The answer is", "Which number is smaller? Tap it.",
+  "Build order! Count the blocks as you place them. Place", "Order complete!", "You crafted it!", "Go mining to get more blocks.", "Tap the treasure chest!"];
 const clipCache = {}; let playingClip = null; let clipsWork = null;
 function clip(k) { if (!clipCache[k]) { const a = new Audio(AUDIO_BASE + encodeURIComponent(k) + ".mp4"); a.preload = "auto"; clipCache[k] = a; } return clipCache[k]; }
 function allWords() { let out = []; for (const pr of Object.values(PROFILES)) out = out.concat(pr.words || [], pr.bonus || []); return out; }
@@ -487,7 +541,7 @@ function renderPick() {
 }
 $("#kids").onclick = (e) => { const b = e.target.closest(".kid"); if (b) pickKid(b.dataset.kid); };
 $("#switchBtn").onclick = () => { try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); };
-function show(id) { for (const s of ["pick", "lobby", "play", "shop", "grown"]) $("#" + s).hidden = s !== id; }
+function show(id) { for (const s of ["pick", "lobby", "play", "shop", "grown", "world"]) $("#" + s).hidden = s !== id; }
 function pickKid(id) {
   kidId = id; kid = PROFILES[id]; WORDS = kid.words; S = loadState(id);
   if (S.day !== today) { S.day = today; S.dayCoins = 0; S.missionDone = false; save(); }
@@ -511,7 +565,8 @@ function renderLobby() {
       + `<button class="room all" data-room="mathall"><span class="icon">🧮</span><b>Math shift</b><small>A mix of every math job</small><span class="lvl">Best for a quick 10 minutes</span></button>`; }
   $("#shelfTitle").textContent = kid.shelfTitle; $("#shopBtn").textContent = kid.shopName;
   const worlds = (S.worlds || []).map((n, i) => `<span class="worldbadge">🏆 World ${i + 1}: ${n} items</span>`).join(" ");
-  $("#shelf").innerHTML = worlds + (S.owned.length ? S.owned.map(em => { const it = kid.shop.find(x => x[0] === em); return `<span title="${it ? it[1] : ""}">${em}</span>`; }).join("") : `<span class="empty">Nothing here yet. Earn ${kid.coinName} and visit the ${kid.shopName.toLowerCase()}!</span>`);
+  $("#worldBtn").hidden = !kid.mine;
+  $("#shelf").innerHTML = (kid.mine ? miniWorld() : "") + worlds + (S.owned.length ? S.owned.map(em => { const it = kid.shop.find(x => x[0] === em); return `<span title="${it ? it[1] : ""}">${em}</span>`; }).join("") : `<span class="empty">Nothing here yet. Earn ${kid.coinName} and visit the ${kid.shopName.toLowerCase()}!</span>`);
   $("#wordsTitle").textContent = `Word list (${WORDS.length}${kid.bonus ? " + " + kid.bonus.length + " bonus" : ""})`;
   $("#wordGrid").innerHTML = WORDS.map((it, i) => `<button class="word" data-list="main" data-i="${i}">${it.w}</button>`).join("");
   if (kid.bonus) { const unlocked = kid.rooms.some(r => lv(r.id).level >= 3); $("#bonusWrap").hidden = false; $("#bonusTitle").textContent = unlocked ? "Bonus words (in play)" : "Bonus words unlock at Level 3 in any job"; $("#bonusGrid").innerHTML = kid.bonus.map((it, i) => `<button class="word ${unlocked ? "" : "locked"}" data-list="bonus" data-i="${i}">${it.w}</button>`).join(""); }
@@ -528,7 +583,8 @@ const RENDER = { feed: renderMath, store: renderMath, frac: renderMath, place: r
 const NOLEVEL = { lab: true };
 const roomInfo = (id) => kid.rooms.concat(kid.mathRooms || []).find(x => x.id === id);
 const isStretch = () => !!(cur && cur.p && cur.p.stretch);
-function startRoom(r) { roomSel = r; idx = 0; roundCoins = 0; total = r === "all" ? 10 : 8; show("play"); nextProblem(); }
+let probTok = 0;
+function startRoom(r) { roomSel = r; idx = 0; roundCoins = 0; total = r === "all" ? 10 : 8; show("play"); if (kid.mine) mineStart(); else $("#mine").hidden = true; nextProblem(); }
 function setFeedback(kind, html) { feedback.className = "feedback " + (kind || ""); feedback.innerHTML = html || ""; }
 function level() { return NOLEVEL[room] ? 1 : lv(room).level; }
 function updateBadge() { const r = roomInfo(room); const L = lv(room); $("#roomBadge").innerHTML = `${r.icon} ${r.name}${NOLEVEL[room] ? "" : ` · Level ${L.level} <span class="dots">${[0, 1, 2].map(i => `<i class="${i < L.streak ? "on" : ""}"></i>`).join("")}</span>`}`; }
@@ -538,6 +594,7 @@ function nextProblem() {
   const pool = poolFor(L); cur = null; firstTry = true; locked = false; strikes = 0; maxStrikes = 2;
   updateBadge(); setFeedback("", ""); actions.innerHTML = ""; stage.classList.remove("shake");
   $("#counter").textContent = `${idx + 1} of ${total}`; $("#bar").style.width = (idx / total * 100) + "%";
+  probTok++; if (kid.mine) renderMine();
   RENDER[room](pool, L);
 }
 /* A wrong tap. The first one costs the bonus; the second ends the word with no pay, so clicking through every option never works. Returns true when the word is over. */
@@ -548,7 +605,7 @@ function miss() {
   return false;
 }
 function fail() {
-  locked = true; finalWrong(); const w = cur && cur.w;
+  locked = true; finalWrong(); const w = cur && cur.w; if (kid.mine) mineDud();
   stage.querySelectorAll(".hidden-word").forEach(m => m.classList.remove("hidden-word"));
   if (cur && cur.math) { const p = cur.p; stage.querySelectorAll(".choice").forEach(b => { if (b.dataset.v === String(p.ans)) b.classList.add("win"); }); const h = $("#hint"); if (h) { h.hidden = false; h.innerHTML = `<b>Hint.</b> ${p.hint}`; }
     const shown = p.choices ? p.choices.find(c => c.v === String(p.ans)).h : fmt(p.ans); setFeedback("bad", `Let's look together.<div class="fix">${shown}</div>${small(p.work)}`); if (p.say && /^\d+$/.test(String(p.ans))) say(["p_45", "n_" + p.ans]); }
@@ -567,17 +624,19 @@ function finalWrong() { const L = lv(room); L.attempts++; if (!isStretch()) L.mi
 function correct(word, extra) {
   locked = true; const L = lv(room); L.attempts++; L.correct++; if (word) S.mastered[word] = true; if (firstTry) noteHit(word);
   const pay = level() + (isStretch() ? 1 : 0), earned = firstTry ? pay * 2 : pay; roundCoins += earned; addCoins(earned);
+  const drop = kid.mine ? mineDrop() : null, tok = probTok;
   let leveled = false;
   if (firstTry) { L.streak++; L.misses = Math.max(0, L.misses - 1); if (!NOLEVEL[room] && L.streak >= 3 && L.level < MAX_LEVEL) { L.level++; L.best = Math.max(L.best, L.level); L.streak = 0; leveled = true; } } else L.streak = 0;
   const missionJustDone = !S.missionDone && S.dayCoins >= kid.mission; if (missionJustDone) { S.missionDone = true; addCoins(10); }
   save(); updateBadge();
   const txt = praise(); say(word ? ["p_" + lastPraise, "w_" + word] : ["p_" + lastPraise]);
-  setFeedback("good", `${txt} +${earned} ${kid.coin}${extra ? small(extra) : ""}`); flyCoins(earned);
+  setFeedback("good", `${txt} +${earned} ${kid.coin}${drop ? ` +${drop.n} ${blk(drop.t)}` : ""}${extra ? small(extra) : ""}`); flyCoins(earned);
   $("#bar").style.width = ((idx + 1) / total * 100) + "%"; idx++;
   actions.innerHTML = `<button class="btn" id="nextBtn">Next →</button>`;
   $("#nextBtn").onclick = () => leveled ? showLevelUp() : missionJustDone ? showMission() : nextProblem(); $("#nextBtn").focus();
   if (leveled || missionJustDone) confetti();
-  if (!leveled && !missionJustDone && kid.bonus) setTimeout(() => { if ($("#nextBtn")) $("#nextBtn").click(); }, 1800); /* Luca: auto-advance */
+  const auto = () => { if (!leveled && !missionJustDone && tok === probTok && $("#nextBtn")) $("#nextBtn").click(); }; /* Luca: auto-advance, once his block is mined */
+  if (kid.mine) mineReady(drop, () => setTimeout(auto, 1100)); else if (kid.bonus) setTimeout(auto, 1800);
 }
 function wrongFinal(word, guessHtml, explain) {
   locked = true; miss(); finalWrong(); stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
@@ -590,6 +649,7 @@ function showLevelUp() { const L = lv(room), r = roomInfo(room); stage.innerHTML
 function showMission() { stage.innerHTML = `<div class="levelup"><div class="e">${kid.face}🎉</div><div class="t">Mission complete!</div><p>You earned ${kid.mission} ${kid.coinName} today.<br>Bonus: +10 ${kid.coin}</p></div>`; setFeedback("", ""); say(["p_25"]); actions.innerHTML = `<button class="btn ghost" id="shopGo">${kid.shopName}</button><button class="btn mint" id="nextBtn">Keep going →</button>`; $("#nextBtn").onclick = nextProblem; $("#shopGo").onclick = renderShop; }
 function finish() {
   $("#bar").style.width = "100%"; $("#counter").textContent = "Done!";
+  if (kid.mine) return mineFinish();
   stage.innerHTML = `<div class="levelup"><div class="e">🏆</div><div class="t">Shift complete!</div><p>You earned <b>${roundCoins} ${kid.coin}</b> this shift.</p></div>`;
   setFeedback("", ""); say(["p_13"]); confetti(80);
   actions.innerHTML = `<button class="btn ghost" id="homeBtn">Back</button><button class="btn mint" id="againBtn">Another shift</button>`; $("#homeBtn").onclick = renderLobby; $("#againBtn").onclick = () => startRoom(roomSel);
@@ -1021,6 +1081,181 @@ function renderSentence(pool, L) {
     else { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); if (miss()) return; say([sKey(item)]); setFeedback("bad", `Not that word yet. Listen for the word that comes after <b>${pos ? words[pos - 1] : "the start"}</b>.`); } };
 }
 
+/* ---------- Luca: block world ----------
+   The game loop around the quests. Every problem in a shift is a block in the mine: a right answer lights the block up and he
+   smashes it with three taps (it mines itself after 4s), which drops blocks into his inventory (`S.inv`). A word that ends wrong
+   crumbles to gravel and drops nothing, so the only way to get blocks is to read and count. A treasure chest closes the shift.
+   Blocks are spent in the world (`S.world`, a 14x10 grid stored as one character per cell): tap sky to place, tap a block to dig it back.
+   The crafting table turns blocks into pickaxes (`S.pick` 0-5; a better one finds rarer ore and more blocks per answer) and building blocks.
+   Build orders are the counting practice inside the sandbox: "place 6 stone" counts out loud as each block goes down and pays emeralds.
+   Animals and mobs bought from the villager walk around the world. Art is drawn here pixel by pixel (TEX), no image files. */
+const MATS = { dirt: { n: "Dirt" }, wood: { n: "Wood" }, sand: { n: "Sand" }, stone: { n: "Stone" }, coal: { n: "Coal" }, iron: { n: "Iron" }, gold: { n: "Gold" }, gem: { n: "Crystal" }, plank: { n: "Planks" }, brick: { n: "Bricks" }, glass: { n: "Glass" }, torch: { n: "Torches" }, leaf: { n: "Leaves" }, grass: { n: "Grass" }, bedrock: { n: "Bedrock" }, gravel: { n: "Gravel" }, chest: { n: "Chest" } };
+const INV_ORDER = ["dirt", "wood", "plank", "stone", "brick", "sand", "glass", "coal", "torch", "iron", "gold", "gem", "leaf"];
+const MINE_TIERS = [["dirt", "wood", "sand"], ["stone", "coal"], ["iron"], ["gold"], ["gem"]]; /* what each pickaxe tier adds to the mine */
+const PICKS = [{ n: "Bare hands" }, { n: "Wooden pickaxe", need: { wood: 3 }, finds: "stone and coal" }, { n: "Stone pickaxe", need: { stone: 3, wood: 2 }, finds: "iron" }, { n: "Iron pickaxe", need: { iron: 3, wood: 2 }, finds: "gold" }, { n: "Gold pickaxe", need: { gold: 3, wood: 2 }, finds: "crystal" }, { n: "Crystal pickaxe", need: { gem: 3, wood: 2 }, finds: "extra blocks" }];
+const RECIPES = [{ out: "plank", n: 2, need: { wood: 1 } }, { out: "torch", n: 2, need: { wood: 1, coal: 1 } }, { out: "brick", n: 2, need: { stone: 1, dirt: 1 } }, { out: "glass", n: 2, need: { sand: 1, coal: 1 } }];
+const WALKERS = ["🐔", "🐷", "🐑", "🐄", "🐺", "🐱", "🐴", "🐝", "🧟", "💀", "🕷️", "🟢", "🟪", "🐢", "🦊", "🐼", "🦙", "🐬", "🧙", "👻", "🐉"];
+const WW = 14, WH = 10;
+const CODE = { g: "grass", d: "dirt", w: "wood", s: "stone", a: "sand", c: "coal", i: "iron", o: "gold", m: "gem", p: "plank", b: "brick", l: "glass", t: "torch", f: "leaf", x: "bedrock" };
+const CHAR = Object.fromEntries(Object.entries(CODE).map(([c, t]) => [t, c]));
+const TEX = {};
+(function drawTextures() {
+  const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const canvas = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); fn((x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); }); return c.toDataURL(); };
+  const noise = (cols, seed, extra) => canvas(8, 8, px => { const r = seeded(seed); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) px(x, y, cols[Math.floor(r() * cols.length)]); if (extra) extra(px, r); });
+  const sprite = (rows, pal) => canvas(rows[0].length, rows.length, px => rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) px(x, y, pal[ch]); })));
+  const STONE = ["#8d8d8d", "#7f7f7f", "#999999", "#858585"], DIRT = ["#8a5a33", "#7a4e2b", "#9a6a3f", "#6e4424"];
+  const ore = (cols, seed) => noise(STONE, seed, px => [[1, 1], [2, 1], [5, 2], [5, 3], [6, 3], [2, 5], [3, 5], [3, 6], [6, 6]].forEach(([x, y], i) => px(x, y, cols[i % 2])));
+  TEX.dirt = noise(DIRT, 11); TEX.stone = noise(STONE, 23); TEX.sand = noise(["#e6d59a", "#dcc988", "#efdfa8"], 31); TEX.leaf = noise(["#3f8f2f", "#4fa33a", "#2f7a25", "#5bb445"], 41);
+  TEX.bedrock = noise(["#3a3a3a", "#2a2a2a", "#4a4a4a", "#1f1f1f"], 53); TEX.gravel = noise(["#8a8580", "#6f6a66", "#a09a94", "#5c5855"], 61);
+  TEX.grass = noise(DIRT, 11, (px, r) => { const G = ["#5fae3a", "#4f9a2f", "#6fbe46"]; for (let x = 0; x < 8; x++) { px(x, 0, G[Math.floor(r() * 3)]); px(x, 1, G[Math.floor(r() * 3)]); if (r() < .45) px(x, 2, G[1]); } });
+  TEX.wood = canvas(8, 8, px => { const r = seeded(71), C = ["#6b4a2a", "#5a3d21", "#7a5632", "#6b4a2a", "#553a1f", "#7a5632", "#6b4a2a", "#5a3d21"]; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) px(x, y, r() < .12 ? "#4a321a" : C[x]); });
+  TEX.plank = noise(["#c49a5c", "#b98d50", "#cfa567"], 83, px => { for (let x = 0; x < 8; x++) { px(x, 3, "#8f6a38"); px(x, 7, "#8f6a38"); } px(2, 1, "#8f6a38"); px(6, 5, "#8f6a38"); });
+  TEX.brick = canvas(8, 8, px => { const r = seeded(97); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) px(x, y, y % 4 === 3 || x === (y < 4 ? 3 : 7) ? "#d9c9b8" : r() < .3 ? "#93392a" : "#a5472f"); });
+  TEX.coal = ore(["#2b2b2b", "#3a3a3a"], 23); TEX.iron = ore(["#d8af93", "#c99a7c"], 29); TEX.gold = ore(["#f6d73c", "#e2b91f"], 37); TEX.gem = ore(["#4de3e0", "#b4fbf9"], 43);
+  TEX.glass = canvas(8, 8, px => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) px(x, y, x === 0 || y === 0 || x === 7 || y === 7 ? "#cfeaff" : "rgba(200,235,255,.3)"); [[2, 1], [1, 2], [3, 2], [2, 3], [5, 5]].forEach(([x, y]) => px(x, y, "rgba(255,255,255,.85)")); });
+  TEX.torch = sprite(["........", "...yy...", "...oo...", "...ww...", "...ww...", "...ww...", "...ww...", "...ww..."], { y: "#ffe14d", o: "#ff8a1f", w: "#7a5632" });
+  TEX.chest = sprite(["dddddddd", "dccccccd", "dccccccd", "dddyyddd", "dccyyccd", "dccccccd", "dccccccd", "dddddddd"], { d: "#5b3a18", c: "#a8713f", y: "#f6d73c" });
+  TEX.miner = sprite(["...yyyyyy...", "..yyyyyyLL..", ".yyyyyyyyyy.", "..ssssssss..", "..sssksssk..", "..ssssssss..", "..sssmmmss..", "..rrrrrrrr..", ".srbrrrrbrs.", ".srbbbbbbrs.", ".s.bbbbbb.s.", "...bbbbbb...", "...bb..bb...", "...bb..bb...", "..ddd..ddd.."], { y: "#f2a81d", L: "#fff7c2", s: "#e9b98a", k: "#2b2b2b", m: "#b5654a", r: "#d6452f", b: "#2f62b8", d: "#3a2a1c" });
+  ["#b98d50", "#9a9a9a", "#e9e9e9", "#f6d73c", "#4de3e0"].forEach((h, i) => { TEX["pick" + (i + 1)] = sprite([".hhhhh..", "....hhh.", "....shh.", "...s..h.", "..s...h.", ".s......", "s.......", "........"], { h, s: "#7a5632" }); });
+  const CR = [[3, 0], [3, 1], [4, 2], [4, 3], [3, 4], [2, 5], [2, 6], [5, 3], [6, 4], [1, 2], [2, 2], [6, 5], [7, 6], [1, 7], [0, 3], [5, 1], [6, 0]];
+  const crack = (n) => canvas(8, 8, px => CR.slice(0, n).forEach(([x, y]) => px(x, y, "rgba(0,0,0,.6)")));
+  const st = document.createElement("style");
+  st.textContent = Object.keys(MATS).map(k => `.b-${k}{background-image:url(${TEX[k]})}`).join("") + [4, 11, 17].map((n, i) => `#mblock[data-crack="${i + 1}"]::after{background-image:url(${crack(n)})}`).join("");
+  document.head.appendChild(st);
+})();
+const blk = (t) => `<i class="blk b-${t}" title="${MATS[t].n}"></i>`;
+const inv = (t) => (S.inv && S.inv[t]) || 0;
+function addInv(t, n) { S.inv = S.inv || {}; S.inv[t] = inv(t) + n; if (S.inv[t] <= 0) delete S.inv[t]; }
+const invLine = (o) => INV_ORDER.filter(t => o[t]).map(t => `<span>${blk(t)} ${o[t]}</span>`).join("");
+/* sound effects are synthesized, so they work even where the recorded voice is still loading */
+let AC = null;
+function sfx(kind) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); const t = AC.currentTime;
+    const tone = (f0, f1, d, type, vol, at) => { const o = AC.createOscillator(), g = AC.createGain(), s = t + (at || 0); o.type = type; o.frequency.setValueAtTime(f0, s); o.frequency.exponentialRampToValueAtTime(f1, s + d); g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(.001, s + d); o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + d); };
+    const noise = (d, vol, freq) => { const n = Math.floor(AC.sampleRate * d), buf = AC.createBuffer(1, n, AC.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = buf; f.type = "lowpass"; f.frequency.value = freq; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(AC.destination); s.start(t); };
+    if (kind === "hit") { noise(.08, .45, 1800); tone(220, 110, .08, "square", .07); }
+    else if (kind === "break") { noise(.26, .55, 900); tone(160, 60, .2, "square", .09); }
+    else if (kind === "place") { tone(180, 120, .09, "square", .1); noise(.05, .3, 1200); }
+    else if (kind === "pick") tone(660, 990, .1, "sine", .1);
+    else if (kind === "craft") { tone(440, 660, .12, "triangle", .14); tone(660, 990, .16, "triangle", .14, .12); }
+    else if (kind === "no") tone(140, 100, .12, "sawtooth", .05);
+  } catch (e) {}
+}
+function burst(el, t) { const r = el.getBoundingClientRect(); for (let i = 0; i < 8; i++) { const p = document.createElement("i"); p.className = `blk bit b-${t}`; p.style.left = (r.left + r.width / 2 - 7) + "px"; p.style.top = (r.top + r.height / 2 - 7) + "px"; p.style.setProperty("--dx", rnd(-70, 70) + "px"); p.style.setProperty("--dy", rnd(-80, 20) + "px"); document.body.appendChild(p); setTimeout(() => p.remove(), 600); } }
+function flyTo(a, b, html) { const from = a.getBoundingClientRect(); let to = b.getBoundingClientRect(); if (!to.width) to = $("#purse").getBoundingClientRect(); const el = document.createElement("div"); el.className = "fly"; el.innerHTML = html; el.style.left = (from.left + from.width / 2 - 24) + "px"; el.style.top = from.top + "px"; el.style.setProperty("--dx", (to.left + to.width / 2 - from.left - from.width / 2) + "px"); el.style.setProperty("--dy", (to.top - from.top) + "px"); document.body.appendChild(el); setTimeout(() => el.remove(), 950); }
+const wiggle = (el) => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
+
+/* the mine: one block per problem */
+let mineSeq = [], mineHaul = {};
+function pickMat() { const tier = Math.min(S.pick || 0, MINE_TIERS.length - 1), opts = []; MINE_TIERS.slice(0, tier + 1).forEach((ts, i) => ts.forEach(t => opts.push([t, i === 0 ? (t === "wood" ? 4 : 2.5) : i === tier ? 4 : 2]))); let r = Math.random() * opts.reduce((a, o) => a + o[1], 0); for (const [t, w] of opts) { r -= w; if (r <= 0) return t; } return "dirt"; }
+function mineStart() { mineSeq = Array.from({ length: total }, pickMat); mineHaul = {}; }
+function renderHaul() { const h = $("#mhaul"); if (h) h.innerHTML = invLine(mineHaul); }
+function renderMine() {
+  const m = $("#mine"), t = mineSeq[idx] || "dirt", p = S.pick || 0; m.hidden = false; m.classList.remove("go");
+  m.innerHTML = `<div class="mface"><span class="miner" id="miner"><img src="${TEX.miner}" alt="">${p ? `<img class="pk" src="${TEX["pick" + p]}" alt="">` : ""}</span><button class="blk big b-${t}" id="mblock" aria-label="${MATS[t].n} block"></button><span class="taphand">👆</span></div><div class="mqueue">${mineSeq.slice(idx + 1).map(x => `<i class="blk b-${x}"></i>`).join("")}<i class="blk b-chest"></i></div><div class="mhaul" id="mhaul"></div>`;
+  renderHaul(); $("#mblock").onclick = () => { wiggle($("#mblock")); sfx("no"); }; /* not yet: answer first */
+}
+function mineDrop() { const t = mineSeq[idx] || "dirt", n = 1 + (firstTry ? 1 : 0) + Math.floor((S.pick || 0) / 2); addInv(t, n); mineHaul[t] = (mineHaul[t] || 0) + n; return { t, n }; }
+function mineDud() { const b = $("#mblock"); if (b) { b.className = "blk big b-gravel dud"; b.onclick = null; } sfx("no"); }
+function mineReady(drop, done) {
+  const b = $("#mblock"), m = $("#mine"); if (!b || m.hidden) return done();
+  let taps = 0, over = false; b.classList.remove("shake"); b.classList.add("ready"); m.classList.add("go");
+  const hit = () => { if (over) return; taps++; const mn = $("#miner"); if (mn) { mn.classList.remove("swing"); void mn.offsetWidth; mn.classList.add("swing"); }
+    if (taps < 3) { sfx("hit"); b.dataset.crack = taps; return; }
+    over = true; clearTimeout(wait); m.classList.remove("go"); sfx("break"); burst(b, drop.t); b.classList.add("broken"); flyTo(b, $("#mhaul"), `+${drop.n} ${blk(drop.t)}`); setTimeout(renderHaul, 600); done(); };
+  b.onclick = hit;
+  const wait = setTimeout(() => { const iv = setInterval(() => { if (over || !b.isConnected) return clearInterval(iv); hit(); }, 280); }, 4000);
+}
+function mineFinish() {
+  $("#mine").hidden = true; setFeedback("", ""); say(["p_13", "p_51"]); actions.innerHTML = "";
+  stage.innerHTML = `<div class="levelup"><div class="t">Shift complete!</div><p>You earned <b>${roundCoins} ${kid.coin}</b>. Tap the treasure chest!</p><button class="chestbtn b-chest" id="chest" aria-label="Treasure chest"></button><div class="haul" id="haul"></div></div>`;
+  let taps = 0;
+  $("#chest").onclick = () => { const c = $("#chest"); if (taps >= 3) return; taps++; if (taps < 3) { sfx("hit"); wiggle(c); return; }
+    c.classList.remove("shake"); c.classList.add("open"); sfx("break"); sfx("craft"); burst(c, "gold"); confetti(80);
+    for (let i = 0; i < 3; i++) { const t = pickMat(); addInv(t, 1); mineHaul[t] = (mineHaul[t] || 0) + 1; } save();
+    $("#haul").innerHTML = invLine(mineHaul);
+    actions.innerHTML = `<button class="btn ghost" id="homeBtn">Back</button><button class="btn ghost" id="againBtn">Mine again</button><button class="btn mint" id="buildBtn">🧱 Build</button>`; $("#homeBtn").onclick = renderLobby; $("#againBtn").onclick = () => startRoom(roomSel); $("#buildBtn").onclick = renderWorld; };
+}
+
+/* the world */
+function newWorld() {
+  const g = Array(WW * WH).fill("."), put = (x, y, c) => { g[y * WW + x] = c; };
+  for (let x = 0; x < WW; x++) { put(x, 6, x < 2 ? "a" : "g"); put(x, 7, "d"); put(x, 8, x % 5 === 2 ? "c" : "s"); put(x, 9, "x"); }
+  put(10, 5, "w"); put(10, 4, "w"); [[9, 3], [10, 3], [11, 3], [10, 2], [9, 4], [11, 4]].forEach(([x, y]) => put(x, y, "f"));
+  return g.join("");
+}
+function ensureWorld() { if (!S.world || S.world.length !== WW * WH) S.world = newWorld(); }
+const worldCells = () => S.world.split("").map((ch, i) => `<i class="b-${CODE[ch] || "air"}" data-i="${i}"></i>`).join("");
+function miniWorld() { ensureWorld(); const line = invLine(S.inv || {}); return `<div class="wwrap mini${S.night ? " night" : ""}" id="miniWorld" title="Build"><div class="wgrid">${worldCells()}</div></div><div class="invline">⛏️ ${PICKS[S.pick || 0].n}${line ? " · " + line : ""}</div>`; }
+let worldSel = null, mobs = [], mobTimer = null, minerX = 3;
+const surface = (x) => { for (let y = 0; y < WH; y++) { const ch = S.world[y * WW + x]; if (ch !== "." && ch !== "t") return y; } return WH; };
+function placeMobs() { const put = (el, x) => { if (!el) return; el.style.left = (x / WW * 100) + "%"; el.style.top = ((surface(x) - 1) / WH * 100) + "%"; }; put($("#wminer"), minerX); mobs.forEach((m, i) => put($(`#wmobs [data-m="${i}"]`), m.x)); }
+function setWorldMsg(kind, html) { const el = $("#worldMsg"); el.className = "feedback " + (kind || ""); el.innerHTML = html || ""; }
+function renderWorld() {
+  ensureWorld(); show("world"); stopAudio(); $("#coins").textContent = S.coins;
+  $("#worldBadge").textContent = "⛏️ " + PICKS[S.pick || 0].n; $("#wwrap").classList.toggle("night", !!S.night); $("#dayBtn").textContent = S.night ? "☀️" : "🌙";
+  $("#wgrid").innerHTML = worldCells();
+  mobs = S.owned.filter(e => WALKERS.includes(e)).slice(-10).map((e, i) => ({ e, x: (i * 5 + 1) % WW }));
+  $("#wmobs").innerHTML = `<img id="wminer" src="${TEX.miner}" alt="">` + mobs.map((m, i) => `<span data-m="${i}">${m.e}</span>`).join("");
+  placeMobs(); clearInterval(mobTimer); mobTimer = setInterval(() => { if ($("#world").hidden) return clearInterval(mobTimer); mobs.forEach(m => { if (Math.random() < .6) m.x = Math.max(0, Math.min(WW - 1, m.x + pick([-1, 1]))); }); placeMobs(); }, 2200);
+  $("#craftPanel").hidden = true; setWorldMsg(""); renderHotbar();
+  if (ensureOrder()) setTimeout(() => { if (!$("#world").hidden) sayOrder(); }, 400); renderOrder();
+}
+function renderHotbar() {
+  const have = INV_ORDER.filter(inv); if (!worldSel || !inv(worldSel)) worldSel = have[0] || null;
+  $("#hotbar").innerHTML = have.length ? have.map(t => `<button class="hslot ${t === worldSel ? "sel" : ""}" data-t="${t}" aria-label="${MATS[t].n}">${blk(t)}${inv(t)}</button>`).join("") : "No blocks yet. Go mining to get some!";
+}
+$("#hotbar").onclick = (e) => { const b = e.target.closest(".hslot"); if (!b) return; worldSel = b.dataset.t; sfx("pick"); renderHotbar(); };
+$("#wgrid").onclick = (e) => {
+  const c = e.target.closest("i"); if (!c) return; const i = +c.dataset.i, ch = S.world[i]; minerX = i % WW;
+  const set = (v) => { S.world = S.world.slice(0, i) + v + S.world.slice(i + 1); c.className = "b-" + (CODE[v] || "air"); };
+  if (ch === ".") {
+    if (!worldSel || !inv(worldSel)) worldSel = INV_ORDER.find(inv) || null;
+    if (!worldSel) { sfx("no"); setWorldMsg("bad", "No blocks yet. Go mining to get more!"); say(["p_50"]); placeMobs(); return; }
+    const t = worldSel; set(CHAR[t]); addInv(t, -1); sfx("place"); setWorldMsg(""); orderStep(t);
+  } else if (ch === "x") { sfx("no"); wiggle(c); placeMobs(); return; }
+  else { const t = CODE[ch] === "grass" ? "dirt" : CODE[ch]; burst(c, CODE[ch]); set("."); addInv(t, 1); sfx("break"); if (!worldSel) worldSel = t; }
+  save(); renderHotbar(); placeMobs();
+};
+/* build orders: place n of one block, counted out loud. n stays within what he can count in Count the Mobs (5, then 10) */
+function ensureOrder() {
+  const o = S.order; if (o && inv(o.t) >= o.n - o.k) return o;
+  const cap = lv("count").level >= 2 ? 10 : 5, opts = INV_ORDER.filter(t => inv(t) >= 2); if (!opts.length) { S.order = null; return null; }
+  const t = pick(opts); S.order = { t, n: rnd(2, Math.min(cap, inv(t))), k: 0 }; return S.order;
+}
+function sayOrder() { if (S.order) say(["p_47", "n_" + S.order.n]); }
+function renderOrder() {
+  const o = S.order, el = $("#orderBox");
+  el.innerHTML = o ? `<span>Build order: place</span><span class="num">${o.n}</span>${blk(o.t)}<span class="oslots">${Array.from({ length: o.n }, (_, i) => `<i class="${i < o.k ? "on b-" + o.t : ""}${i === o.k - 1 ? " hit" : ""}"></i>`).join("")}</span><button class="speak" id="orderSay" aria-label="Hear the order">${speakerSvg}</button>` : `<span>Mine some blocks and the villager will send a build order.</span>`;
+  if (o) $("#orderSay").onclick = sayOrder;
+}
+function orderStep(t) {
+  const o = S.order; if (!o || o.t !== t) return; o.k++;
+  if (o.k < o.n) { say(["n_" + o.k]); renderOrder(); return; }
+  const pay = Math.max(3, o.n); say(["n_" + o.k, "p_48"]); renderOrder(); S.order = null; addCoins(pay); confetti(60); setWorldMsg("good", `Order complete! +${pay} ${kid.coin}`);
+  setTimeout(() => { if ($("#world").hidden) return; if (ensureOrder()) { save(); sayOrder(); } renderOrder(); }, 3000);
+}
+/* crafting: every ingredient is drawn out one block at a time, so a recipe is a little "do I have enough?" count */
+function renderCraft() {
+  const p = S.pick || 0, next = PICKS[p + 1], can = (need) => Object.entries(need).every(([t, n]) => inv(t) >= n);
+  const row = (id, need, out, name, sub) => `<button class="recipe ${can(need) ? "" : "no"}" data-r="${id}">${Object.entries(need).map(([t, n]) => blk(t).repeat(n)).join(`<span class="arrow">+</span>`)}<span class="arrow">→</span>${out}<span class="nm">${name}<small>${sub}</small></span></button>`;
+  $("#craftPanel").innerHTML = `<h2 style="margin-top:16px">Crafting table</h2>` + (next ? row("pick", next.need, `<img src="${TEX["pick" + (p + 1)]}" alt="">`, next.n, `Finds ${next.finds}`) : `<p class="hint">You crafted the best pickaxe!</p>`) + RECIPES.map((r, i) => row(i, r.need, blk(r.out).repeat(r.n), MATS[r.out].n, `Makes ${r.n}`)).join("");
+}
+$("#craftPanel").onclick = (e) => {
+  const b = e.target.closest(".recipe"); if (!b) return; const isPick = b.dataset.r === "pick", r = isPick ? PICKS[(S.pick || 0) + 1] : RECIPES[+b.dataset.r];
+  const short = Object.entries(r.need).find(([t, n]) => inv(t) < n);
+  if (short) { sfx("no"); wiggle(b); setWorldMsg("bad", `You need ${short[1] - inv(short[0])} more ${blk(short[0])} ${MATS[short[0]].n.toLowerCase()}.`); return; }
+  for (const [t, n] of Object.entries(r.need)) addInv(t, -n);
+  if (isPick) { S.pick = (S.pick || 0) + 1; confetti(60); $("#worldBadge").textContent = "⛏️ " + r.n; } else addInv(r.out, r.n);
+  save(); sfx("craft"); say(["p_49"]); setWorldMsg("good", isPick ? `You crafted the ${r.n.toLowerCase()}!` : `You crafted ${r.n} ${blk(r.out)} ${MATS[r.out].n.toLowerCase()}!`);
+  renderCraft(); renderHotbar(); ensureOrder(); renderOrder();
+};
+$("#craftBtn").onclick = () => { const p = $("#craftPanel"); p.hidden = !p.hidden; if (!p.hidden) { renderCraft(); p.scrollIntoView({ behavior: "smooth", block: "nearest" }); } };
+$("#mineBtn").onclick = () => startRoom("all"); $("#worldBack").onclick = () => renderLobby(); $("#worldBtn").onclick = () => renderWorld();
+$("#dayBtn").onclick = () => { S.night = !S.night; save(); $("#wwrap").classList.toggle("night", S.night); $("#dayBtn").textContent = S.night ? "☀️" : "🌙"; };
+$("#shelf").addEventListener("click", (e) => { if (e.target.closest("#miniWorld")) renderWorld(); });
+
 /* ---------- shop ---------- */
 function renderShop() {
   show("shop"); $("#coins").textContent = S.coins; $("#shopBadge").textContent = kid.shopName; $("#shopHint").textContent = kid.shopHint;
@@ -1037,7 +1272,7 @@ $("#itemGrid").onclick = (e) => { const b = e.target.closest(".item"); if (!b) r
 /* ---------- grown-ups ---------- */
 let resetArmed = false;
 function renderGrown() {
-  show("grown"); $("#grownHint").textContent = kidId === "camila" ? "Spelling jobs practice this week's list a different way each: dictation, proofreading, letter order, and the week's phonics pattern. Rescue Math starts at 2nd grade (Level 1) and adapts per job: three first-try answers move up, two problems that end wrong move down. A first wrong answer opens a picture hint (array, place columns, fraction bars, number line); solving after the hint pays half and resets the streak. About 1 in 5 math problems is a stretch from the next level that never costs a level. Levels: 1 = 2nd grade, 2 = 3rd grade, 3 = solid 3rd grade, 4 = 4th grade." : "Each quest practices sight-word recognition a different way: word-to-meaning, letter order, letter identity, visual memory, sorting, speed recognition, sentence order, and reading aloud. Two wrong taps end a word with no pay, so guessing through every option never works. Three ZPD layers: per-quest levels, bonus words at level 3, and missed words returning more often. Minecraft Math is four tap-only number-sense quests (counting, more and fewer, putting together and taking away, number order) that start with numbers to 5 and climb to 20 on the same three-in-a-row rule; a first wrong answer shows the pictures numbered and counts them out loud.";
+  show("grown"); $("#grownHint").textContent = kidId === "camila" ? "Spelling jobs practice this week's list a different way each: dictation, proofreading, letter order, and the week's phonics pattern. Rescue Math starts at 2nd grade (Level 1) and adapts per job: three first-try answers move up, two problems that end wrong move down. A first wrong answer opens a picture hint (array, place columns, fraction bars, number line); solving after the hint pays half and resets the streak. About 1 in 5 math problems is a stretch from the next level that never costs a level. Levels: 1 = 2nd grade, 2 = 3rd grade, 3 = solid 3rd grade, 4 = 4th grade." : "Each quest practices sight-word recognition a different way: word-to-meaning, letter order, letter identity, visual memory, sorting, speed recognition, sentence order, and reading aloud. Two wrong taps end a word with no pay, so guessing through every option never works. Three ZPD layers: per-quest levels, bonus words at level 3, and missed words returning more often. Minecraft Math is four tap-only number-sense quests (counting, more and fewer, putting together and taking away, number order) that start with numbers to 5 and climb to 20 on the same three-in-a-row rule; a first wrong answer shows the pictures numbered and counts them out loud. Every problem is a block in the mine: a right answer lets him smash it for building blocks (two on the first try, one after a miss, none when the word ends wrong). He spends blocks in his world, crafts pickaxes that find rarer ore, and fills build orders that count each block out loud as he places it.";
   $("#statTable").innerHTML = `<tr><th>Job</th><th>Level</th><th>Best</th><th>Done</th><th>First-try %</th></tr>` + kid.rooms.concat(kid.mathRooms || []).map(r => { const L = lv(r.id); return `<tr><td>${r.icon} ${r.name}</td><td>${NOLEVEL[r.id] ? "–" : L.level + " / " + MAX_LEVEL + (MATH[r.id] ? ` (${grades()[L.level - 1]})` : "")}</td><td>${NOLEVEL[r.id] ? "–" : L.best}</td><td>${L.attempts}</td><td>${L.attempts ? Math.round(L.correct / L.attempts * 100) + "%" : "–"}</td></tr>`; }).join("") + `<tr><td><b>Words seen right at least once</b></td><td colspan="4">${Object.keys(S.mastered).length} of ${WORDS.length + (kid.bonus ? kid.bonus.length : 0)}</td></tr>`;
   $("#resetMsg").textContent = ""; $("#resetBtn").textContent = "Reset this player"; resetArmed = false; renderSync();
 }
@@ -1076,7 +1311,7 @@ async function pullAll(first) {
   } catch (e) { syncStatus = "Offline. Playing on this computer's copy."; }
   return changed;
 }
-function refreshAfterPull() { if (!$("#lobby").hidden) renderLobby(); else if (!$("#pick").hidden) renderPick(); else if (!$("#shop").hidden) renderShop(); else if (!$("#grown").hidden) renderGrown(); if (kidId) $("#coins").textContent = S.coins; }
+function refreshAfterPull() { if (!$("#lobby").hidden) renderLobby(); else if (!$("#world").hidden) renderWorld(); else if (!$("#pick").hidden) renderPick(); else if (!$("#shop").hidden) renderShop(); else if (!$("#grown").hidden) renderGrown(); if (kidId) $("#coins").textContent = S.coins; }
 /* only redraw when she isn't mid-problem */
 const firstJoin = () => { try { return localStorage.getItem("wq-sync-joined") !== syncCode; } catch (e) { return true; } };
 const pullAndRefresh = (first) => pullAll(first).then(ch => { if (ch && $("#play").hidden) refreshAfterPull(); else if (!$("#grown").hidden) renderSync(); });
