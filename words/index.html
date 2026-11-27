@@ -8,7 +8,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif;background:#faf9f7}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap">
 <style>
 /* Layout: player picker → a kid's lobby (mission ring, job doors, shelf, shop) → one job at a time on a card. Accent and props switch per kid. */
 :root {
@@ -274,6 +274,45 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .recipe { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; border: 0; border-radius: 6px; background: var(--soft); border-bottom: 4px solid var(--panel-edge); padding: 10px 12px; margin-top: 8px; cursor: pointer; font-family: var(--body); font-weight: 800; font-size: 15px; color: var(--fg); text-align: left; }
 .recipe.no { opacity: .6; } .recipe .blk, .recipe img { width: 30px; height: 30px; image-rendering: pixelated; } .recipe .arrow { font-family: var(--display); font-size: 22px; padding: 0 4px; } .recipe .nm { margin-left: auto; text-align: right; } .recipe small { display: block; color: var(--muted); font-size: 13px; }
 @media (max-width: 420px) { .blk.big { width: 68px; height: 68px; } .miner { width: 48px; height: 60px; } .miner .pk { left: 35px; width: 36px; height: 36px; } .mhaul { display: none; } }
+/* Camila: Pet Rescue Adventure (handheld console) */
+.gb { max-width: 560px; margin: 0 auto; box-sizing: border-box; width: 100%; background: linear-gradient(#ffa9cb, #ff7fb0); border-radius: 22px 22px 56px 22px; padding: 12px 14px 16px; box-shadow: 0 6px 0 #c9558a, 0 14px 30px rgba(120, 40, 80, .22); --px: "Press Start 2P", "Courier New", monospace; }
+.gbtop { display: flex; align-items: center; gap: 8px; color: #fff; font: 10px var(--px); letter-spacing: 1px; margin: 0 4px 8px; text-shadow: 0 2px 0 #c9558a; }
+.gbled { width: 8px; height: 8px; border-radius: 50%; background: #7cff9b; box-shadow: 0 0 6px #7cff9b; }
+.gbscreen { position: relative; box-sizing: border-box; max-width: 100%; margin: 0 auto; background: #2b1b3d; border-radius: 12px; padding: 10px; container-type: inline-size; font-family: var(--px); color: #2b1b3d; user-select: none; -webkit-user-select: none; }
+#gbc { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; border-radius: 3px; background: #8ed66a; }
+.gbbox, .gbdlg, .gbmenu { background: #fff; border: .8cqw solid #2b1b3d; border-radius: 2cqw; box-shadow: inset 0 0 0 .6cqw #ffa9cb; }
+.gbdlg { position: absolute; left: 4.5cqw; right: 4.5cqw; bottom: 4.5cqw; min-height: 21cqw; box-sizing: border-box; padding: 3cqw 3.4cqw; font-size: 4.1cqw; line-height: 1.7; cursor: pointer; }
+.gbdlg i { font-style: normal; color: #ff4f7b; margin-left: 1.5cqw; animation: gbblink .7s steps(2) infinite; }
+@keyframes gbblink { 50% { opacity: 0; } }
+.gbmenu { position: absolute; right: 4.5cqw; top: 4.5cqw; padding: 2.4cqw; display: grid; gap: .6cqw; font-size: 4.1cqw; max-width: 80cqw; }
+.gbmenu.ask { top: auto; bottom: 4.5cqw; left: 4.5cqw; }
+.gbmenu .mt { padding: 1cqw 1cqw 2cqw; line-height: 1.6; }
+.gbmenu button { all: unset; cursor: pointer; padding: 1.7cqw 2cqw 1.7cqw 6cqw; position: relative; font: inherit; color: #2b1b3d; }
+.gbmenu button.on::before { content: "▶"; position: absolute; left: 1cqw; color: #ff4f7b; }
+.gbhud { position: absolute; left: 4.5cqw; top: 4.5cqw; background: #2b1b3d; color: #fff; font-size: 3.6cqw; padding: 1.4cqw 2cqw; border-radius: 1.4cqw; }
+.gb.enc .gbhud { left: auto; right: 4.5cqw; background: #fff; color: #2b1b3d; border: .8cqw solid #2b1b3d; }
+.gbban { position: absolute; left: 50%; top: 16cqw; transform: translateX(-50%); white-space: nowrap; background: #2b1b3d; color: #ffd94a; font-size: 4.4cqw; padding: 2.2cqw 3.4cqw; border-radius: 1.4cqw; }
+.gbtitle { position: absolute; inset: 10px; display: grid; align-content: start; justify-items: center; gap: 2.6cqw; padding-top: 9cqw; text-align: center; cursor: pointer; }
+.gbtitle b { font-size: 8.6cqw; color: #ff4f7b; text-shadow: .9cqw .9cqw 0 #2b1b3d; letter-spacing: .4cqw; font-weight: 400; }
+.gbtitle em { font-style: normal; font-size: 5cqw; color: #2b1b3d; background: #ffd94a; padding: 1.4cqw 2.4cqw; border: .8cqw solid #2b1b3d; }
+.gbtitle small { font-size: 4.1cqw; color: #2b1b3d; margin-top: 30cqw; background: rgba(255,255,255,.85); padding: 1.4cqw 2.4cqw; animation: gbblink 1s steps(2) infinite; }
+.gbpad { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin: 14px 6px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.gbpad button { border: 0; cursor: pointer; font: 12px var(--px); color: #fff; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.dpad { display: grid; grid-template: repeat(3, 42px) / repeat(3, 42px); }
+.dpad button { background: #3b2a4a; font-size: 14px; }
+.dpad button:active, .ab button:active, .gbmid button:active { filter: brightness(1.35); transform: translateY(2px); }
+.dpad [data-k="up"] { grid-area: 1 / 2; border-radius: 8px 8px 0 0; } .dpad [data-k="left"] { grid-area: 2 / 1; border-radius: 8px 0 0 8px; } .dpad [data-k="right"] { grid-area: 2 / 3; border-radius: 0 8px 8px 0; } .dpad [data-k="down"] { grid-area: 3 / 2; border-radius: 0 0 8px 8px; }
+.dpad::after { content: ""; grid-area: 2 / 2; background: #3b2a4a; }
+.gbmid { display: grid; justify-items: center; align-self: end; }
+.gbmid button { background: #c9558a; border-radius: 999px; padding: 9px 16px; font-size: 9px; box-shadow: 0 3px 0 #9c3a69; transform: rotate(-12deg); }
+.ab { display: flex; gap: 12px; align-items: center; }
+.ab button { width: 58px; height: 58px; border-radius: 50%; background: #d6246e; box-shadow: 0 4px 0 #8f1548; font-size: 16px; }
+.ab [data-k="a"] { margin-top: -22px; } .ab [data-k="b"] { margin-top: 22px; }
+.gbhelp { text-align: center; color: #fff; font: 700 13px var(--body); margin: 12px 0 0; opacity: .95; }
+@media (hover: none) { .gbhelp { display: none; } }
+#qslot { display: none; } .gb.enc #qslot { display: block; margin-top: 12px; } .gb.enc .gbpad, .gb.enc .gbhelp { display: none; }
+.gb.enc #qslot .panel { border: 4px solid #2b1b3d; border-radius: 14px; box-shadow: inset 0 0 0 3px #ffa9cb; padding: 16px; }
+.advcard { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
 </style>
 
 <div class="wrap">
@@ -287,7 +326,29 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
     <p class="center" style="margin-top:14px"><button class="btn ghost small" id="soundBtn">🔊 Sound check</button><br><span class="hint" id="soundStatus" hidden></span></p>
   </section>
 
+  <section id="quest" hidden>
+    <div class="gb" id="gb">
+      <div class="gbtop"><span class="gbled"></span><span>PET RESCUE ADVENTURE</span></div>
+      <div class="gbscreen" id="gbscreen">
+        <canvas id="gbc" width="160" height="144"></canvas>
+        <div class="gbhud" id="gbhud"></div>
+        <div class="gbban" id="gbban" hidden></div>
+        <div class="gbtitle" id="gbtitle" hidden><b>PET RESCUE</b><em>ADVENTURE</em><small>PRESS A TO START</small></div>
+        <div class="gbmenu" id="gbmenu" hidden></div>
+        <div class="gbdlg" id="gbdlg" hidden></div>
+      </div>
+      <div id="qslot"></div>
+      <div class="gbpad" id="gbpad">
+        <div class="dpad"><button data-k="up" aria-label="Up">▲</button><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button><button data-k="down" aria-label="Down">▼</button></div>
+        <div class="gbmid"><button data-k="start">MENU</button></div>
+        <div class="ab"><button data-k="b" aria-label="B">B</button><button data-k="a" aria-label="A">A</button></div>
+      </div>
+      <p class="gbhelp">Arrow keys walk · Space is A · X is B · Esc opens the menu</p>
+    </div>
+  </section>
+
   <section id="lobby" hidden>
+    <div class="panel advcard" id="advPanel" hidden style="margin-bottom:16px"><div><h2 style="margin:0">Pet Rescue Adventure</h2><div class="hint" style="margin:0" id="advText"></div></div><button class="btn mint" id="advBtn">🎮 Play</button></div>
     <div class="panel">
       <div class="mission">
         <svg class="ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--panel-edge)" stroke-width="9"/><circle id="ringFill" cx="36" cy="36" r="30" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 36 36)"/><text id="ringPct" x="36" y="41" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="16" fill="currentColor">0%</text></svg>
@@ -368,7 +429,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 /* ===================== WEEKLY LISTS: swap words + label each week ===================== */
 const PROFILES = {
   camila: {
-    name: "Camila", face: "🐾", tagline: "Pet Rescue · spelling", worldTitle: `Camila's <span>Pet Rescue</span>`,
+    name: "Camila", face: "🐾", tagline: "Pet Rescue · spelling", worldTitle: `Camila's <span>Pet Rescue</span>`, quest: true,
     label: "Week of 11/9 · Long e · Test Friday 11/13",
     coin: "🐾", coinName: "paw coins", mission: 40, shelfTitle: "My rescue center", shopName: "Adoption center", shopHint: "Spend paw coins to adopt animals and stock the rescue.",
     roomsHint: "Every job uses this week's spelling words. Harder levels pay more paw coins.",
@@ -541,14 +602,14 @@ function renderPick() {
 }
 $("#kids").onclick = (e) => { const b = e.target.closest(".kid"); if (b) pickKid(b.dataset.kid); };
 $("#switchBtn").onclick = () => { try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); };
-function show(id) { for (const s of ["pick", "lobby", "play", "shop", "grown", "world"]) $("#" + s).hidden = s !== id; }
+function show(id) { if (id !== "quest") advHide(); for (const s of ["pick", "quest", "lobby", "play", "shop", "grown", "world"]) $("#" + s).hidden = s !== id; }
 function pickKid(id) {
   kidId = id; kid = PROFILES[id]; WORDS = kid.words; S = loadState(id);
   if (S.day !== today) { S.day = today; S.dayCoins = 0; S.missionDone = false; save(); }
   try { localStorage.setItem("wq-last", id); } catch (e) {}
   document.documentElement.setAttribute("data-kid", id);
   $("#title").innerHTML = kid.worldTitle; $("#subtitle").textContent = kid.label; $("#coinIcon").textContent = kid.coin; $("#purse").hidden = false; $("#coins").textContent = S.coins;
-  renderLobby();
+  if (kid.quest) advOpen(true); else renderLobby();
 }
 
 /* ---------- lobby ---------- */
@@ -556,6 +617,7 @@ function renderLobby() {
   show("lobby"); stopAudio(); $("#coins").textContent = S.coins;
   const pct = Math.min(1, S.dayCoins / kid.mission); $("#ringFill").setAttribute("stroke-dashoffset", 188.5 * (1 - pct)); $("#ringPct").textContent = Math.round(pct * 100) + "%";
   $("#missionText").textContent = S.missionDone ? `Mission complete! Keep earning ${kid.coinName} for the ${kid.shopName.toLowerCase()}.` : `Earn ${kid.mission} ${kid.coinName} today. ${S.dayCoins} so far.`;
+  $("#advPanel").hidden = !kid.quest; if (kid.quest) { advQuest(); $("#advText").textContent = `Rescued ${advRescued()} of ${advAnimals().length} this week` + (S.rounds ? ` · ${S.rounds} round${S.rounds > 1 ? "s" : ""} finished` : ""); }
   $("#roomsHint").textContent = kid.roomsHint;
   $("#rooms").innerHTML = kid.rooms.map(r => { const L = lv(r.id); const t = kid.titles[Math.min(L.level - 1, kid.titles.length - 1)]; return `<button class="room" data-room="${r.id}"><span class="icon">${r.icon}</span><b>${r.name}</b><small>${r.blurb}</small><span class="lvl">Level ${L.level} · ${t} <span class="dots">${[0, 1, 2].map(i => `<i class="${i < L.streak ? "on" : ""}"></i>`).join("")}</span></span></button>`; }).join("")
     + `<button class="room all" data-room="all"><span class="icon">${kid.face}</span><b>Full shift</b><small>A mix of every job, one after another</small><span class="lvl">Best for a quick 10 minutes</span></button>`;
@@ -574,7 +636,7 @@ function renderLobby() {
 }
 $("#rooms").onclick = $("#mathRooms").onclick = (e) => { const b = e.target.closest(".room"); if (b) startRoom(b.dataset.room); };
 document.addEventListener("click", (e) => { const b = e.target.closest(".word"); if (!b) return; sayWord((b.dataset.list === "bonus" ? kid.bonus : WORDS)[+b.dataset.i]); });
-$("#shopBtn").onclick = renderShop; $("#shopBack").onclick = renderLobby; $("#grownBtn").onclick = renderGrown; $("#grownBack").onclick = renderLobby; $("#backBtn").onclick = renderLobby;
+$("#shopBtn").onclick = renderShop; $("#shopBack").onclick = renderLobby; $("#grownBtn").onclick = renderGrown; $("#grownBack").onclick = renderLobby; $("#backBtn").onclick = () => advEnc() ? encAbort() : renderLobby(); $("#advBtn").onclick = () => advOpen(false);
 
 /* ---------- engine ---------- */
 let roomSel, room, cur, idx, total, firstTry, locked, roundCoins, strikes, maxStrikes;
@@ -589,12 +651,13 @@ function setFeedback(kind, html) { feedback.className = "feedback " + (kind || "
 function level() { return NOLEVEL[room] ? 1 : lv(room).level; }
 function updateBadge() { const r = roomInfo(room); const L = lv(room); $("#roomBadge").innerHTML = `${r.icon} ${r.name}${NOLEVEL[room] ? "" : ` · Level ${L.level} <span class="dots">${[0, 1, 2].map(i => `<i class="${i < L.streak ? "on" : ""}"></i>`).join("")}</span>`}`; }
 function nextProblem() {
+  if (advEnc() && Q.enc.hearts >= Q.enc.need) return encWin();
   if (idx >= total) return finish();
-  room = roomSel === "all" ? pick(kid.rooms).id : roomSel === "mathall" ? pick(kid.mathRooms).id : roomSel; const L = level();
+  room = Array.isArray(roomSel) ? pick(roomSel) : roomSel === "all" ? pick(kid.rooms).id : roomSel === "mathall" ? pick(kid.mathRooms).id : roomSel; const L = level();
   const pool = poolFor(L); cur = null; firstTry = true; locked = false; strikes = 0; maxStrikes = 2;
   updateBadge(); setFeedback("", ""); actions.innerHTML = ""; stage.classList.remove("shake");
   $("#counter").textContent = `${idx + 1} of ${total}`; $("#bar").style.width = (idx / total * 100) + "%";
-  probTok++; if (kid.mine) renderMine();
+  probTok++; if (kid.mine) renderMine(); if (advEnc()) encBar();
   RENDER[room](pool, L);
 }
 /* A wrong tap. The first one costs the bonus; the second ends the word with no pay, so clicking through every option never works. Returns true when the word is over. */
@@ -620,11 +683,11 @@ function flyCoins(n) {
   el.style.left = (from.left + from.width / 2 - 30) + "px"; el.style.top = from.top + "px"; el.style.setProperty("--dx", (to.left + to.width / 2 - from.left - from.width / 2) + "px"); el.style.setProperty("--dy", (to.top - from.top) + "px");
   document.body.appendChild(el); setTimeout(() => el.remove(), 950);
 }
-function finalWrong() { const L = lv(room); L.attempts++; if (!isStretch()) L.misses++; /* a missed stretch never costs a level */ if (!NOLEVEL[room] && L.misses >= 2 && L.level > 1) { L.level--; L.misses = 0; } save(); updateBadge(); }
+function finalWrong() { if (advEnc()) Q.enc.shake = 500; const L = lv(room); L.attempts++; if (!isStretch()) L.misses++; /* a missed stretch never costs a level */ if (!NOLEVEL[room] && L.misses >= 2 && L.level > 1) { L.level--; L.misses = 0; } save(); updateBadge(); }
 function correct(word, extra) {
   locked = true; const L = lv(room); L.attempts++; L.correct++; if (word) S.mastered[word] = true; if (firstTry) noteHit(word);
   const pay = level() + (isStretch() ? 1 : 0), earned = firstTry ? pay * 2 : pay; roundCoins += earned; addCoins(earned);
-  const drop = kid.mine ? mineDrop() : null, tok = probTok;
+  const drop = kid.mine ? mineDrop() : null, tok = probTok; if (advEnc()) encHeart();
   let leveled = false;
   if (firstTry) { L.streak++; L.misses = Math.max(0, L.misses - 1); if (!NOLEVEL[room] && L.streak >= 3 && L.level < MAX_LEVEL) { L.level++; L.best = Math.max(L.best, L.level); L.streak = 0; leveled = true; } } else L.streak = 0;
   const missionJustDone = !S.missionDone && S.dayCoins >= kid.mission; if (missionJustDone) { S.missionDone = true; addCoins(10); }
@@ -1256,6 +1319,338 @@ $("#mineBtn").onclick = () => startRoom("all"); $("#worldBack").onclick = () => 
 $("#dayBtn").onclick = () => { S.night = !S.night; save(); $("#wwrap").classList.toggle("night", S.night); $("#dayBtn").textContent = S.night ? "☀️" : "🌙"; };
 $("#shelf").addEventListener("click", (e) => { if (e.target.closest("#miniWorld")) renderWorld(); });
 
+/* ---------- Camila: Pet Rescue Adventure ----------
+   A handheld-style overworld (160x144 screen, 16px tiles, D-pad + A/B). She walks the valley and finds lost animals, locked boxes and blocked paths.
+   Nothing opens without schoolwork: each one starts an "encounter" that runs her normal jobs (same levels, hints, coins and audio) until she has earned enough hearts.
+   Turned on by `quest: true` in a profile. All art is drawn here from pixel strings and canvas calls (original art, no image files).
+   Map legend: . grass  , flowers  ; tall grass  : path  s sand  T tree  R rock  m cliff  ~ water  F fence  b bush  p pen  ^ roof  h wall  D door  S sign  B bridge
+   Markers (see ADV_ENTS): P start, digits/letters = animals, x y z w = boxes, G J K = blocked paths, n = ranger, U = unicorn. */
+const ADV_MAP = [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "T,.^^^..FFFFFF.~~.T..,..T...4.TT",
+  "T..^^^..FppppF.~~..,.T....T...TT",
+  "T..hDh..FppppF.~~.T....;;...,.TT",
+  "T,S.P...FFFFFF.~~....T.;;;.3..TT",
+  "T...:......n...~~.::::....T...TT",
+  "T...:::::::::::GB:::.T:::::...TT",
+  "T.,.:...b....1.~~...:..y..:.,.TT",
+  "T...:..,...b...~~.T.:.....:..5TT",
+  "T.2.:.....,..x.~~...:::::::.T.TT",
+  "T..b:..........~~.,....:...,..TT",
+  "T....S.;;......~~..T...:..T...TT",
+  "TTTTTTTTTTTTTTT~~TTTTTTJTTTTTTTT",
+  "TmmmmmmmmmmmmmmRR......:.....,TT",
+  "T.....,....9..mRR.6ssss:ss....TT",
+  "T..;;.........mRR.ss~~~~~~ss.zTT",
+  "T..;;;..T.....,RR.s~~~~~~~~s..TT",
+  "T.a.......,....RR.s~~~~~~~~s7.TT",
+  "T......b.......RR.ss~~~~~~ss..TT",
+  "T.,..::::::::::K:::sssssss8...TT",
+  "T....:....T....RR..,.sss......TT",
+  "T.T..:..,.....eRR.T......S..,.TT",
+  "Tmmm.:mmmmmm..wRR....T.....T..TT",
+  "Tm,..:....,m...RR.,.......,...TT",
+  "Tm.U.....,.m.;;RRTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+];
+const AW = 32, AH = 26;
+const ADV_ENTS = {
+  "1": { id: "puppy", kind: "animal", name: "PUPPY", job: "notes", line: "It is hiding by the river." },
+  "2": { id: "kitten", kind: "animal", name: "KITTEN", job: "lab", line: "It is stuck behind a bush." },
+  "3": { id: "bunny", kind: "animal", name: "BUNNY", job: "magnets", line: "It is shaking in the tall grass." },
+  "4": { id: "owl", kind: "animal", name: "OWL", job: "sign", line: "It hurt its wing." },
+  "5": { id: "hedgehog", kind: "animal", name: "HEDGEHOG", job: "sentence", line: "It rolled into a ball." },
+  "6": { id: "duck", kind: "animal", name: "DUCKLING", job: "notes", line: "It lost its mama." },
+  "7": { id: "turtle", kind: "animal", name: "TURTLE", job: "lab", line: "It is far from the water." },
+  "8": { id: "frog", kind: "animal", name: "FROG", job: "magnets", line: "It is too tired to hop." },
+  "9": { id: "fox", kind: "animal", name: "FOX KIT", job: "sign", line: "It is all alone." },
+  "a": { id: "pony", kind: "animal", name: "PONY", job: "sentence", line: "Its hoof is sore." },
+  "e": { id: "lamb", kind: "animal", name: "LAMB", job: ["notes", "sign", "magnets", "lab", "sentence"], line: "It wandered off from the flock." },
+  "U": { id: "unicorn", kind: "animal", name: "UNICORN", final: true, base: ",", job: ["notes", "sign", "magnets", "lab", "sentence", "feed", "store", "frac", "place"], line: "She is very, very shy." },
+  "x": { id: "box1", kind: "chest", job: "feed" }, "y": { id: "box2", kind: "chest", job: "store" }, "z": { id: "box3", kind: "chest", job: "place" }, "w": { id: "box4", kind: "chest", job: "frac" },
+  "G": { id: "gate1", kind: "gate", name: "BRIDGE", job: "store", closed: "G", open: "B", say: ["The bridge is broken!", "Planks cost money. Get 3 Supply Store jobs right to fix it."], won: "You fixed the bridge! WHISPER WOODS is open." },
+  "J": { id: "gate2", kind: "gate", name: "LOG PILE", job: "place", closed: "J", open: ":", say: ["Fallen logs block the trail.", "Get 3 Kibble Count jobs right to roll them away."], won: "The trail is clear! SHELL LAKE is open." },
+  "K": { id: "gate3", kind: "gate", name: "BOULDER", job: "feed", closed: "K", open: ":", say: ["A giant boulder blocks the path.", "Get 3 Feeding Time jobs right and the helpers will push it."], won: "The boulder rolled away! CLOVER HILLS is open." },
+  "n": { id: "rosa", kind: "npc", name: "RANGER ROSA" },
+};
+const ADV_SIGNS = { "5,11": ["SUNNY MEADOW", "East: the old bridge to WHISPER WOODS."], "25,21": ["SHELL LAKE", "West: CLOVER HILLS."] };
+const ADV_SOLID = "TRm~FbpS^hDGJK";
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const ADV_PAL = { k: "#2b1b3d", w: "#ffffff", s: "#ffd2b0", p: "#ff6fa5", P: "#d6437c", h: "#7a4a2a", H: "#5a3218", b: "#4aa3ff", y: "#ffd94a", o: "#ff9a3c", g: "#aab2bd", G: "#7d8590", c: "#fff1d6", n: "#d29a5e", N: "#8f5a2b", e: "#6fd36a", E: "#2f9a48", r: "#ff4f5e", v: "#b58cff", t: "#3fd6c8", d: "#d9d9e3" };
+const ADV_SPR = {
+  down0: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...khhsssshhk...", "...khsksskshk...", "..kHHssssssHHk..", "..kHkksssskkHk..", "....kppppppk....", "...ksppppppsk...", "...ksppppppsk...", "....kppppppk....", "....kPPPPPPk....", "....kbbkkbbk....", ".....kk..kk.....", "................"],
+  down1: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...khhsssshhk...", "...khsksskshk...", "..kHHssssssHHk..", "..kHkksssskkHk..", "....kppppppk....", "...ksppppppsk...", "...ksppppppsk...", "....kppppppk....", "....kPPPPPPk....", "....kbbkkkkk....", ".....kk.........", "................"],
+  up0: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...khhhhhhhhk...", "...khhhhhhhhk...", "..kHHhhhhhhHHk..", "..kHkkHHHHkkHk..", "....kppppppk....", "...ksppppppsk...", "...ksppppppsk...", "....kppppppk....", "....kPPPPPPk....", "....kbbkkbbk....", ".....kk..kk.....", "................"],
+  up1: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...khhhhhhhhk...", "...khhhhhhhhk...", "..kHHhhhhhhHHk..", "..kHkkHHHHkkHk..", "....kppppppk....", "...ksppppppsk...", "...ksppppppsk...", "....kppppppk....", "....kPPPPPPk....", "....kbbkkkkk....", ".....kk.........", "................"],
+  left0: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...ksssshhhhk...", "...kskshhhhhk...", "...ksssshhhHHk..", "....kssskkkHk...", "....kppppppk....", "....kppspppk....", "....kppspppk....", "....kppppppk....", "....kPPPPPPk....", ".....kbbbk......", ".....kkkkk......", "................"],
+  left1: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...ksssshhhhk...", "...kskshhhhhk...", "...ksssshhhHHk..", "....kssskkkHk...", "....kppppppk....", "....kpspPppk....", "....kpspPppk....", "....kppppppk....", "....kPPPPPPk....", "....kbbkbbk.....", "....kkk.kkk.....", "................"],
+  puppy: ["................", "................", "....kkkkkkkk....", "..kkknnnnnnkkk..", ".kNNknnnnnnkNNk.", ".kNNknnnnnnkNNk.", ".kNNnknnnnknNNk.", "..kknnccccnnkk..", "...knnckkcnnk...", "...knnccccnnk...", "....kkkkkkkk....", "...knnnnnnnnk...", "..knnnccccnnnk..", "..knnkccccknnk..", "..kkkkkkkkkkkk..", "................"],
+  kitten: ["................", "..kk........kk..", "..kgk......kgk..", "..kgpkkkkkkpgk..", "..kggggggggggk..", "..kggggggggggk..", "..kggkggggkggk..", "..kggggppggggk..", "..kgwwwwwwwwgk..", "...kkwwwwwwkk...", "....kggggggk....", "...kggggggggk...", "..kgggwwwwgggk..", "..kggkwwwwkggk..", "..kkkkkkkkkkkk..", "................"],
+  bunny: ["....kk....kk....", "...kwwk..kwwk...", "...kwpk..kpwk...", "...kwpk..kpwk...", "...kwwkkkkwwk...", "..kwwwwwwwwwwk..", "..kwwkwwwwkwwk..", "..kwwwwppwwwwk..", "..kwwwwwwwwwwk..", "...kwwwwwwwwk...", "...kwwwwwwwwk...", "..kwwwwwwwwwwk..", "..kwwwddddwwwk..", "..kwwkddddkwwk..", "...kkkkkkkkkk...", "................"],
+  owl: ["................", "..kk........kk..", "..kNkkkkkkkkNk..", "..kNNNNNNNNNNk..", "..kNwwwNNwwwNk..", "..kNwkwNNwkwNk..", "..kNwwwyywwwNk..", "..kNNNNyyNNNNk..", "..kNnnnnnnnnNk..", ".kNNnNnnnnNnNNk.", ".kNNnnnNNnnnNNk.", ".kNNnNnnnnNnNNk.", "..kNnnnnnnnnNk..", "...kkyykkyykk...", "....kkk..kkk....", "................"],
+  hedgehog: ["................", "................", "................", "....k.k..k.k....", "...kNkNkkNkNk...", "..kNNNNNNNNNNk..", ".kNNNccccccNNNk.", ".kNNccccccccNNk.", ".kNNckcccckcNNk.", ".kNNccccccccNNk.", ".kNNNcckkccNNNk.", "..kNNccccccNNk..", "..kNNNccccNNNk..", "...kkckkkkckk...", "....kk....kk....", "................"],
+  duck: ["................", "................", ".....kkkkkk.....", "....kyyyyyyk....", "...kyyyyyyyyk...", "...kykyyyykyk...", "...kyyyooyyyk...", "...kyyooooyyk...", "....kyyyyyyk....", "...kkyyyyyykk...", "..kyyyyyyyyyyk..", ".kyyoyyyyyyoyyk.", ".kyyoyyyyyyoyyk.", "..kyyyyyyyyyyk..", "...kkookkookk...", "................"],
+  turtle: ["................", "................", ".....kkkkkk.....", "....keeeeeek....", "....kekeekek....", "....keeeeeek....", "...kkkkkkkkkk...", "..kEEEnEEnEEEk..", ".kkEnEEEEEEnEkk.", "kekEEEnEEnEEEkek", "kekEnEEEEEEnEkek", ".kkEEEnEEnEEEkk.", "..kEEEEEEEEEEk..", "..kkkkkkkkkkkk..", "...kek....kek...", "...kkk....kkk..."],
+  frog: ["................", "................", "..kkkk....kkkk..", ".kwwwwk..kwwwwk.", ".kwkkwkkkkwkkwk.", ".kwwwweeeewwwwk.", "..kkeeeeeeeekk..", "..keeeeeeeeeek..", "..kekkkkkkkkek..", "..keeeeeeeeeek..", "...kkeeeeeekk...", "..keekeeeekeek..", ".keeekeeeekeeek.", ".keekkeeeekkeek.", ".kkk.kkkkkk.kkk.", "................"],
+  fox: ["................", "..kk........kk..", "..kok......kok..", "..kookkkkkkook..", "..kooooooooook..", "..kooooooooook..", "..kwokooookowk..", "..kwwoooooowwk..", "...kwwwkkwwwk...", "....kwwwwwwk....", "....kkkkkkkk....", "...koowwwwook...", "..kooowwwwoook..", "..kookwwwwkook..", "..kkkkkkkkkkkk..", "................"],
+  pony: ["................", "...kk.kkkk.kk...", "...kckNNNNkck...", "...kcNNNNNNck...", "...kcccNNccck...", "...kckcccckck...", "...kcccccccck...", "....kcccccck....", "....kcpccpck....", "....kcccccck....", ".....kkkkkk.....", "...kNccccccNk...", "..kNNccccccNNk..", "..kNckcccckcNk..", "..kkkkkkkkkkkk..", "................"],
+  lamb: ["................", "....kk.kk.kk....", "...kwwkwwkwwk...", "..kwwwwwwwwwwk..", "..kwwsssssswwk..", "..kwsskssksswk..", "..kwsssssssswk..", "..kwwsskksswwk..", "...kwwsssswwk...", "..kwwwwwwwwwwk..", ".kwwwwwwwwwwwwk.", ".kwwwwwwwwwwwwk.", ".kwwwwwwwwwwwwk.", "..kwwkwwwwkwwk..", "...kGGk..kGGk...", "...kkkk..kkkk..."],
+  unicorn: [".......yy.......", ".......yy.......", "...kk.kyyk.kk...", "...kwkppvvkwk...", "...kwppwwvvwk...", "...kwkwwwwkwk...", "...kwwwwwwwwk...", "....kwwwwwwk....", "....kwpwwpwk....", "....kwwwwwwk....", ".....kkkkkk.....", "...ktwwwwwwvk...", "..kttwwwwwwvvk..", "..ktwkwwwwkwvk..", "..kkkkkkkkkkkk..", "................"],
+  chest: ["................", "................", "................", "...kkkkkkkkkk...", "..kNNNNNNNNNNk..", "..knnnnnnnnnnk..", "..knnnnnnnnnnk..", "..kkkkkyykkkkk..", "..kNNNkyykNNNk..", "..knnnnyynnnnk..", "..knnnnnnnnnnk..", "..knnnnnnnnnnk..", "..kNNNNNNNNNNk..", "..kkkkkkkkkkkk..", "................", "................"],
+  chestOpen: ["................", "...kkkkkkkkkk...", "..knnnnnnnnnnk..", "..kNNNNNNNNNNk..", "..kkkkkkkkkkkk..", "..kkkkkkkkkkkk..", "..kkykkkkkykkk..", "..kkkkkykkkkkk..", "..kNNNkkkkNNNk..", "..knnnnnnnnnnk..", "..knnnnnnnnnnk..", "..knnnnnnnnnnk..", "..kNNNNNNNNNNk..", "..kkkkkkkkkkkk..", "................", "................"],
+  heart: [".kk.kk.", "krrkrrk", "krrrrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
+  heart0: [".kk.kk.", "kddkddk", "kdddddk", "kdddddk", ".kdddk.", "..kdk..", "...k..."],
+  bang: [".kkk.", "kwwwk", "kwrwk", "kwrwk", "kwwwk", "kwrwk", "kwwwk", ".kkk."],
+};
+const ADV_CHIPS = { ok: [[880, .05]], bump: [[110, .07]], blip: [[620, .025]], start: [[523, .09], [659, .09], [784, .09], [1047, .2]], heart: [[784, .08], [1047, .16]], win: [[523, .1], [659, .1], [784, .1], [1047, .14], [784, .1], [1047, .32]], enc: [[330, .07], [440, .07], [330, .07], [440, .07], [660, .2]], open: [[196, .1], [262, .1], [330, .1], [392, .22]], menu: [[440, .05], [660, .05]] };
+let Q = null, advTok = 0, advGrid = null, advEnts = null, advPen = [], advStart = { x: 4, y: 4 }, AIMG = null, ATILE = null;
+const playPanel = $("#play .panel");
+const advEnc = () => !!(Q && Q.enc);
+const advBusy = () => !!(Q && Q.running);
+function chip(name) {
+  if (S && S.advMute) return;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); let t = AC.currentTime;
+    for (const [f, d] of ADV_CHIPS[name]) { const o = AC.createOscillator(), g = AC.createGain(); o.type = "square"; o.frequency.value = f; g.gain.setValueAtTime(.045, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d); t += d * .92; } } catch (e) {}
+}
+function advBake(rows, swap, flip) {
+  const c = document.createElement("canvas"); c.width = rows[0].length; c.height = rows.length; const g = c.getContext("2d");
+  rows.forEach((row, y) => { if (row.length !== c.width) console.warn("sprite row width", row); for (let x = 0; x < row.length; x++) { const ch = row[flip ? row.length - 1 - x : x]; if (ch === ".") continue; g.fillStyle = (swap && swap[ch]) || ADV_PAL[ch] || "#f0f"; g.fillRect(x, y, 1, 1); } });
+  return c;
+}
+/* ground and scenery tiles, drawn once */
+function advArt() {
+  if (AIMG) return;
+  AIMG = {}; for (const [k, rows] of Object.entries(ADV_SPR)) AIMG[k] = advBake(rows);
+  for (const k of ["left0", "left1"]) AIMG[k.replace("left", "right")] = advBake(ADV_SPR[k], null, true);
+  for (const k of ["down1", "up1"]) AIMG[k.replace("1", "2")] = advBake(ADV_SPR[k], null, true);
+  AIMG.rosa = advBake(ADV_SPR.down0, { h: "#c9c9d6", H: "#9a9ab0", p: "#3fd6c8", P: "#2aa79b", b: "#7a4a2a" });
+  const K = "#2b1b3d", R = (g, x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const dots = (g, pts, col) => { g.fillStyle = col; for (let i = 0; i < pts.length; i += 2) g.fillRect(pts[i], pts[i + 1], 1, 1); };
+  const mk = (...fns) => { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"); fns.forEach(f => f(g)); return c; };
+  const blob = (g, spans, y0, fill, lite) => { spans.forEach(([a, b], i) => R(g, a, y0 + i, b - a + 1, 1, K)); spans.forEach(([a, b], i) => { const up = spans[i - 1], dn = spans[i + 1]; if (!up || !dn) return; for (let x = a + 1; x < b; x++) if (x > up[0] - 1 && x < up[1] + 1 && x > dn[0] - 1 && x < dn[1] + 1 && x >= up[0] && x <= up[1] && x >= dn[0] && x <= dn[1]) { g.fillStyle = fill; g.fillRect(x, y0 + i, 1, 1); } }); if (lite) lite(g); };
+  const grass = (g) => { R(g, 0, 0, 16, 16, "#8ed66a"); dots(g, [2, 3, 3, 2, 10, 5, 11, 4, 6, 11, 7, 10, 13, 13, 14, 12, 1, 13], "#6dbd50"); dots(g, [5, 6, 12, 9, 3, 9, 9, 14], "#b4ea8c"); };
+  const path = (g) => { R(g, 0, 0, 16, 16, "#efcf90"); dots(g, [2, 2, 9, 4, 13, 9, 5, 12, 11, 14, 1, 8], "#d3ab63"); dots(g, [6, 6, 12, 2, 3, 14], "#f9e6b8"); };
+  const flower = (x, y, col) => (g) => { dots(g, [x, y - 1, x - 1, y, x + 1, y, x, y + 1], col); dots(g, [x, y], "#ffd94a"); };
+  const water = (o) => (g) => { R(g, 0, 0, 16, 16, "#4fb3ff"); for (const [x, y] of [[1, 3], [9, 3], [5, 8], [13, 8], [1, 13], [9, 13]]) { R(g, (x + o) % 16, y, 4, 1, "#bfe6ff"); R(g, (x + o + 1) % 16, y + 1, 2, 1, "#2f8fe0"); } };
+  const canopy = [[5, 10], [3, 12], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [2, 13], [3, 12], [5, 10]];
+  const rockS = [[5, 10], [3, 12], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [2, 13], [3, 12]];
+  ATILE = {
+    ".": mk(grass), ",": mk(grass, flower(4, 4, "#ff8fc0"), flower(11, 10, "#ffffff"), flower(13, 3, "#ffb3e0")),
+    ";": mk(grass, (g) => { for (const [x, y] of [[1, 3], [6, 2], [11, 4], [3, 9], [8, 10], [13, 9]]) { R(g, x, y + 2, 1, 4, "#3f9a3c"); R(g, x + 1, y, 1, 6, "#4fb04a"); R(g, x + 2, y + 3, 1, 3, "#3f9a3c"); } }),
+    ":": mk(path), "s": mk((g) => { R(g, 0, 0, 16, 16, "#fdf0c4"); dots(g, [3, 3, 10, 6, 6, 11, 13, 13, 1, 9, 12, 1], "#e9cf8c"); }),
+    "~0": mk(water(0)), "~1": mk(water(3)),
+    "T": mk(grass, (g) => { R(g, 4, 13, 9, 2, "#6dbd50"); R(g, 6, 10, 4, 5, "#8a5a2e"); R(g, 6, 10, 1, 5, K); R(g, 9, 10, 1, 5, K); R(g, 6, 15, 4, 1, K); }, (g) => blob(g, canopy, 0, "#2f9a48", (g2) => { dots(g2, [4, 3, 5, 2, 6, 2, 3, 4, 3, 5, 9, 5, 10, 4, 6, 7, 7, 6, 11, 7], "#6fd36a"); dots(g2, [12, 6, 12, 7, 11, 8, 4, 8, 5, 9, 8, 9], "#1f7a38"); })),
+    "R": mk(grass, (g) => blob(g, rockS, 5, "#aab2bd", (g2) => { dots(g2, [4, 7, 5, 6, 6, 6, 3, 8, 3, 9], "#e3e8ee"); dots(g2, [11, 10, 12, 10, 12, 11, 10, 12, 8, 12], "#7d8590"); })),
+    "m": mk((g) => { R(g, 0, 0, 16, 16, "#b98f66"); R(g, 0, 0, 16, 2, "#d9b48a"); for (const y of [5, 10, 15]) R(g, 0, y, 16, 1, "#7d5a3a"); for (const [x, y] of [[4, 2], [12, 2], [8, 6], [0, 6], [4, 11], [12, 11]]) R(g, x, y, 1, 4, "#7d5a3a"); }),
+    "F": mk(grass, (g) => { for (const x of [2, 10]) { R(g, x, 2, 4, 13, K); R(g, x + 1, 3, 2, 11, "#fff1d6"); } for (const y of [5, 10]) { R(g, 0, y, 16, 3, K); R(g, 0, y + 1, 16, 1, "#fff1d6"); } for (const x of [3, 11]) R(g, x, 3, 2, 11, "#fff1d6"); }),
+    "b": mk(grass, (g) => blob(g, [[5, 10], [3, 12], [2, 13], [2, 13], [2, 13], [2, 13], [3, 12], [4, 11]], 6, "#4fb04a", (g2) => { dots(g2, [5, 8, 6, 8, 4, 9], "#8fe07a"); dots(g2, [9, 9, 6, 11, 11, 11], "#ff4f5e"); })),
+    "p": mk((g) => { R(g, 0, 0, 16, 16, "#cdea86"); dots(g, [2, 4, 3, 4, 9, 2, 10, 2, 5, 10, 6, 10, 12, 12, 13, 12, 13, 7], "#e9d77a"); dots(g, [7, 6, 1, 13, 11, 9], "#a8d060"); }),
+    "^": mk((g) => { R(g, 0, 0, 16, 16, "#ff7fa8"); for (const y of [3, 7, 11, 15]) R(g, 0, y, 16, 1, "#d6437c"); for (const [x, y] of [[3, 0], [11, 0], [7, 4], [15, 4], [3, 8], [11, 8], [7, 12], [15, 12]]) R(g, x, y, 1, 3, "#d6437c"); }),
+    "h": mk((g) => { R(g, 0, 0, 16, 16, "#fff1d6"); R(g, 0, 0, 16, 1, K); R(g, 0, 15, 16, 1, K); R(g, 4, 4, 8, 8, K); R(g, 5, 5, 6, 6, "#9fdcff"); R(g, 7, 5, 1, 6, K); R(g, 5, 8, 6, 1, K); }),
+    "D": mk((g) => { R(g, 0, 0, 16, 16, "#fff1d6"); R(g, 0, 0, 16, 1, K); R(g, 3, 2, 10, 14, K); R(g, 4, 3, 8, 13, "#c7773a"); R(g, 4, 3, 8, 2, "#e09654"); R(g, 10, 9, 1, 2, "#ffd94a"); }),
+    "S": mk(grass, (g) => { R(g, 7, 9, 2, 6, "#8a5a2e"); R(g, 6, 14, 4, 1, K); R(g, 2, 2, 12, 8, K); R(g, 3, 3, 10, 6, "#f3d9a4"); R(g, 5, 5, 6, 1, "#8a5a2e"); R(g, 5, 7, 4, 1, "#8a5a2e"); }),
+    "B": mk((g) => { R(g, 0, 0, 16, 16, "#d29a5e"); for (const x of [3, 7, 11, 15]) R(g, x, 2, 1, 12, "#8f5a2b"); R(g, 0, 0, 16, 2, "#6b4020"); R(g, 0, 14, 16, 2, "#6b4020"); R(g, 0, 2, 16, 1, "#f0c088"); }),
+    "G": mk(water(0), (g) => { R(g, 0, 0, 16, 2, "#6b4020"); R(g, 0, 14, 5, 2, "#6b4020"); R(g, 12, 14, 4, 2, "#6b4020"); R(g, 0, 2, 4, 12, "#d29a5e"); R(g, 3, 2, 1, 12, "#8f5a2b"); R(g, 4, 5, 2, 3, "#d29a5e"); R(g, 9, 9, 5, 2, "#b07a44"); R(g, 13, 2, 3, 5, "#d29a5e"); }),
+    "J": mk(path, (g) => { for (const y of [2, 9]) { R(g, 0, y, 16, 6, K); R(g, 1, y + 1, 14, 4, "#a86a34"); R(g, 1, y + 1, 14, 1, "#c98d52"); R(g, 1, y + 1, 3, 4, "#e9c48a"); R(g, 2, y + 2, 1, 2, "#a86a34"); R(g, 8, y + 3, 4, 1, "#7a4a22"); } }),
+    "K": mk(path, (g) => blob(g, [[5, 10], [3, 12], [2, 13], [1, 14], [0, 15], [0, 15], [0, 15], [0, 15], [0, 15], [1, 14], [1, 14], [2, 13], [3, 12]], 1, "#9aa3ad", (g2) => { dots(g2, [4, 4, 5, 3, 6, 3, 3, 5, 2, 6, 2, 7, 7, 6, 8, 6], "#e3e8ee"); dots(g2, [12, 9, 13, 9, 12, 10, 10, 11, 11, 11, 6, 11, 5, 10], "#6b737d"); })),
+  };
+  AIMG.gate1 = ATILE.G; AIMG.gate2 = ATILE.J; AIMG.gate3 = ATILE.K;
+}
+/* read the map once: markers become entities, the tile under them becomes ground */
+function advBuild() {
+  advGrid = []; advEnts = []; advPen = [];
+  ADV_MAP.forEach((row, y) => { if (row.length !== AW) console.warn("map row", y, row.length); advGrid.push(row.split("").map((ch, x) => {
+    if (ch === "P") { advStart = { x, y }; return ":"; }
+    if (ch === "p") advPen.push([x, y]);
+    const d = ADV_ENTS[ch]; if (!d) return ch;
+    advEnts.push(Object.assign({ x, y }, d)); return d.kind === "gate" ? d.closed : d.base || "."; })); });
+  advPen = advPen.concat([[6, 1], [7, 1], [14, 1], [14, 2]]);
+}
+function advGates() { const q = S.quest; for (const e of advEnts) if (e.kind === "gate") advGrid[e.y][e.x] = q.done[e.id] ? e.open : e.closed; }
+const advAnimals = () => advEnts.filter(e => e.kind === "animal");
+const advLeft = () => advAnimals().filter(e => !e.final && !S.quest.done[e.id]).length;
+const advRescued = () => advAnimals().filter(e => S.quest.done[e.id]).length;
+function advNeed(e) { return e.kind === "chest" ? 1 : e.final ? 5 : e.kind === "gate" ? 3 : Math.min(5, 2 + S.quest.round); }
+function advQuest() {
+  if (!advGrid) advBuild();
+  if (!S.quest || S.quest.week !== kid.label) S.quest = { week: kid.label, round: 1, done: {}, order: [], follow: null, x: advStart.x, y: advStart.y, dir: "down", met: false };
+  advGates(); return S.quest;
+}
+function advPos(e) { /* where an entity stands right now; null when it is walking with her */
+  if (e.kind === "gate") return S.quest.done[e.id] ? null : e;
+  if (e.kind !== "animal" || !S.quest.done[e.id]) return e;
+  if (S.quest.follow === e.id) return null;
+  const i = S.quest.order.indexOf(e.id), s = advPen[Math.max(0, i) % advPen.length]; return { x: s[0], y: s[1] };
+}
+function advEntAt(x, y) { for (const e of advEnts) { const p = advPos(e); if (p && p.x === x && p.y === y) return e; } return null; }
+const advTile = (x, y) => (x < 0 || y < 0 || x >= AW || y >= AH) ? "T" : advGrid[y][x];
+const advBlocked = (x, y) => ADV_SOLID.includes(advTile(x, y)) || !!advEntAt(x, y);
+function advArea(x, y) { return y <= 12 ? (x <= 14 ? "SUNNY MEADOW" : "WHISPER WOODS") : x >= 16 ? "SHELL LAKE" : (y >= 23 && x <= 10) ? "STAR GLADE" : "CLOVER HILLS"; }
+
+function advOpen(title) {
+  advArt(); const q = advQuest(); show("quest"); stopAudio(); $("#coins").textContent = S.coins;
+  Q = { x: q.x, y: q.y, dir: q.dir || "down", mv: null, held: [], dlg: null, menu: null, enc: null, wipe: null, title: !!title, clock: 0, steps: 0, last: performance.now(), running: true, fol: { x: q.x, y: q.y, fx: q.x, fy: q.y }, area: null, banner: 0 };
+  if (advBlocked(Q.x, Q.y) && !(Q.x === advStart.x && Q.y === advStart.y)) { Q.x = advStart.x; Q.y = advStart.y; }
+  Q.area = advArea(Q.x, Q.y);
+  $("#gb").classList.remove("enc"); $("#gbdlg").hidden = true; $("#gbmenu").hidden = true; $("#gbban").hidden = true; $("#gbtitle").hidden = !Q.title; $("#gbc").height = 144;
+  advHud(); advSize(); const tok = ++advTok;
+  requestAnimationFrame(function frame(ts) { if (tok !== advTok || !Q || !Q.running) return; const dt = Math.max(0, Math.min(50, ts - Q.last)); Q.last = ts; Q.clock += dt; advUpdate(dt); advDraw(); requestAnimationFrame(frame); });
+  if (!Q.title) advIntro();
+}
+function advKeep() { if (Q && S && S.quest) { S.quest.x = Q.x; S.quest.y = Q.y; S.quest.dir = Q.dir; } }
+function advHide() { if (!Q || !Q.running) return; if (Q.enc) encEnd(); advKeep(); Q.running = false; Q.held = []; advTok++; if (kidId) save(); }
+function advHud() { $("#gbhud").hidden = !!(Q && Q.title); $("#gbhud").textContent = Q && Q.enc ? (Q.enc.e.name || "TREASURE BOX") : `♥ ${advRescued()}/${advAnimals().length}`; }
+function advSize() { const gb = $("#gb"); if (!gb || $("#quest").hidden) return; const availW = gb.clientWidth - 28 - 20, availH = Math.max(216, innerHeight - 330) * 160 / 144; const w = Math.max(160, Math.floor(Math.min(availW, availH) / 80) * 80); $("#gbscreen").style.width = (w + 20) + "px"; }
+addEventListener("resize", advSize);
+function advIntro() { const q = S.quest; if (q.met) return; q.met = true; advSay([`Hi ${kid.name.toUpperCase()}! I'm RANGER ROSA.`, "Animals are lost all over the valley!", "Walk up to one and press A.", "Get your rescue jobs right to win its trust."]); }
+
+/* ----- input ----- */
+function advKey(k, down) {
+  if (!advBusy() || Q.enc) return;
+  if (DIRS[k]) { Q.held = Q.held.filter(d => d !== k); if (!down) return; if (Q.menu) { if (k === "up" || k === "down") { const m = Q.menu; m.i = (m.i + (k === "up" ? m.opts.length - 1 : 1)) % m.opts.length; chip("blip"); menuDraw(); } return; } if (!Q.dlg && !Q.title) Q.held.push(k); return; }
+  if (!down) return;
+  if (k === "a") advA(); else if (k === "b") advB(); else if (k === "start") advMenu();
+}
+const ADV_KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", " ": "a", z: "a", Enter: "a", x: "b", Backspace: "b", Escape: "start", m: "start" };
+const advKeyOf = (e) => ADV_KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+document.addEventListener("keydown", (e) => { if (!advBusy() || Q.enc || e.metaKey || e.ctrlKey || e.altKey || (e.target.matches && e.target.matches("input, textarea"))) return; const k = advKeyOf(e); if (!k) return; e.preventDefault(); if (!e.repeat) advKey(k, true); });
+document.addEventListener("keyup", (e) => { if (!Q) return; const k = advKeyOf(e); if (k) advKey(k, false); });
+addEventListener("blur", () => { if (Q) Q.held = []; });
+(function advPad() { const pad = $("#gbpad");
+  const of = (e) => { const b = e.target.closest("[data-k]"); return b && b.dataset.k; };
+  pad.addEventListener("pointerdown", (e) => { const k = of(e); if (!k) return; e.preventDefault(); try { e.target.setPointerCapture(e.pointerId); } catch (x) {} advKey(k, true); });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) pad.addEventListener(ev, (e) => { const k = of(e); if (k) advKey(k, false); });
+  pad.addEventListener("contextmenu", (e) => e.preventDefault());
+  $("#gbdlg").onclick = () => advKey("a", true); $("#gbtitle").onclick = () => advKey("a", true);
+  $("#gbmenu").onclick = (e) => { const b = e.target.closest("button"); if (b && Q && Q.menu) { Q.menu.i = +b.dataset.i; menuPick(); } };
+})();
+function advA() {
+  if (Q.wipe) return;
+  if (Q.title) { Q.title = false; $("#gbtitle").hidden = true; advHud(); chip("start"); advIntro(); return; }
+  if (Q.menu) return menuPick();
+  if (Q.dlg) return dlgNext();
+  if (Q.mv) return;
+  const [dx, dy] = DIRS[Q.dir], tx = Q.x + dx, ty = Q.y + dy, e = advEntAt(tx, ty);
+  if (e) return advTalk(e);
+  const t = advTile(tx, ty);
+  if (t === "S") return advSign(tx, ty);
+  if (t === "D") return advChoose("Go inside the Rescue Center?", ["YES", "NO"], (i) => { if (i === 0) renderLobby(); });
+}
+function advB() { if (Q.title || Q.wipe) return; if (Q.menu) return menuClose(); if (Q.dlg) return dlgNext(); if (!Q.mv) advWhere(); }
+function advMenu() {
+  if (Q.title) return advA(); if (Q.wipe || Q.dlg) return; if (Q.menu) return menuClose();
+  chip("menu"); advChoose("", ["KEEP PLAYING", "WHERE NEXT?", "RESCUE CENTER", S.advMute ? "SOUND: OFF" : "SOUND: ON", "SWITCH PLAYER"], (i) => {
+    if (i === 1) advWhere(); else if (i === 2) renderLobby(); else if (i === 3) { S.advMute = !S.advMute; save(); chip("ok"); advMenu(); } else if (i === 4) { advHide(); try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); } });
+}
+/* ----- talk boxes and menus (DOM over the canvas, so the text stays sharp) ----- */
+function advSay(lines, cb) { Q.dlg = { lines: [].concat(lines), i: 0, n: 0, acc: 0, cb }; Q.held = []; dlgDraw(); }
+function dlgDraw() { const d = Q.dlg, el = $("#gbdlg"), line = d.lines[d.i]; el.hidden = false; el.textContent = line.slice(0, d.n); if (d.n >= line.length) { const m = document.createElement("i"); m.textContent = "▼"; el.appendChild(m); } }
+function dlgNext() { const d = Q.dlg, line = d.lines[d.i]; if (d.n < line.length) { d.n = line.length; return dlgDraw(); } chip("ok"); d.i++; d.n = 0; d.acc = 0; if (d.i >= d.lines.length) { Q.dlg = null; $("#gbdlg").hidden = true; if (d.cb) d.cb(); } else dlgDraw(); }
+function advChoose(title, opts, cb) { Q.menu = { title, opts, i: 0, cb }; Q.held = []; menuDraw(); }
+function menuDraw() { const m = Q.menu, el = $("#gbmenu"); el.hidden = false; el.className = "gbmenu" + (m.title ? " ask" : ""); el.innerHTML = (m.title ? `<div class="mt">${m.title}</div>` : "") + m.opts.map((o, i) => `<button data-i="${i}" class="${i === m.i ? "on" : ""}">${o}</button>`).join(""); }
+function menuPick() { const m = Q.menu; Q.menu = null; $("#gbmenu").hidden = true; chip("ok"); m.cb(m.i); }
+function menuClose() { Q.menu = null; $("#gbmenu").hidden = true; }
+function advSign(x, y) {
+  const fixed = ADV_SIGNS[x + "," + y]; if (fixed) return advSay(fixed);
+  const q = S.quest, all = advAnimals().length, n = advRescued();
+  if (n < all) return advSay(["RESCUE BOARD", `Round ${q.round}. Rescued ${n} of ${all}.`, "Press B any time to see who needs help next."]);
+  advSay(["RESCUE BOARD", "Every animal is safe. You did it!"], () => advChoose("Answer new rescue calls?", ["YES", "NOT NOW"], (i) => { if (i !== 0) return;
+    S.quest = Object.assign(q, { round: q.round + 1, done: {}, order: [], follow: null }); S.rounds = (S.rounds || 0) + 1; advGates(); save(); advHud(); chip("start");
+    advSay(["New rescue calls came in!", `Round ${q.round}: each animal needs ${advNeed({ kind: "animal" })} hearts now.`]); }));
+}
+function advWhere() {
+  const order = ["gate1", "gate2", "gate3"], q = S.quest, next = advAnimals().find(e => !q.done[e.id] && !e.final);
+  if (!next) { const u = advAnimals().find(e => e.final); return advSay(q.done[u.id] ? ["Every animal is safe!", "Read the RESCUE BOARD by the Rescue Center for new calls."] : ["Everyone is safe but one.", "A shy UNICORN lives in STAR GLADE, south of CLOVER HILLS."]); }
+  const area = advArea(next.x, next.y), need = { "WHISPER WOODS": 1, "SHELL LAKE": 2, "CLOVER HILLS": 3 }[area] || 0, blocked = order.slice(0, need).find(g => !q.done[g]);
+  if (blocked) { const g = advEnts.find(e => e.id === blocked); return advSay([`The ${g.name} is in the way.`, `Clear it to reach ${area}.`]); }
+  advSay([`A lost ${next.name} is in ${area}.`, `Rescued so far: ${advRescued()} of ${advAnimals().length}.`]);
+}
+const advJob = (e) => Array.isArray(e.job) ? "rescue" : roomInfo(e.job).name;
+function advTalk(e) {
+  const q = S.quest, go = () => advWipe(() => encStart(e));
+  if (e.kind === "npc") return advSay(advLeft() ? ["Find the lost animals, ranger!", "A red ! means someone needs you.", "Press B and I will tell you where to look."] : ["You rescued them all. I am so proud of you!"]);
+  if (e.kind === "chest") return q.done[e.id] ? advSay(["The box is open. You already got the coins!"]) : advSay(["A locked treasure box!", `One ${advJob(e)} job opens it.`], go);
+  if (e.kind === "gate") return advSay(e.say, go);
+  if (q.done[e.id]) return advSay([`${e.name} is safe and happy! ♥`]);
+  if (e.final && advLeft()) return advSay(["A shy UNICORN peeks out...", "She only trusts a ranger who has rescued everyone else.", `${advLeft()} more to go!`]);
+  advSay([`A lost ${e.name}!`, e.line, `Get ${advNeed(e)} ${advJob(e)} jobs right to win ${e.final ? "her" : "its"} trust.`], go);
+}
+function advWipe(cb) { Q.wipe = { t: 0, cb }; Q.held = []; chip("enc"); }
+
+/* ----- encounters: her normal jobs, played inside the handheld until the hearts are full ----- */
+function encStart(e) {
+  Q.enc = { e, hearts: 0, need: advNeed(e), hop: 0, shake: 0 }; Q.held = [];
+  $("#gbc").height = 72; $("#gb").classList.add("enc"); $("#qslot").appendChild(playPanel); $("#mine").hidden = true; advHud();
+  roomSel = e.job; idx = 0; roundCoins = 0; total = 1e9; nextProblem();
+  try { $("#gb").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (x) {}
+}
+function encEnd() { const E = Q.enc; Q.enc = null; probTok++; stopAudio(); $("#play").appendChild(playPanel); $("#gb").classList.remove("enc"); $("#gbc").height = 144; stage.innerHTML = ""; setFeedback("", ""); actions.innerHTML = ""; advHud(); return E; }
+function encBar() { const E = Q.enc; $("#counter").textContent = `♥ ${E.hearts} of ${E.need}`; $("#bar").style.width = (E.hearts / E.need * 100) + "%"; }
+function encHeart() { const E = Q.enc; E.hearts++; E.hop = 600; chip("heart"); encBar(); }
+function encAbort() { const E = encEnd(); advSay([`You stepped back. The ${E.e.name || "box"} is still waiting.`]); }
+function encWin() {
+  const e = encEnd().e, q = S.quest; q.done[e.id] = 1; let lines;
+  if (e.kind === "animal") { q.order.push(e.id); q.follow = e.id; Q.fol = { x: Q.x, y: Q.y, fx: Q.x, fy: Q.y }; S.rescues = (S.rescues || 0) + 1; const pay = e.final ? 20 : 5; addCoins(pay);
+    lines = [`${e.name} trusts you now! ♥`, `${e.name} was rescued! +${pay} ${kid.coin}`, e.final ? "You rescued EVERY animal this round!" : `${e.name} will walk with you. The others wait at the Rescue Center.`];
+    if (e.final) lines.push("Read the RESCUE BOARD at home for new calls."); else if (!advLeft()) lines.push("Everyone is safe but one... look for STAR GLADE in CLOVER HILLS."); }
+  else if (e.kind === "chest") { addCoins(3); lines = [`The box popped open! +3 ${kid.coin}`]; }
+  else { advGates(); addCoins(5); lines = [e.won, `+5 ${kid.coin}`]; }
+  advKeep(); save(); advHud(); chip(e.kind === "animal" ? "win" : "open"); if (e.kind === "animal") confetti(e.final ? 160 : 60);
+  advSay(lines);
+}
+
+/* ----- world update and drawing ----- */
+function advUpdate(dt) {
+  if (Q.enc) { Q.enc.hop = Math.max(0, Q.enc.hop - dt); Q.enc.shake = Math.max(0, Q.enc.shake - dt); return; }
+  if (Q.title) return;
+  if (Q.banner > 0) { Q.banner -= dt; if (Q.banner <= 0) $("#gbban").hidden = true; }
+  if (Q.wipe) { Q.wipe.t += dt / 900; if (Q.wipe.t >= 1) { const cb = Q.wipe.cb; Q.wipe = null; cb(); } return; }
+  if (Q.dlg) { const d = Q.dlg, len = d.lines[d.i].length; if (d.n < len) { d.acc += dt; let ch = false; while (d.acc > 26 && d.n < len) { d.acc -= 26; d.n++; ch = true; if (d.n % 3 === 0) chip("blip"); } if (ch) dlgDraw(); } }
+  if (Q.mv) { Q.mv.t += dt / 170; if (Q.mv.t >= 1) { Q.mv = null; Q.fol.fx = Q.fol.x; Q.fol.fy = Q.fol.y; const a = advArea(Q.x, Q.y); if (a !== Q.area) { Q.area = a; const b = $("#gbban"); b.textContent = a; b.hidden = false; Q.banner = 1800; } } }
+  if (!Q.mv && !Q.dlg && !Q.menu && Q.held.length) {
+    const d = Q.held[Q.held.length - 1], nx = Q.x + DIRS[d][0], ny = Q.y + DIRS[d][1]; Q.dir = d;
+    if (advBlocked(nx, ny)) { if (Q.clock - (Q.bumpAt || 0) > 350) { Q.bumpAt = Q.clock; chip("bump"); } }
+    else { Q.fol = { fx: Q.fol.x, fy: Q.fol.y, x: Q.x, y: Q.y }; Q.mv = { fx: Q.x, fy: Q.y, t: 0 }; Q.x = nx; Q.y = ny; Q.steps++; }
+  }
+}
+function advDraw() {
+  const c = $("#gbc"), g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  if (Q.enc) return drawEnc(g);
+  if (Q.title) return drawTitle(g);
+  const t = Q.mv ? Q.mv.t : 1, lerp = (a, b) => a + (b - a) * Math.min(1, t);
+  const px = (Q.mv ? lerp(Q.mv.fx, Q.x) : Q.x) * 16, py = (Q.mv ? lerp(Q.mv.fy, Q.y) : Q.y) * 16;
+  const cx = Math.round(Math.max(0, Math.min(AW * 16 - 160, px - 72))), cy = Math.round(Math.max(0, Math.min(AH * 16 - 144, py - 64)));
+  const wf = Math.floor(Q.clock / 450) % 2, x0 = Math.floor(cx / 16), y0 = Math.floor(cy / 16);
+  for (let ty = y0; ty <= y0 + 9 && ty < AH; ty++) for (let tx = x0; tx <= x0 + 10 && tx < AW; tx++) { const ch = advGrid[ty][tx]; g.drawImage(ch === "~" ? ATILE["~" + wf] : ATILE[ch] || ATILE["."], tx * 16 - cx, ty * 16 - cy); }
+  const list = [], bob = Math.floor(Q.clock / 400) % 2, q = S.quest;
+  for (const e of advEnts) { if (e.kind === "gate") { if (!q.done[e.id]) list.push({ y: e.y * 16 - 100, bang: [e.x * 16 + 5, e.y * 16 - 7] }); continue; }
+    const p = advPos(e); if (!p) continue; const done = !!q.done[e.id];
+    const img = e.kind === "npc" ? AIMG.rosa : e.kind === "chest" ? (done ? AIMG.chestOpen : AIMG.chest) : AIMG[e.id];
+    list.push({ y: p.y * 16, img, x: p.x * 16, oy: e.kind === "animal" && ((bob + e.x) % 2) ? -1 : 0, bang: !done && e.kind !== "npc" && !(e.final && advLeft()) ? [p.x * 16 + 5, p.y * 16 - 8] : null }); }
+  if (q.follow) { const f = Q.fol; list.push({ y: (Q.mv ? lerp(f.fy, f.y) : f.y) * 16 - 1, x: (Q.mv ? lerp(f.fx, f.x) : f.x) * 16, img: AIMG[q.follow], oy: Q.mv && t < .5 ? -2 : 0 }); }
+  const walk = Q.mv ? (Q.steps % 2 ? (t < .5 ? 1 : 0) : (t < .5 ? 2 : 0)) : 0, side = Q.dir === "left" || Q.dir === "right";
+  list.push({ y: py, x: px, img: AIMG[Q.dir + (side ? Math.min(1, walk) : walk)] });
+  list.sort((a, b) => a.y - b.y);
+  for (const d of list) if (d.img) g.drawImage(d.img, Math.round(d.x - cx), Math.round(d.y - cy + (d.oy || 0)));
+  for (const d of list) if (d.bang) g.drawImage(AIMG.bang, d.bang[0] - cx, d.bang[1] - cy - bob);
+  if (Q.wipe) { const w = Q.wipe.t; if (w < .4) { if (Math.floor(w * 20) % 2) { g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(0, 0, 160, 144); } } else { const k = (w - .4) / .6; g.fillStyle = "#2b1b3d"; for (let r = 0; r < 9; r++) { const ww = Math.ceil(160 * k); g.fillRect(r % 2 ? 160 - ww : 0, r * 16, ww, 16); } } }
+}
+function drawSky(g, H, ground) { g.fillStyle = "#bfeaff"; g.fillRect(0, 0, 160, H); g.fillStyle = "#ffffff"; for (const [x, y, w] of [[14, 10, 22], [20, 7, 10], [112, 16, 26], [120, 13, 12], [70, 5, 14]]) g.fillRect((x + Math.floor(Q.clock / 900)) % 180 - 20, y, w, 3); g.fillStyle = "#a7e58a"; for (let x = 0; x < 160; x += 2) { const h = 6 + Math.round(5 * Math.sin(x / 17) + 3 * Math.sin(x / 7)); g.fillRect(x, ground - h, 2, h); } g.fillStyle = "#8ed66a"; g.fillRect(0, ground, 160, H - ground); g.fillStyle = "#6dbd50"; for (let i = 0; i < 14; i++) g.fillRect((i * 37) % 160, ground + 4 + (i * 11) % (H - ground - 5), 2, 1); }
+function drawEnc(g) {
+  const E = Q.enc, e = E.e; drawSky(g, 72, 44);
+  g.fillStyle = "#6dbd50"; g.fillRect(92, 54, 56, 6); g.fillRect(98, 52, 44, 10); g.fillRect(14, 64, 44, 8);
+  const hop = E.hop > 0 ? Math.round(Math.abs(Math.sin(E.hop / 95)) * 7) : (Math.floor(Q.clock / 500) % 2), sx = E.shake > 0 ? Math.round(Math.sin(E.shake / 25) * 3) : 0;
+  const img = e.kind === "chest" ? AIMG.chest : AIMG[e.id];
+  g.drawImage(img, 0, 0, 16, 16, 96 + sx, 9 - hop, 48, 48);
+  g.drawImage(AIMG.up0, 0, 0, 16, 16, 20, 38, 32, 32);
+  for (let i = 0; i < E.need; i++) g.drawImage(i < E.hearts ? AIMG.heart : AIMG.heart0, 0, 0, 7, 7, 6 + i * 17, 6, 14, 14);
+}
+function drawTitle(g) {
+  drawSky(g, 144, 104); const row = ["puppy", "kitten", "bunny", "duck", "fox", "pony", "unicorn"];
+  row.forEach((k, i) => { const up = Math.round(Math.abs(Math.sin(Q.clock / 260 + i * .9)) * 5); g.drawImage(AIMG[k], 6 + i * 22, 112 - up); });
+  g.drawImage(AIMG.down0, 0, 0, 16, 16, 64, 68, 32, 32);
+}
+
 /* ---------- shop ---------- */
 function renderShop() {
   show("shop"); $("#coins").textContent = S.coins; $("#shopBadge").textContent = kid.shopName; $("#shopHint").textContent = kid.shopHint;
@@ -1272,7 +1667,7 @@ $("#itemGrid").onclick = (e) => { const b = e.target.closest(".item"); if (!b) r
 /* ---------- grown-ups ---------- */
 let resetArmed = false;
 function renderGrown() {
-  show("grown"); $("#grownHint").textContent = kidId === "camila" ? "Spelling jobs practice this week's list a different way each: dictation, proofreading, letter order, and the week's phonics pattern. Rescue Math starts at 2nd grade (Level 1) and adapts per job: three first-try answers move up, two problems that end wrong move down. A first wrong answer opens a picture hint (array, place columns, fraction bars, number line); solving after the hint pays half and resets the streak. About 1 in 5 math problems is a stretch from the next level that never costs a level. Levels: 1 = 2nd grade, 2 = 3rd grade, 3 = solid 3rd grade, 4 = 4th grade." : "Each quest practices sight-word recognition a different way: word-to-meaning, letter order, letter identity, visual memory, sorting, speed recognition, sentence order, and reading aloud. Two wrong taps end a word with no pay, so guessing through every option never works. Three ZPD layers: per-quest levels, bonus words at level 3, and missed words returning more often. Minecraft Math is four tap-only number-sense quests (counting, more and fewer, putting together and taking away, number order) that start with numbers to 5 and climb to 20 on the same three-in-a-row rule; a first wrong answer shows the pictures numbered and counts them out loud. Every problem is a block in the mine: a right answer lets him smash it for building blocks (two on the first try, one after a miss, none when the word ends wrong). He spends blocks in his world, crafts pickaxes that find rarer ore, and fills build orders that count each block out loud as he places it.";
+  show("grown"); $("#grownHint").textContent = kidId === "camila" ? "Spelling jobs practice this week's list a different way each: dictation, proofreading, letter order, and the week's phonics pattern. Rescue Math starts at 2nd grade (Level 1) and adapts per job: three first-try answers move up, two problems that end wrong move down. A first wrong answer opens a picture hint (array, place columns, fraction bars, number line); solving after the hint pays half and resets the streak. About 1 in 5 math problems is a stretch from the next level that never costs a level. Levels: 1 = 2nd grade, 2 = 3rd grade, 3 = solid 3rd grade, 4 = 4th grade. Pet Rescue Adventure is the same work in a different wrapper: she walks a map, and every lost animal, locked box and blocked path runs these same jobs at her current levels until she has earned its hearts (3 per animal in round 1, 4 in round 2, 5 after that; 3 per blocked path; 1 per box; 5 for the unicorn). Only right answers earn hearts. The map resets with each new weekly list." : "Each quest practices sight-word recognition a different way: word-to-meaning, letter order, letter identity, visual memory, sorting, speed recognition, sentence order, and reading aloud. Two wrong taps end a word with no pay, so guessing through every option never works. Three ZPD layers: per-quest levels, bonus words at level 3, and missed words returning more often. Minecraft Math is four tap-only number-sense quests (counting, more and fewer, putting together and taking away, number order) that start with numbers to 5 and climb to 20 on the same three-in-a-row rule; a first wrong answer shows the pictures numbered and counts them out loud. Every problem is a block in the mine: a right answer lets him smash it for building blocks (two on the first try, one after a miss, none when the word ends wrong). He spends blocks in his world, crafts pickaxes that find rarer ore, and fills build orders that count each block out loud as he places it.";
   $("#statTable").innerHTML = `<tr><th>Job</th><th>Level</th><th>Best</th><th>Done</th><th>First-try %</th></tr>` + kid.rooms.concat(kid.mathRooms || []).map(r => { const L = lv(r.id); return `<tr><td>${r.icon} ${r.name}</td><td>${NOLEVEL[r.id] ? "–" : L.level + " / " + MAX_LEVEL + (MATH[r.id] ? ` (${grades()[L.level - 1]})` : "")}</td><td>${NOLEVEL[r.id] ? "–" : L.best}</td><td>${L.attempts}</td><td>${L.attempts ? Math.round(L.correct / L.attempts * 100) + "%" : "–"}</td></tr>`; }).join("") + `<tr><td><b>Words seen right at least once</b></td><td colspan="4">${Object.keys(S.mastered).length} of ${WORDS.length + (kid.bonus ? kid.bonus.length : 0)}</td></tr>`;
   $("#resetMsg").textContent = ""; $("#resetBtn").textContent = "Reset this player"; resetArmed = false; renderSync();
 }
@@ -1311,10 +1706,10 @@ async function pullAll(first) {
   } catch (e) { syncStatus = "Offline. Playing on this computer's copy."; }
   return changed;
 }
-function refreshAfterPull() { if (!$("#lobby").hidden) renderLobby(); else if (!$("#world").hidden) renderWorld(); else if (!$("#pick").hidden) renderPick(); else if (!$("#shop").hidden) renderShop(); else if (!$("#grown").hidden) renderGrown(); if (kidId) $("#coins").textContent = S.coins; }
+function refreshAfterPull() { if (advBusy()) { if (!Q.enc && !Q.dlg && !Q.menu && !Q.wipe && !Q.mv) { const q = advQuest(); Object.assign(Q, { x: q.x, y: q.y, fol: { x: q.x, y: q.y, fx: q.x, fy: q.y } }); advHud(); } } else if (!$("#lobby").hidden) renderLobby(); else if (!$("#world").hidden) renderWorld(); else if (!$("#pick").hidden) renderPick(); else if (!$("#shop").hidden) renderShop(); else if (!$("#grown").hidden) renderGrown(); if (kidId) $("#coins").textContent = S.coins; }
 /* only redraw when she isn't mid-problem */
 const firstJoin = () => { try { return localStorage.getItem("wq-sync-joined") !== syncCode; } catch (e) { return true; } };
-const pullAndRefresh = (first) => pullAll(first).then(ch => { if (ch && $("#play").hidden) refreshAfterPull(); else if (!$("#grown").hidden) renderSync(); });
+const pullAndRefresh = (first) => pullAll(first).then(ch => { if (ch && $("#play").hidden && !advEnc()) refreshAfterPull(); else if (!$("#grown").hidden) renderSync(); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pullAndRefresh(firstJoin()); });
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function newCode() { const a = new Uint32Array(10); crypto.getRandomValues(a); const s = [...a].map(n => CODE_CHARS[n % CODE_CHARS.length]).join(""); return s.slice(0, 5) + "-" + s.slice(5); }
