@@ -274,7 +274,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .recipe { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; border: 0; border-radius: 6px; background: var(--soft); border-bottom: 4px solid var(--panel-edge); padding: 10px 12px; margin-top: 8px; cursor: pointer; font-family: var(--body); font-weight: 800; font-size: 15px; color: var(--fg); text-align: left; }
 .recipe.no { opacity: .6; } .recipe .blk, .recipe img { width: 30px; height: 30px; image-rendering: pixelated; } .recipe .arrow { font-family: var(--display); font-size: 22px; padding: 0 4px; } .recipe .nm { margin-left: auto; text-align: right; } .recipe small { display: block; color: var(--muted); font-size: 13px; }
 @media (max-width: 420px) { .blk.big { width: 68px; height: 68px; } .miner { width: 48px; height: 60px; } .miner .pk { left: 35px; width: 36px; height: 36px; } .mhaul { display: none; } }
-/* Camila: Pet Rescue Adventure (handheld console) */
+/* Pet Rescue Adventure and Crystal Quest (handheld console); .gb.luca is his green one */
 .gb { max-width: 560px; margin: 0 auto; box-sizing: border-box; width: 100%; background: linear-gradient(#ffa9cb, #ff7fb0); border-radius: 22px 22px 56px 22px; padding: 12px 14px 16px; box-shadow: 0 6px 0 #c9558a, 0 14px 30px rgba(120, 40, 80, .22); --px: "Press Start 2P", "Courier New", monospace; }
 .gbtop { display: flex; align-items: center; gap: 8px; color: #fff; font: 10px var(--px); letter-spacing: 1px; margin: 0 4px 8px; text-shadow: 0 2px 0 #c9558a; }
 .gbled { width: 8px; height: 8px; border-radius: 50%; background: #7cff9b; box-shadow: 0 0 6px #7cff9b; }
@@ -312,6 +312,12 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 @media (hover: none) { .gbhelp { display: none; } }
 #qslot { display: none; } .gb.enc #qslot { display: block; margin-top: 12px; } .gb.enc .gbpad, .gb.enc .gbhelp { display: none; }
 .gb.enc #qslot .panel { border: 4px solid #2b1b3d; border-radius: 14px; box-shadow: inset 0 0 0 3px #ffa9cb; padding: 16px; }
+.gb.luca { background: linear-gradient(#8fd65a, #5aa52e); box-shadow: 0 6px 0 #3b7a1f, 0 14px 30px rgba(30, 70, 20, .25); border-radius: 12px 12px 30px 12px; }
+.gb.luca .gbtop { text-shadow: 0 2px 0 #3b7a1f; } .gb.luca .gbscreen { background: #1d1a24; border-radius: 6px; }
+.gb.luca .gbdlg, .gb.luca .gbmenu { box-shadow: inset 0 0 0 .6cqw #8fd65a; border-radius: 1cqw; } .gb.luca .gbdlg i, .gb.luca .gbmenu button.on::before { color: #2f7d1c; }
+.gb.luca .gbtitle b { color: #7fe0ff; text-shadow: .9cqw .9cqw 0 #000; } .gb.luca .gbtitle em { background: #8fd65a; }
+.gb.luca .gbmid button { background: #3b7a1f; box-shadow: 0 3px 0 #255214; } .gb.luca .ab button { background: #c9443a; box-shadow: 0 4px 0 #7d2019; }
+.gb.luca.enc #qslot .panel { box-shadow: inset 0 0 0 3px #8fd65a; border-radius: 8px; }
 .advcard { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
 </style>
 
@@ -328,12 +334,12 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 
   <section id="quest" hidden>
     <div class="gb" id="gb">
-      <div class="gbtop"><span class="gbled"></span><span>PET RESCUE ADVENTURE</span></div>
+      <div class="gbtop"><span class="gbled"></span><span id="gbname">PET RESCUE ADVENTURE</span></div>
       <div class="gbscreen" id="gbscreen">
         <canvas id="gbc" width="160" height="144"></canvas>
         <div class="gbhud" id="gbhud"></div>
         <div class="gbban" id="gbban" hidden></div>
-        <div class="gbtitle" id="gbtitle" hidden><b>PET RESCUE</b><em>ADVENTURE</em><small>PRESS A TO START</small></div>
+        <div class="gbtitle" id="gbtitle" hidden><b id="gbt1">PET RESCUE</b><em id="gbt2">ADVENTURE</em><small>PRESS A TO START</small></div>
         <div class="gbmenu" id="gbmenu" hidden></div>
         <div class="gbdlg" id="gbdlg" hidden></div>
       </div>
@@ -348,7 +354,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
   </section>
 
   <section id="lobby" hidden>
-    <div class="panel advcard" id="advPanel" hidden style="margin-bottom:16px"><div><h2 style="margin:0">Pet Rescue Adventure</h2><div class="hint" style="margin:0" id="advText"></div></div><button class="btn mint" id="advBtn">🎮 Play</button></div>
+    <div class="panel advcard" id="advPanel" hidden style="margin-bottom:16px"><div><h2 style="margin:0" id="advTitle">Pet Rescue Adventure</h2><div class="hint" style="margin:0" id="advText"></div></div><button class="btn mint" id="advBtn">🎮 Play</button></div>
     <div class="panel">
       <div class="mission">
         <svg class="ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--panel-edge)" stroke-width="9"/><circle id="ringFill" cx="36" cy="36" r="30" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 36 36)"/><text id="ringPct" x="36" y="41" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="16" fill="currentColor">0%</text></svg>
@@ -470,7 +476,7 @@ const PROFILES = {
     ],
   },
   luca: {
-    name: "Luca", face: "⛏️", tagline: "Minecraft World · sight words", worldTitle: `Luca's <span>Minecraft</span> World`, mine: true,
+    name: "Luca", face: "⛏️", tagline: "Minecraft World · sight words", worldTitle: `Luca's <span>Minecraft</span> World`, mine: true, quest: true,
     label: "Pre-K sight words · Set 1 + bonus",
     coin: "💎", coinName: "emeralds", mission: 30, shelfTitle: "My world", shopName: "Villager trades", shopHint: "Trade emeralds for blocks, tools and mobs to build your world.",
     roomsHint: "Every right answer lets you mine a block. Keep the blocks to build your world. Three in a row moves you up a level.",
@@ -544,7 +550,9 @@ const AUDIO_BASE = "audio/";
 const PHRASES = ["Yes!", "Nailed it!", "Super!", "You got it!", "Wow!", "Great job!", "Match!", "Try again.", "Not that one.", "Almost.", "Which word is missing?", "Find the word", "Level up!", "Perfect round!", "Great practice!", "Hello! Can you hear me? Sound is working.",
   "Read the sign. Which picture matches?", "Craft the word. Tap the letter blocks in order.", "A creeper blew a letter off the sign. Which one goes back?", "Read the villager's sign out loud, then tap it.", "Which word is spelled wrong? Tap it.", "Now type it the right way.", "Which spelling is right?", "Write the missing word.", "Spell it with the magnets.", "Mission complete!", "Which sign says", "Sort the loot. Which chest does it go in?", "Minecart dash! Tap the cart that says", "Oh no, the cart got away! Try again.", "Build the sentence. Tap the words in order.", "The word is",
   "How many? Count them, then tap the number.", "Which chest has more? Tap it.", "Which chest has fewer? Tap it.", "Put them together. How many in all?", "A creeper blew some up! How many are left?", "Tap the number you hear.", "What number comes next?", "Which number is missing?", "Which number is bigger? Tap it.", "Count with me.", "plus", "take away", "equals what?", "The answer is", "Which number is smaller? Tap it.",
-  "Build order! Count the blocks as you place them. Place", "Order complete!", "You crafted it!", "Go mining to get more blocks.", "Tap the treasure chest!"];
+  "Build order! Count the blocks as you place them. Place", "Order complete!", "You crafted it!", "Go mining to get more blocks.", "Tap the treasure chest!",
+  /* Crystal Quest: everything Miner Max and the signs say, spoken for Luca */
+  "Hi Luca! I'm Miner Max.", "The Great Crystal is lost deep in the cave!", "Find all the shiny shards to wake it up.", "Walk up to a shard and press A.", "Go inside your house?", "Start a new crystal quest?", "This is the crystal board.", "Find all the shards. Then find the Great Crystal.", "You found the Great Crystal! You did it!", "A new quest! The shards are hidden again.", "You found everything!", "Read the board by your house to play again.", "You have all the shards!", "The Great Crystal is at the bottom of the Crystal Cave.", "Find the shiny shards, Luca!", "Press B and I will tell you where to look.", "You found them all. Great mining!", "The chest is open. You got the emeralds!", "A treasure chest!", "Do one quest to open it.", "This one is safe at home.", "The Great Crystal is asleep.", "Get your quests right to wake it up.", "Get your quests right to dig it out.", "You stepped back. It is still waiting.", "You woke the Great Crystal!", "You win! The whole cave is glowing.", "It will float along with you.", "You have every shard! Now find the Great Crystal.", "The chest popped open!", "Follow the path to the cave.", "A shard is hiding in the Green Hills.", "A shard is hiding in the Old Mine.", "A shard is hiding in the Lava Cave.", "A shard is hiding in the Crystal Cave.", "Rocks block the way into the cave!", "Get your quests right to dig through.", "You dug through! The Old Mine is open.", "Rocks block the cave. Dig them out!", "Hot lava! You need a bridge.", "Get your quests right to build it.", "You built a bridge! The Lava Cave is open.", "Lava is in the way. Build a bridge!", "A big iron door. It is locked.", "Get your quests right to open it.", "The door is open! This is the Crystal Cave.", "The iron door is locked. Open it!", "The Great Crystal!", "A red shard!", "You got the red shard!", "An orange shard!", "You got the orange shard!", "A yellow shard!", "You got the yellow shard!", "A green shard!", "You got the green shard!", "A blue shard!", "You got the blue shard!", "A purple shard!", "You got the purple shard!", "A pink shard!", "You got the pink shard!", "A white shard!", "You got the white shard!"];
 const clipCache = {}; let playingClip = null; let clipsWork = null;
 function clip(k) { if (!clipCache[k]) { const a = new Audio(AUDIO_BASE + encodeURIComponent(k) + ".mp4"); a.preload = "auto"; clipCache[k] = a; } return clipCache[k]; }
 function allWords() { let out = []; for (const pr of Object.values(PROFILES)) out = out.concat(pr.words || [], pr.bonus || []); return out; }
@@ -604,7 +612,7 @@ $("#kids").onclick = (e) => { const b = e.target.closest(".kid"); if (b) pickKid
 $("#switchBtn").onclick = () => { try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); };
 function show(id) { if (id !== "quest") advHide(); for (const s of ["pick", "quest", "lobby", "play", "shop", "grown", "world"]) $("#" + s).hidden = s !== id; }
 function pickKid(id) {
-  kidId = id; kid = PROFILES[id]; WORDS = kid.words; S = loadState(id);
+  kidId = id; kid = PROFILES[id]; WORDS = kid.words; S = loadState(id); TH = ADV[id] || null;
   if (S.day !== today) { S.day = today; S.dayCoins = 0; S.missionDone = false; save(); }
   try { localStorage.setItem("wq-last", id); } catch (e) {}
   document.documentElement.setAttribute("data-kid", id);
@@ -617,7 +625,7 @@ function renderLobby() {
   show("lobby"); stopAudio(); $("#coins").textContent = S.coins;
   const pct = Math.min(1, S.dayCoins / kid.mission); $("#ringFill").setAttribute("stroke-dashoffset", 188.5 * (1 - pct)); $("#ringPct").textContent = Math.round(pct * 100) + "%";
   $("#missionText").textContent = S.missionDone ? `Mission complete! Keep earning ${kid.coinName} for the ${kid.shopName.toLowerCase()}.` : `Earn ${kid.mission} ${kid.coinName} today. ${S.dayCoins} so far.`;
-  $("#advPanel").hidden = !kid.quest; if (kid.quest) { advQuest(); $("#advText").textContent = `Rescued ${advRescued()} of ${advAnimals().length} this week` + (S.rounds ? ` · ${S.rounds} round${S.rounds > 1 ? "s" : ""} finished` : ""); }
+  $("#advPanel").hidden = !kid.quest; if (kid.quest) { advQuest(); $("#advTitle").textContent = TH.card; $("#advText").textContent = TH.t.card(advRescued(), advAnimals().length, S.rounds || 0); }
   $("#roomsHint").textContent = kid.roomsHint;
   $("#rooms").innerHTML = kid.rooms.map(r => { const L = lv(r.id); const t = kid.titles[Math.min(L.level - 1, kid.titles.length - 1)]; return `<button class="room" data-room="${r.id}"><span class="icon">${r.icon}</span><b>${r.name}</b><small>${r.blurb}</small><span class="lvl">Level ${L.level} · ${t} <span class="dots">${[0, 1, 2].map(i => `<i class="${i < L.streak ? "on" : ""}"></i>`).join("")}</span></span></button>`; }).join("")
     + `<button class="room all" data-room="all"><span class="icon">${kid.face}</span><b>Full shift</b><small>A mix of every job, one after another</small><span class="lvl">Best for a quick 10 minutes</span></button>`;
@@ -1319,10 +1327,10 @@ $("#mineBtn").onclick = () => startRoom("all"); $("#worldBack").onclick = () => 
 $("#dayBtn").onclick = () => { S.night = !S.night; save(); $("#wwrap").classList.toggle("night", S.night); $("#dayBtn").textContent = S.night ? "☀️" : "🌙"; };
 $("#shelf").addEventListener("click", (e) => { if (e.target.closest("#miniWorld")) renderWorld(); });
 
-/* ---------- Camila: Pet Rescue Adventure ----------
+/* ---------- Camila: Pet Rescue Adventure (and the engine Luca's Crystal Quest shares) ----------
    A handheld-style overworld (160x144 screen, 16px tiles, D-pad + A/B). She walks the valley and finds lost animals, locked boxes and blocked paths.
    Nothing opens without schoolwork: each one starts an "encounter" that runs her normal jobs (same levels, hints, coins and audio) until she has earned enough hearts.
-   Turned on by `quest: true` in a profile. All art is drawn here from pixel strings and canvas calls (original art, no image files).
+   Turned on by `quest: true` in a profile, with a theme of the same name in ADV. All art is drawn here from pixel strings and canvas calls (original art, no image files).
    Map legend: . grass  , flowers  ; tall grass  : path  s sand  T tree  R rock  m cliff  ~ water  F fence  b bush  p pen  ^ roof  h wall  D door  S sign  B bridge
    Markers (see ADV_ENTS): P start, digits/letters = animals, x y z w = boxes, G J K = blocked paths, n = ranger, U = unicorn. */
 const ADV_MAP = [
@@ -1376,7 +1384,7 @@ const ADV_ENTS = {
 const ADV_SIGNS = { "5,11": ["SUNNY MEADOW", "East: the old bridge to WHISPER WOODS."], "25,21": ["SHELL LAKE", "West: CLOVER HILLS."] };
 const ADV_SOLID = "TRm~FbpS^hDGJK";
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-const ADV_PAL = { k: "#2b1b3d", w: "#ffffff", s: "#ffd2b0", p: "#ff6fa5", P: "#d6437c", h: "#7a4a2a", H: "#5a3218", b: "#4aa3ff", y: "#ffd94a", o: "#ff9a3c", g: "#aab2bd", G: "#7d8590", c: "#fff1d6", n: "#d29a5e", N: "#8f5a2b", e: "#6fd36a", E: "#2f9a48", r: "#ff4f5e", v: "#b58cff", t: "#3fd6c8", d: "#d9d9e3" };
+const ADV_PAL = { V: "#7a52d1", k: "#2b1b3d", w: "#ffffff", s: "#ffd2b0", p: "#ff6fa5", P: "#d6437c", h: "#7a4a2a", H: "#5a3218", b: "#4aa3ff", y: "#ffd94a", o: "#ff9a3c", g: "#aab2bd", G: "#7d8590", c: "#fff1d6", n: "#d29a5e", N: "#8f5a2b", e: "#6fd36a", E: "#2f9a48", r: "#ff4f5e", v: "#b58cff", t: "#3fd6c8", d: "#d9d9e3" };
 const ADV_SPR = {
   down0: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...khhsssshhk...", "...khsksskshk...", "..kHHssssssHHk..", "..kHkksssskkHk..", "....kppppppk....", "...ksppppppsk...", "...ksppppppsk...", "....kppppppk....", "....kPPPPPPk....", "....kbbkkbbk....", ".....kk..kk.....", "................"],
   down1: ["................", ".....kkkkkk.....", "....khhhhhhk....", "...khhhhhhhhk...", "...khhsssshhk...", "...khsksskshk...", "..kHHssssssHHk..", "..kHkksssskkHk..", "....kppppppk....", "...ksppppppsk...", "...ksppppppsk...", "....kppppppk....", "....kPPPPPPk....", "....kbbkkkkk....", ".....kk.........", "................"],
@@ -1403,6 +1411,165 @@ const ADV_SPR = {
   bang: [".kkk.", "kwwwk", "kwrwk", "kwrwk", "kwwwk", "kwrwk", "kwwwk", ".kkk."],
 };
 const ADV_CHIPS = { ok: [[880, .05]], bump: [[110, .07]], blip: [[620, .025]], start: [[523, .09], [659, .09], [784, .09], [1047, .2]], heart: [[784, .08], [1047, .16]], win: [[523, .1], [659, .1], [784, .1], [1047, .14], [784, .1], [1047, .32]], enc: [[330, .07], [440, .07], [330, .07], [440, .07], [660, .2]], open: [[196, .1], [262, .1], [330, .1], [392, .22]], menu: [[440, .05], [660, .05]] };
+/* ---------- Luca: Crystal Quest ----------
+   The same handheld engine with a cave theme. He hunts eight colored shards, then the Great Crystal. Every line of talk is also spoken (he is pre-K), from recorded clips in PHRASES.
+   Map legend: . grass  , flowers  : dirt path  T tree  ~ water  ^ roof  h wall  D door  S sign  p stone stand  c cave floor  r rails  M mushroom  W rock wall  O gold ore  I iron ore  t torch  L lava  k crystal floor  X crystal cluster  B stone bridge
+   Markers: P start, 1-8 shards, U Great Crystal, x y z w chests, G rocks, J lava gap, K iron door, n Miner Max. */
+const LUCA_MAP = [
+  "TTTTTTTTTTTTTTTWWWWWWWWWWWWWWWWW",
+  "T,.^^^..ppppp.TWcccWccc4ccWccccW",
+  "T..^^^..ppppp.TWcWcWcWWWWcWcWWcW",
+  "T..hDh........TWcWcccccccccctWcW",
+  "T,S.P....n..,.TWcWWWcWWIWWcWWWcW",
+  "T...:.........TWcccccrrrrrrcccyW",
+  "T...::::::::::GccccWcWWWOWcWWWcW",
+  "T.,.:...T...1.TWcWcWcccc3ccWcccW",
+  "T...:.~~...T..TWcWcWWWcWWWcWcWWW",
+  "T.2.:.~~..,.x.TWcccccWcccWcccc5W",
+  "T..T:.........TWWWtWcWWWcWWWcWWW",
+  "T....S..,..T..TWMcccccccccccccMW",
+  "TTTTTTTTTTTTTTTWWWWWWWWWJWWWWWWW",
+  "WWWWWWWWWWWWWWWWcccccccccccccccW",
+  "WkkkXkkkkkXkkkWWcLLLcccWcccLLLcW",
+  "Wk8kkkXkkkkkwkWWc6LLcWcccWcLL7cW",
+  "WkkXkkkkkXkkkkWWcccccWWcWWcccccW",
+  "WXkkkkXkkkkkXkWWWWcWWWcccWWWcWWW",
+  "WkkkkkkkkkXkkkkKccccLLcMcLLccczW",
+  "WkXkkkkkkkkkkXWWcWWcLLcccLLcWWWW",
+  "WWWWWXkkXWWWWWWWcccccccWcccccccW",
+  "WXkkkkkkkkkkkXWWWWWWWWWWWWWWWWWW",
+  "WkkkXkkkkkXkkkWWWWWWWWWWWWWWWWWW",
+  "WkkkkkkUkkkkkkWWWWWWWWWWWWWWWWWW",
+  "WXkkkkkkkkkkkXWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+];
+const LUCA_ENTS = {
+  "1": { id: "shard1", kind: "animal", name: "RED SHARD", job: "signs", meet: "A red shard!", won: "You got the red shard!" },
+  "2": { id: "shard2", kind: "animal", name: "ORANGE SHARD", job: "count", meet: "An orange shard!", won: "You got the orange shard!" },
+  "3": { id: "shard3", kind: "animal", name: "YELLOW SHARD", job: "load", base: "c", meet: "A yellow shard!", won: "You got the yellow shard!" },
+  "4": { id: "shard4", kind: "animal", name: "GREEN SHARD", job: "fixsign", base: "c", meet: "A green shard!", won: "You got the green shard!" },
+  "5": { id: "shard5", kind: "animal", name: "BLUE SHARD", job: "more", base: "c", meet: "A blue shard!", won: "You got the blue shard!" },
+  "6": { id: "shard6", kind: "animal", name: "PURPLE SHARD", job: "dash", base: "c", meet: "A purple shard!", won: "You got the purple shard!" },
+  "7": { id: "shard7", kind: "animal", name: "PINK SHARD", job: "blocks", base: "c", meet: "A pink shard!", won: "You got the pink shard!" },
+  "8": { id: "shard8", kind: "animal", name: "WHITE SHARD", job: "sentence", base: "k", meet: "A white shard!", won: "You got the white shard!" },
+  "U": { id: "crystal", kind: "animal", name: "GREAT CRYSTAL", final: true, base: "k", job: ["signs", "load", "fixsign", "count", "craft", "blocks"], meet: "The Great Crystal!" },
+  "x": { id: "box1", kind: "chest", job: "tags" }, "y": { id: "box2", kind: "chest", job: "sort", base: "c" }, "z": { id: "box3", kind: "chest", job: "craft", base: "c" }, "w": { id: "box4", kind: "chest", job: "orders", base: "k" },
+  "G": { id: "gate1", kind: "gate", name: "ROCKS", job: "count", closed: "G", open: ":", say: ["Rocks block the way into the cave!", "Get your quests right to dig through."], won: "You dug through! The Old Mine is open.", block: "Rocks block the cave. Dig them out!" },
+  "J": { id: "gate2", kind: "gate", name: "LAVA", job: "craft", closed: "J", open: "B", say: ["Hot lava! You need a bridge.", "Get your quests right to build it."], won: "You built a bridge! The Lava Cave is open.", block: "Lava is in the way. Build a bridge!" },
+  "K": { id: "gate3", kind: "gate", name: "IRON DOOR", job: "blocks", closed: "K", open: "c", say: ["A big iron door. It is locked.", "Get your quests right to open it."], won: "The door is open! This is the Crystal Cave.", block: "The iron door is locked. Open it!" },
+  "n": { id: "max", kind: "npc", name: "MINER MAX" },
+};
+const LUCA_WHERE = { "GREEN HILLS": "A shard is hiding in the Green Hills.", "OLD MINE": "A shard is hiding in the Old Mine.", "LAVA CAVE": "A shard is hiding in the Lava Cave.", "CRYSTAL CAVE": "A shard is hiding in the Crystal Cave." };
+const LUCA_SHARDS = [["#ff4f5e", "#b3202e"], ["#ff9a3c", "#c2601a"], ["#ffd94a", "#c79a12"], ["#6fd36a", "#2f9a48"], ["#4aa3ff", "#2466c2"], ["#b58cff", "#7a52d1"], ["#ff8fc0", "#d6437c"], ["#f4f7ff", "#aab2bd"]];
+const LUCA_SPR = {
+  down: ["................", "....kkkkkkkk....", "...kyyywwyyyk...", "...kyyyyyyyyk...", "..kkkkkkkkkkkk..", "...kssssssssk...", "...kskssssksk...", "...kssssssssk...", "....kkkkkkkk....", "...kttttttttk...", "..ksttttttttsk..", "..ksttttttttsk..", "...kkbbbbbbkk...", "....kbbkkbbk....", "....kNNkkNNk....", ".....kk..kk....."],
+  up: ["................", "....kkkkkkkk....", "...kyyyyyyyyk...", "...kyyyyyyyyk...", "..kkkkkkkkkkkk..", "...khhhhhhhhk...", "...khhhhhhhhk...", "...kssssssssk...", "....kkkkkkkk....", "...kttttttttk...", "..ksttttttttsk..", "..ksttttttttsk..", "...kkbbbbbbkk...", "....kbbkkbbk....", "....kNNkkNNk....", ".....kk..kk....."],
+  left: ["................", "....kkkkkkkk....", "...kwyyyyyyyk...", "...kyyyyyyyyk...", "..kkkkkkkkkkk...", "...ksssssshk....", "...ksksssshk....", "...ksssssshk....", "....kkkkkkk.....", "....kttttttk....", "....kttstttk....", "....kttstttk....", "....kbbbbbbk....", ".....kbbbbk.....", ".....kNNNNk.....", "......kkkk......"],
+  shard: ["................", ".......kk.......", "......kvvk......", ".....kvwvvk.....", ".....kvwvvk.....", "....kvwvvvVk....", "....kvwvvvVk....", "....kvvvvvVk....", "....kvvvvvVk....", "....kvvvvVVk....", ".....kvvvVk.....", ".....kvvVVk.....", "......kvVk......", ".......kk.......", "................", "................"],
+  crystal: [".......kk.......", "......kwwk......", ".....kwvvbk.....", "....kwvvvbbk....", "...kwvvvvbbtk...", "..kwpvvvvbbttk..", "..kwpvvvvbbttk..", "..kppvvvvbbtek..", "..kppvvvvbbtek..", "...kppvvvbbtk...", "....kpvvvbbk....", ".....kpvvbk.....", "......kvvk......", ".......kk.......", "................", "................"],
+};
+function artLuca() {
+  const AIMG = {}, K = "#1d1a24", R = (g, x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const mk = (...fns) => { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"); fns.forEach(f => f(g)); return c; };
+  const spots = (pts, w, h, col) => (g) => { for (const [x, y] of pts) R(g, x, y, w, h, col); };
+  for (const k of ["chest", "chestOpen", "heart", "heart0", "bang"]) AIMG[k] = advBake(ADV_SPR[k]);
+  const stride = ["....kbbkkkkk....", "....kNNk........", ".....kk........."], side = ["....kbbkkbbk....", "....kNNkkNNk....", ".....kk..kk....."];
+  for (const d of ["down", "up", "left"]) { const a = LUCA_SPR[d], b = a.slice(0, 13).concat(d === "left" ? side : stride); AIMG[d + "0"] = advBake(a); AIMG[d + "1"] = advBake(b); if (d === "left") { AIMG.right0 = advBake(a, null, true); AIMG.right1 = advBake(b, null, true); } else AIMG[d + "2"] = advBake(b, null, true); }
+  AIMG.npc = advBake(LUCA_SPR.down, { y: "#ff9a3c", t: "#c9443a", b: "#5a4a3a", h: "#d9d9e3" });
+  LUCA_SHARDS.forEach(([m, d], i) => { AIMG["shard" + (i + 1)] = advBake(LUCA_SPR.shard, { v: m, V: d }); });
+  AIMG.crystal = advBake(LUCA_SPR.crystal);
+  const grass = (g) => { R(g, 0, 0, 16, 16, "#6fbf3a"); spots([[1, 2], [9, 1], [5, 6], [13, 7], [2, 11], [10, 12]], 2, 2, "#5aa52e")(g); spots([[6, 3], [12, 10], [3, 14]], 2, 1, "#8fd65a")(g); };
+  const dirt = (g) => { R(g, 0, 0, 16, 16, "#a8713f"); spots([[2, 2], [10, 4], [6, 9], [13, 12], [1, 13]], 2, 2, "#8a5a2e")(g); spots([[7, 2], [12, 8], [4, 6]], 2, 1, "#c08a55")(g); };
+  const floor = (g) => { R(g, 0, 0, 16, 16, "#57515f"); spots([[1, 3], [9, 1], [5, 8], [12, 11], [3, 13]], 3, 1, "#454050")(g); spots([[11, 5], [2, 9], [8, 14]], 2, 1, "#6a6473")(g); };
+  const wall = (g) => { R(g, 0, 0, 16, 16, K); for (const [x, y, w] of [[0, 0, 7], [8, 0, 8], [0, 5, 3], [4, 5, 8], [13, 5, 3], [0, 10, 9], [10, 10, 6]]) { R(g, x, y, w, 4, "#3d3846"); R(g, x, y, w, 1, "#4d4858"); } R(g, 0, 15, 16, 1, "#2a2630"); };
+  const ore = (col, lite) => (g) => { for (const [x, y] of [[2, 1], [10, 1], [6, 6], [12, 11], [3, 11]]) { R(g, x, y, 3, 2, col); R(g, x, y, 1, 1, lite); } };
+  const kfloor = (g) => { R(g, 0, 0, 16, 16, "#3b2f5c"); spots([[2, 2], [10, 5], [6, 11], [13, 13]], 2, 1, "#4d3f77")(g); spots([[4, 7], [12, 2], [8, 14]], 1, 1, "#b58cff")(g); spots([[14, 9], [1, 12]], 1, 1, "#7fe0ff")(g); };
+  const lava = (o) => (g) => { R(g, 0, 0, 16, 16, "#ff6a1f"); for (const [x, y] of [[1, 2], [9, 5], [4, 10], [11, 13]]) { R(g, (x + o) % 13, y, 4, 2, "#ffc23c"); R(g, (x + o) % 13 + 1, y, 2, 1, "#fff1a8"); } for (const [x, y] of [[7, 1], [2, 7], [13, 9]]) R(g, (x + o) % 14, y, 2, 1, "#d9421a"); };
+  const water = (o) => (g) => { R(g, 0, 0, 16, 16, "#3f76e4"); for (const [x, y] of [[1, 3], [9, 3], [5, 8], [12, 8], [1, 13], [9, 13]]) R(g, (x + o) % 13, y, 4, 1, "#9cc4ff"); };
+  const stubs = (g) => { for (const x of [0, 13]) { R(g, x, 2, 3, 12, K); R(g, x, 3, 3, 10, "#8d8d8d"); R(g, x, 3, 3, 1, "#b9b9b9"); } };
+  const cobble = (g) => { R(g, 0, 0, 16, 16, "#8d8d8d"); spots([[1, 2], [8, 1], [4, 7], [11, 6], [2, 12], [9, 11]], 4, 3, "#a3a3a3")(g); spots([[6, 4], [13, 10], [0, 9]], 2, 1, "#6b6b6b")(g); };
+  const spire = (x, top, col, lite) => (g) => { R(g, x - 1, top + 2, 5, 14 - top, K); R(g, x, top + 1, 3, 1, K); R(g, x + 1, top, 1, 1, K); R(g, x, top + 2, 3, 13 - top, col); R(g, x + 1, top + 1, 1, 1, col); R(g, x, top + 2, 1, 12 - top, lite); };
+  const ATILE = {
+    ".": mk(grass), ";": mk(grass), ",": mk(grass, spots([[3, 4], [11, 9]], 2, 2, "#ffe56a"), spots([[12, 3], [5, 12]], 2, 2, "#ff6f6f"), spots([[4, 6], [12, 11], [13, 5], [6, 14]], 1, 2, "#2f7d1c")),
+    ":": mk(dirt), "~0": mk(water(0)), "~1": mk(water(3)),
+    "T": mk(grass, (g) => { R(g, 5, 10, 6, 6, K); R(g, 6, 10, 4, 5, "#7a4e22"); R(g, 6, 10, 1, 5, "#a8713f"); R(g, 1, 0, 14, 11, K); R(g, 2, 1, 12, 9, "#2f7d1c"); }, spots([[3, 2], [9, 3], [5, 6], [11, 7]], 2, 2, "#48a82e"), spots([[7, 1], [12, 4], [3, 8]], 2, 1, "#1f5c12")),
+    "^": mk((g) => { R(g, 0, 0, 16, 16, "#b5793f"); for (const y of [3, 7, 11, 15]) R(g, 0, y, 16, 1, "#7a4e22"); }, spots([[5, 0], [12, 4], [3, 8], [10, 12]], 1, 3, "#7a4e22")),
+    "h": mk(cobble, (g) => { R(g, 0, 0, 16, 1, K); R(g, 0, 15, 16, 1, K); R(g, 4, 4, 8, 8, K); R(g, 5, 5, 6, 6, "#9fdcff"); R(g, 7, 5, 1, 6, K); R(g, 5, 8, 6, 1, K); }),
+    "D": mk(cobble, (g) => { R(g, 0, 0, 16, 1, K); R(g, 3, 2, 10, 14, K); R(g, 4, 3, 8, 13, "#a8713f"); R(g, 4, 3, 8, 2, "#c08a55"); R(g, 5, 6, 2, 2, K); R(g, 9, 6, 2, 2, K); R(g, 10, 10, 1, 2, "#ffd94a"); }),
+    "p": mk(grass, (g) => { R(g, 1, 5, 14, 11, K); R(g, 2, 6, 12, 9, "#8d8d8d"); R(g, 2, 6, 12, 2, "#b9b9b9"); R(g, 2, 13, 12, 2, "#6b6b6b"); }),
+    "S": mk(grass, (g) => { R(g, 7, 9, 2, 6, "#7a4e22"); R(g, 6, 14, 4, 1, K); R(g, 2, 2, 12, 8, K); R(g, 3, 3, 10, 6, "#d9b98a"); R(g, 5, 5, 6, 1, "#7a4e22"); R(g, 5, 7, 4, 1, "#7a4e22"); }),
+    "c": mk(floor), "r": mk(floor, spots([[1, 3], [6, 3], [11, 3]], 3, 10, "#7a4e22"), (g) => { for (const y of [4, 10]) { R(g, 0, y, 16, 2, "#c9ced6"); R(g, 0, y + 1, 16, 1, "#8c939e"); } }),
+    "M": mk(floor, (g) => { R(g, 6, 10, 4, 5, K); R(g, 7, 10, 2, 4, "#fff1d6"); R(g, 3, 5, 10, 6, K); R(g, 4, 6, 8, 4, "#e0443a"); }, spots([[5, 7], [9, 8], [7, 6]], 1, 1, "#ffffff")),
+    "W": mk(wall), "O": mk(wall, ore("#ffd94a", "#fff1a8")), "I": mk(wall, ore("#e8b48c", "#fbe0c8")),
+    "t": mk(wall, (g) => { R(g, 6, 2, 4, 13, K); R(g, 7, 8, 2, 6, "#7a4e22"); R(g, 7, 3, 2, 5, "#ff9a3c"); R(g, 7, 5, 2, 2, "#ffe56a"); }),
+    "L0": mk(lava(0)), "L1": mk(lava(2)), "J0": mk(lava(0), stubs), "J1": mk(lava(2), stubs),
+    "B": mk(lava(0), (g) => { R(g, 0, 2, 16, 12, K); R(g, 0, 3, 16, 10, "#8d8d8d"); R(g, 0, 3, 16, 1, "#b9b9b9"); }, spots([[3, 4], [7, 4], [11, 4], [15, 4]], 1, 9, "#6b6b6b")),
+    "k": mk(kfloor), "X": mk(kfloor, spire(2, 6, "#b58cff", "#e3d2ff"), spire(11, 5, "#ff8fc0", "#ffd6e8"), spire(6, 1, "#7fe0ff", "#d8f6ff")),
+    "G": mk(dirt, (g) => { for (const [x, y, w, h] of [[0, 7, 9, 9], [7, 2, 9, 8], [8, 9, 8, 7]]) { R(g, x, y, w, h, K); R(g, x + 1, y + 1, w - 2, h - 2, "#8d8d8d"); R(g, x + 1, y + 1, w - 2, 1, "#b9b9b9"); R(g, x + w - 4, y + h - 3, 2, 1, "#6b6b6b"); } }),
+    "K": mk(floor, (g) => { R(g, 1, 0, 14, 16, K); R(g, 2, 1, 12, 14, "#c9ced6"); R(g, 2, 1, 12, 2, "#eef1f5"); R(g, 2, 13, 12, 2, "#8c939e"); R(g, 7, 6, 2, 4, K); }, spots([[3, 4], [11, 4], [3, 11], [11, 11]], 2, 1, "#8c939e")),
+  };
+  AIMG.gate1 = ATILE.G; AIMG.gate2 = ATILE.J0; AIMG.gate3 = ATILE.K;
+  return { img: AIMG, tile: ATILE };
+}
+function skyLuca(g, H, ground) {
+  g.fillStyle = "#1d1a24"; g.fillRect(0, 0, 160, H); g.fillStyle = "#2f2a38";
+  for (let y = 0, r = 0; y < ground; y += 8, r++) for (let x = (r % 2) * 8 - 8; x < 160; x += 16) g.fillRect(x + 1, y + 1, 14, 6);
+  const tw = Math.floor(Q.clock / 350);
+  [["#b58cff", 20, 12], ["#7fe0ff", 70, 26], ["#ffd94a", 128, 10], ["#ff8fc0", 104, 34], ["#7fe0ff", 40, 36], ["#b58cff", 150, 28]].forEach(([c, x, y], i) => { if ((tw + i) % 3 === 0) return; g.fillStyle = c; g.fillRect(x, y - 1, 2, 4); g.fillRect(x - 1, y, 4, 2); });
+  g.fillStyle = "#57515f"; g.fillRect(0, ground, 160, H - ground); g.fillStyle = "#454050"; for (let i = 0; i < 14; i++) g.fillRect((i * 37) % 160, ground + 4 + (i * 11) % (H - ground - 5), 3, 1);
+}
+
+/* ---------- adventure themes: everything that differs between the two kids ---------- */
+const ADV = {
+  camila: {
+    name: "PET RESCUE ADVENTURE", title: ["PET RESCUE", "ADVENTURE"], card: "Pet Rescue Adventure", hud: "♥", home: "RESCUE CENTER", box: "TREASURE BOX", plat: "#6dbd50",
+    map: ADV_MAP, ents: ADV_ENTS, signs: ADV_SIGNS, solid: ADV_SOLID, pen: [[6, 1], [7, 1], [14, 1], [14, 2]], gates: ["gate1", "gate2", "gate3"], zones: { "WHISPER WOODS": 1, "SHELL LAKE": 2, "CLOVER HILLS": 3 },
+    row: ["puppy", "kitten", "bunny", "duck", "fox", "pony", "unicorn"], art: artCamila, sky: drawSky,
+    area: (x, y) => y <= 12 ? (x <= 14 ? "SUNNY MEADOW" : "WHISPER WOODS") : x >= 16 ? "SHELL LAKE" : (y >= 23 && x <= 10) ? "STAR GLADE" : "CLOVER HILLS",
+    need: (e, round) => e.kind === "chest" ? 1 : e.final ? 5 : e.kind === "gate" ? 3 : Math.min(5, 2 + round),
+    t: {
+      card: (n, all, rounds) => `Rescued ${n} of ${all} this week` + (rounds ? ` · ${rounds} round${rounds > 1 ? "s" : ""} finished` : ""),
+      intro: () => [`Hi ${kid.name.toUpperCase()}! I'm RANGER ROSA.`, "Animals are lost all over the valley!", "Walk up to one and press A.", "Get your rescue jobs right to win its trust."],
+      door: "Go inside the Rescue Center?", boardAsk: "Answer new rescue calls?",
+      board: (q, n, all) => ["RESCUE BOARD", `Round ${q.round}. Rescued ${n} of ${all}.`, "Press B any time to see who needs help next."],
+      boardDone: ["RESCUE BOARD", "Every animal is safe. You did it!"],
+      boardNew: (q, need) => ["New rescue calls came in!", `Round ${q.round}: each animal needs ${need} hearts now.`],
+      allDone: ["Every animal is safe!", "Read the RESCUE BOARD by the Rescue Center for new calls."], finalHint: ["Everyone is safe but one.", "A shy UNICORN lives in STAR GLADE, south of CLOVER HILLS."],
+      blocked: (g, area) => [`The ${g.name} is in the way.`, `Clear it to reach ${area}.`], next: (e, area, n, all) => [`A lost ${e.name} is in ${area}.`, `Rescued so far: ${n} of ${all}.`],
+      npc: (left) => left ? ["Find the lost animals, ranger!", "A red ! means someone needs you.", "Press B and I will tell you where to look."] : ["You rescued them all. I am so proud of you!"],
+      chestDone: ["The box is open. You already got the coins!"], chest: (job) => ["A locked treasure box!", `One ${job} job opens it.`],
+      safe: (e) => [`${e.name} is safe and happy! ♥`], finalLocked: (left) => ["A shy UNICORN peeks out...", "She only trusts a ranger who has rescued everyone else.", `${left} more to go!`],
+      meet: (e, need, job) => [`A lost ${e.name}!`, e.line, `Get ${need} ${job} jobs right to win ${e.final ? "her" : "its"} trust.`],
+      abort: (e) => [`You stepped back. The ${e.name || "box"} is still waiting.`],
+      win: (e, pay, left) => { const l = [`${e.name} trusts you now! ♥`, `${e.name} was rescued! +${pay} ${kid.coin}`, e.final ? "You rescued EVERY animal this round!" : `${e.name} will walk with you. The others wait at the Rescue Center.`]; if (e.final) l.push("Read the RESCUE BOARD at home for new calls."); else if (!left) l.push("Everyone is safe but one... look for STAR GLADE in CLOVER HILLS."); return l; },
+      chestWin: () => [`The box popped open! +3 ${kid.coin}`], gateWin: (e) => [e.won, `+5 ${kid.coin}`],
+    },
+  },
+  luca: {
+    name: "CRYSTAL QUEST", title: ["CRYSTAL", "QUEST"], card: "Crystal Quest", cls: "luca", voice: true, hud: "◆", home: "MY HOUSE", box: "TREASURE CHEST", plat: "#6a6473",
+    map: LUCA_MAP, ents: LUCA_ENTS, signs: { "5,11": ["Follow the path to the cave."] }, solid: "TW~hD^pSOItLXGJK", pen: [], gates: ["gate1", "gate2", "gate3"], zones: { "OLD MINE": 1, "LAVA CAVE": 2, "CRYSTAL CAVE": 3, "CRYSTAL HEART": 3 },
+    row: ["shard1", "shard3", "shard4", "crystal", "shard5", "shard6", "shard7"], art: artLuca, sky: skyLuca,
+    area: (x, y) => y <= 12 ? (x <= 14 ? "GREEN HILLS" : "OLD MINE") : x >= 15 ? "LAVA CAVE" : y >= 21 ? "CRYSTAL HEART" : "CRYSTAL CAVE",
+    need: (e, round) => e.kind === "chest" ? 1 : e.final ? 3 : e.kind === "gate" ? 2 : Math.min(4, 1 + round),
+    t: {
+      card: (n, all, rounds) => `Found ${n} of ${all} crystals` + (rounds ? ` · ${rounds} quest${rounds > 1 ? "s" : ""} finished` : ""),
+      intro: () => ["Hi Luca! I'm Miner Max.", "The Great Crystal is lost deep in the cave!", "Find all the shiny shards to wake it up.", "Walk up to a shard and press A."],
+      door: "Go inside your house?", boardAsk: "Start a new crystal quest?",
+      board: () => ["This is the crystal board.", "Find all the shards. Then find the Great Crystal."],
+      boardDone: ["You found the Great Crystal! You did it!"], boardNew: () => ["A new quest! The shards are hidden again."],
+      allDone: ["You found everything!", "Read the board by your house to play again."], finalHint: ["You have all the shards!", "The Great Crystal is at the bottom of the Crystal Cave."],
+      blocked: (g) => [g.block], next: (e, area) => [LUCA_WHERE[area]],
+      npc: (left) => left ? ["Find the shiny shards, Luca!", "Press B and I will tell you where to look."] : ["You found them all. Great mining!"],
+      chestDone: ["The chest is open. You got the emeralds!"], chest: () => ["A treasure chest!", "Do one quest to open it."],
+      safe: () => ["This one is safe at home."], finalLocked: () => ["The Great Crystal is asleep.", "Find all the shiny shards to wake it up."],
+      meet: (e) => [e.meet, e.final ? "Get your quests right to wake it up." : "Get your quests right to dig it out."],
+      abort: () => ["You stepped back. It is still waiting."],
+      win: (e, pay, left) => e.final ? ["You woke the Great Crystal!", "You win! The whole cave is glowing.", `+${pay} ${kid.coin}`, "Read the board by your house to play again."] : [e.won, `+${pay} ${kid.coin}`, "It will float along with you."].concat(left ? [] : ["You have every shard! Now find the Great Crystal."]),
+      chestWin: () => ["The chest popped open!", `+3 ${kid.coin}`], gateWin: (e) => [e.won, `+5 ${kid.coin}`],
+    },
+  },
+};
+let TH = null, advFor = null; const ART = {};
 let Q = null, advTok = 0, advGrid = null, advEnts = null, advPen = [], advStart = { x: 4, y: 4 }, AIMG = null, ATILE = null;
 const playPanel = $("#play .panel");
 const advEnc = () => !!(Q && Q.enc);
@@ -1417,13 +1584,13 @@ function advBake(rows, swap, flip) {
   rows.forEach((row, y) => { if (row.length !== c.width) console.warn("sprite row width", row); for (let x = 0; x < row.length; x++) { const ch = row[flip ? row.length - 1 - x : x]; if (ch === ".") continue; g.fillStyle = (swap && swap[ch]) || ADV_PAL[ch] || "#f0f"; g.fillRect(x, y, 1, 1); } });
   return c;
 }
-/* ground and scenery tiles, drawn once */
-function advArt() {
-  if (AIMG) return;
-  AIMG = {}; for (const [k, rows] of Object.entries(ADV_SPR)) AIMG[k] = advBake(rows);
+/* sprites and tiles, drawn once per theme */
+function advArt() { if (!ART[kidId]) ART[kidId] = TH.art(); AIMG = ART[kidId].img; ATILE = ART[kidId].tile; }
+function artCamila() {
+  const AIMG = {}; for (const [k, rows] of Object.entries(ADV_SPR)) AIMG[k] = advBake(rows);
   for (const k of ["left0", "left1"]) AIMG[k.replace("left", "right")] = advBake(ADV_SPR[k], null, true);
   for (const k of ["down1", "up1"]) AIMG[k.replace("1", "2")] = advBake(ADV_SPR[k], null, true);
-  AIMG.rosa = advBake(ADV_SPR.down0, { h: "#c9c9d6", H: "#9a9ab0", p: "#3fd6c8", P: "#2aa79b", b: "#7a4a2a" });
+  AIMG.npc = advBake(ADV_SPR.down0, { h: "#c9c9d6", H: "#9a9ab0", p: "#3fd6c8", P: "#2aa79b", b: "#7a4a2a" });
   const K = "#2b1b3d", R = (g, x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   const dots = (g, pts, col) => { g.fillStyle = col; for (let i = 0; i < pts.length; i += 2) g.fillRect(pts[i], pts[i + 1], 1, 1); };
   const mk = (...fns) => { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"); fns.forEach(f => f(g)); return c; };
@@ -1434,7 +1601,7 @@ function advArt() {
   const water = (o) => (g) => { R(g, 0, 0, 16, 16, "#4fb3ff"); for (const [x, y] of [[1, 3], [9, 3], [5, 8], [13, 8], [1, 13], [9, 13]]) { R(g, (x + o) % 16, y, 4, 1, "#bfe6ff"); R(g, (x + o + 1) % 16, y + 1, 2, 1, "#2f8fe0"); } };
   const canopy = [[5, 10], [3, 12], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [1, 14], [2, 13], [3, 12], [5, 10]];
   const rockS = [[5, 10], [3, 12], [2, 13], [1, 14], [1, 14], [1, 14], [1, 14], [2, 13], [3, 12]];
-  ATILE = {
+  const ATILE = {
     ".": mk(grass), ",": mk(grass, flower(4, 4, "#ff8fc0"), flower(11, 10, "#ffffff"), flower(13, 3, "#ffb3e0")),
     ";": mk(grass, (g) => { for (const [x, y] of [[1, 3], [6, 2], [11, 4], [3, 9], [8, 10], [13, 9]]) { R(g, x, y + 2, 1, 4, "#3f9a3c"); R(g, x + 1, y, 1, 6, "#4fb04a"); R(g, x + 2, y + 3, 1, 3, "#3f9a3c"); } }),
     ":": mk(path), "s": mk((g) => { R(g, 0, 0, 16, 16, "#fdf0c4"); dots(g, [3, 3, 10, 6, 6, 11, 13, 13, 1, 9, 12, 1], "#e9cf8c"); }),
@@ -1455,24 +1622,25 @@ function advArt() {
     "K": mk(path, (g) => blob(g, [[5, 10], [3, 12], [2, 13], [1, 14], [0, 15], [0, 15], [0, 15], [0, 15], [0, 15], [1, 14], [1, 14], [2, 13], [3, 12]], 1, "#9aa3ad", (g2) => { dots(g2, [4, 4, 5, 3, 6, 3, 3, 5, 2, 6, 2, 7, 7, 6, 8, 6], "#e3e8ee"); dots(g2, [12, 9, 13, 9, 12, 10, 10, 11, 11, 11, 6, 11, 5, 10], "#6b737d"); })),
   };
   AIMG.gate1 = ATILE.G; AIMG.gate2 = ATILE.J; AIMG.gate3 = ATILE.K;
+  return { img: AIMG, tile: ATILE };
 }
-/* read the map once: markers become entities, the tile under them becomes ground */
+/* read the map once per kid: markers become entities, the tile under them becomes ground */
 function advBuild() {
   advGrid = []; advEnts = []; advPen = [];
-  ADV_MAP.forEach((row, y) => { if (row.length !== AW) console.warn("map row", y, row.length); advGrid.push(row.split("").map((ch, x) => {
+  TH.map.forEach((row, y) => { if (row.length !== AW) console.warn("map row", y, row.length); advGrid.push(row.split("").map((ch, x) => {
     if (ch === "P") { advStart = { x, y }; return ":"; }
     if (ch === "p") advPen.push([x, y]);
-    const d = ADV_ENTS[ch]; if (!d) return ch;
+    const d = TH.ents[ch]; if (!d) return ch;
     advEnts.push(Object.assign({ x, y }, d)); return d.kind === "gate" ? d.closed : d.base || "."; })); });
-  advPen = advPen.concat([[6, 1], [7, 1], [14, 1], [14, 2]]);
+  advPen = advPen.concat(TH.pen);
 }
 function advGates() { const q = S.quest; for (const e of advEnts) if (e.kind === "gate") advGrid[e.y][e.x] = q.done[e.id] ? e.open : e.closed; }
 const advAnimals = () => advEnts.filter(e => e.kind === "animal");
 const advLeft = () => advAnimals().filter(e => !e.final && !S.quest.done[e.id]).length;
 const advRescued = () => advAnimals().filter(e => S.quest.done[e.id]).length;
-function advNeed(e) { return e.kind === "chest" ? 1 : e.final ? 5 : e.kind === "gate" ? 3 : Math.min(5, 2 + S.quest.round); }
+function advNeed(e) { return TH.need(e, S.quest.round); }
 function advQuest() {
-  if (!advGrid) advBuild();
+  if (advFor !== kidId) { advBuild(); advFor = kidId; }
   if (!S.quest || S.quest.week !== kid.label) S.quest = { week: kid.label, round: 1, done: {}, order: [], follow: null, x: advStart.x, y: advStart.y, dir: "down", met: false };
   advGates(); return S.quest;
 }
@@ -1484,25 +1652,25 @@ function advPos(e) { /* where an entity stands right now; null when it is walkin
 }
 function advEntAt(x, y) { for (const e of advEnts) { const p = advPos(e); if (p && p.x === x && p.y === y) return e; } return null; }
 const advTile = (x, y) => (x < 0 || y < 0 || x >= AW || y >= AH) ? "T" : advGrid[y][x];
-const advBlocked = (x, y) => ADV_SOLID.includes(advTile(x, y)) || !!advEntAt(x, y);
-function advArea(x, y) { return y <= 12 ? (x <= 14 ? "SUNNY MEADOW" : "WHISPER WOODS") : x >= 16 ? "SHELL LAKE" : (y >= 23 && x <= 10) ? "STAR GLADE" : "CLOVER HILLS"; }
+const advBlocked = (x, y) => TH.solid.includes(advTile(x, y)) || !!advEntAt(x, y);
+function advArea(x, y) { return TH.area(x, y); }
 
 function advOpen(title) {
   advArt(); const q = advQuest(); show("quest"); stopAudio(); $("#coins").textContent = S.coins;
   Q = { x: q.x, y: q.y, dir: q.dir || "down", mv: null, held: [], dlg: null, menu: null, enc: null, wipe: null, title: !!title, clock: 0, steps: 0, last: performance.now(), running: true, fol: { x: q.x, y: q.y, fx: q.x, fy: q.y }, area: null, banner: 0 };
   if (advBlocked(Q.x, Q.y) && !(Q.x === advStart.x && Q.y === advStart.y)) { Q.x = advStart.x; Q.y = advStart.y; }
   Q.area = advArea(Q.x, Q.y);
-  $("#gb").classList.remove("enc"); $("#gbdlg").hidden = true; $("#gbmenu").hidden = true; $("#gbban").hidden = true; $("#gbtitle").hidden = !Q.title; $("#gbc").height = 144;
+  $("#gb").className = "gb" + (TH.cls ? " " + TH.cls : ""); $("#gbname").textContent = TH.name; $("#gbt1").textContent = TH.title[0]; $("#gbt2").textContent = TH.title[1]; $("#gbdlg").hidden = true; $("#gbmenu").hidden = true; $("#gbban").hidden = true; $("#gbtitle").hidden = !Q.title; $("#gbc").height = 144;
   advHud(); advSize(); const tok = ++advTok;
   requestAnimationFrame(function frame(ts) { if (tok !== advTok || !Q || !Q.running) return; const dt = Math.max(0, Math.min(50, ts - Q.last)); Q.last = ts; Q.clock += dt; advUpdate(dt); advDraw(); requestAnimationFrame(frame); });
   if (!Q.title) advIntro();
 }
 function advKeep() { if (Q && S && S.quest) { S.quest.x = Q.x; S.quest.y = Q.y; S.quest.dir = Q.dir; } }
 function advHide() { if (!Q || !Q.running) return; if (Q.enc) encEnd(); advKeep(); Q.running = false; Q.held = []; advTok++; if (kidId) save(); }
-function advHud() { $("#gbhud").hidden = !!(Q && Q.title); $("#gbhud").textContent = Q && Q.enc ? (Q.enc.e.name || "TREASURE BOX") : `♥ ${advRescued()}/${advAnimals().length}`; }
+function advHud() { $("#gbhud").hidden = !!(Q && Q.title); $("#gbhud").textContent = Q && Q.enc ? (Q.enc.e.name || TH.box) : `${TH.hud} ${advRescued()}/${advAnimals().length}`; }
 function advSize() { const gb = $("#gb"); if (!gb || $("#quest").hidden) return; const availW = gb.clientWidth - 28 - 20, availH = Math.max(216, innerHeight - 330) * 160 / 144; const w = Math.max(160, Math.floor(Math.min(availW, availH) / 80) * 80); $("#gbscreen").style.width = (w + 20) + "px"; }
 addEventListener("resize", advSize);
-function advIntro() { const q = S.quest; if (q.met) return; q.met = true; advSay([`Hi ${kid.name.toUpperCase()}! I'm RANGER ROSA.`, "Animals are lost all over the valley!", "Walk up to one and press A.", "Get your rescue jobs right to win its trust."]); }
+function advIntro() { const q = S.quest; if (q.met) return; q.met = true; advSay(TH.t.intro()); }
 
 /* ----- input ----- */
 function advKey(k, down) {
@@ -1534,46 +1702,48 @@ function advA() {
   if (e) return advTalk(e);
   const t = advTile(tx, ty);
   if (t === "S") return advSign(tx, ty);
-  if (t === "D") return advChoose("Go inside the Rescue Center?", ["YES", "NO"], (i) => { if (i === 0) renderLobby(); });
+  if (t === "D") return advChoose(TH.t.door, ["YES", "NO"], (i) => { if (i === 0) renderLobby(); });
 }
 function advB() { if (Q.title || Q.wipe) return; if (Q.menu) return menuClose(); if (Q.dlg) return dlgNext(); if (!Q.mv) advWhere(); }
 function advMenu() {
   if (Q.title) return advA(); if (Q.wipe || Q.dlg) return; if (Q.menu) return menuClose();
-  chip("menu"); advChoose("", ["KEEP PLAYING", "WHERE NEXT?", "RESCUE CENTER", S.advMute ? "SOUND: OFF" : "SOUND: ON", "SWITCH PLAYER"], (i) => {
+  chip("menu"); advChoose("", ["KEEP PLAYING", "WHERE NEXT?", TH.home, S.advMute ? "SOUND: OFF" : "SOUND: ON", "SWITCH PLAYER"], (i) => {
     if (i === 1) advWhere(); else if (i === 2) renderLobby(); else if (i === 3) { S.advMute = !S.advMute; save(); chip("ok"); advMenu(); } else if (i === 4) { advHide(); try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); } });
 }
 /* ----- talk boxes and menus (DOM over the canvas, so the text stays sharp) ----- */
-function advSay(lines, cb) { Q.dlg = { lines: [].concat(lines), i: 0, n: 0, acc: 0, cb }; Q.held = []; dlgDraw(); }
+function advSay(lines, cb) { Q.dlg = { lines: [].concat(lines), i: 0, n: 0, acc: 0, cb }; Q.held = []; dlgDraw(); advVoice(Q.dlg.lines[0]); }
+/* Luca cannot read yet, so his theme speaks every line: a recorded clip when there is one, the browser voice when not */
+function advVoice(line) { if (!TH.voice || !line || line[0] === "+") return; const i = PHRASES.indexOf(line); if (i >= 0) say(["p_" + i]); else speak(line); }
 function dlgDraw() { const d = Q.dlg, el = $("#gbdlg"), line = d.lines[d.i]; el.hidden = false; el.textContent = line.slice(0, d.n); if (d.n >= line.length) { const m = document.createElement("i"); m.textContent = "▼"; el.appendChild(m); } }
-function dlgNext() { const d = Q.dlg, line = d.lines[d.i]; if (d.n < line.length) { d.n = line.length; return dlgDraw(); } chip("ok"); d.i++; d.n = 0; d.acc = 0; if (d.i >= d.lines.length) { Q.dlg = null; $("#gbdlg").hidden = true; if (d.cb) d.cb(); } else dlgDraw(); }
-function advChoose(title, opts, cb) { Q.menu = { title, opts, i: 0, cb }; Q.held = []; menuDraw(); }
+function dlgNext() { const d = Q.dlg, line = d.lines[d.i]; if (d.n < line.length) { d.n = line.length; return dlgDraw(); } chip("ok"); d.i++; d.n = 0; d.acc = 0; if (d.i >= d.lines.length) { Q.dlg = null; $("#gbdlg").hidden = true; if (TH.voice) stopAudio(); if (d.cb) d.cb(); } else { dlgDraw(); advVoice(d.lines[d.i]); } }
+function advChoose(title, opts, cb) { Q.menu = { title, opts, i: 0, cb }; Q.held = []; menuDraw(); advVoice(title); }
 function menuDraw() { const m = Q.menu, el = $("#gbmenu"); el.hidden = false; el.className = "gbmenu" + (m.title ? " ask" : ""); el.innerHTML = (m.title ? `<div class="mt">${m.title}</div>` : "") + m.opts.map((o, i) => `<button data-i="${i}" class="${i === m.i ? "on" : ""}">${o}</button>`).join(""); }
 function menuPick() { const m = Q.menu; Q.menu = null; $("#gbmenu").hidden = true; chip("ok"); m.cb(m.i); }
 function menuClose() { Q.menu = null; $("#gbmenu").hidden = true; }
 function advSign(x, y) {
-  const fixed = ADV_SIGNS[x + "," + y]; if (fixed) return advSay(fixed);
-  const q = S.quest, all = advAnimals().length, n = advRescued();
-  if (n < all) return advSay(["RESCUE BOARD", `Round ${q.round}. Rescued ${n} of ${all}.`, "Press B any time to see who needs help next."]);
-  advSay(["RESCUE BOARD", "Every animal is safe. You did it!"], () => advChoose("Answer new rescue calls?", ["YES", "NOT NOW"], (i) => { if (i !== 0) return;
+  const fixed = TH.signs[x + "," + y]; if (fixed) return advSay(fixed);
+  const q = S.quest, t = TH.t, all = advAnimals().length, n = advRescued();
+  if (n < all) return advSay(t.board(q, n, all));
+  advSay(t.boardDone, () => advChoose(t.boardAsk, ["YES", "NOT NOW"], (i) => { if (i !== 0) return;
     S.quest = Object.assign(q, { round: q.round + 1, done: {}, order: [], follow: null }); S.rounds = (S.rounds || 0) + 1; advGates(); save(); advHud(); chip("start");
-    advSay(["New rescue calls came in!", `Round ${q.round}: each animal needs ${advNeed({ kind: "animal" })} hearts now.`]); }));
+    advSay(t.boardNew(q, advNeed({ kind: "animal" }))); }));
 }
 function advWhere() {
-  const order = ["gate1", "gate2", "gate3"], q = S.quest, next = advAnimals().find(e => !q.done[e.id] && !e.final);
-  if (!next) { const u = advAnimals().find(e => e.final); return advSay(q.done[u.id] ? ["Every animal is safe!", "Read the RESCUE BOARD by the Rescue Center for new calls."] : ["Everyone is safe but one.", "A shy UNICORN lives in STAR GLADE, south of CLOVER HILLS."]); }
-  const area = advArea(next.x, next.y), need = { "WHISPER WOODS": 1, "SHELL LAKE": 2, "CLOVER HILLS": 3 }[area] || 0, blocked = order.slice(0, need).find(g => !q.done[g]);
-  if (blocked) { const g = advEnts.find(e => e.id === blocked); return advSay([`The ${g.name} is in the way.`, `Clear it to reach ${area}.`]); }
-  advSay([`A lost ${next.name} is in ${area}.`, `Rescued so far: ${advRescued()} of ${advAnimals().length}.`]);
+  const q = S.quest, t = TH.t, next = advAnimals().find(e => !q.done[e.id] && !e.final);
+  if (!next) { const u = advAnimals().find(e => e.final); return advSay(q.done[u.id] ? t.allDone : t.finalHint); }
+  const area = advArea(next.x, next.y), need = TH.zones[area] || 0, blocked = TH.gates.slice(0, need).find(g => !q.done[g]);
+  if (blocked) { const g = advEnts.find(e => e.id === blocked); return advSay(t.blocked(g, area)); }
+  advSay(t.next(next, area, advRescued(), advAnimals().length));
 }
 const advJob = (e) => Array.isArray(e.job) ? "rescue" : roomInfo(e.job).name;
 function advTalk(e) {
-  const q = S.quest, go = () => advWipe(() => encStart(e));
-  if (e.kind === "npc") return advSay(advLeft() ? ["Find the lost animals, ranger!", "A red ! means someone needs you.", "Press B and I will tell you where to look."] : ["You rescued them all. I am so proud of you!"]);
-  if (e.kind === "chest") return q.done[e.id] ? advSay(["The box is open. You already got the coins!"]) : advSay(["A locked treasure box!", `One ${advJob(e)} job opens it.`], go);
+  const q = S.quest, t = TH.t, go = () => advWipe(() => encStart(e));
+  if (e.kind === "npc") return advSay(t.npc(advLeft()));
+  if (e.kind === "chest") return q.done[e.id] ? advSay(t.chestDone) : advSay(t.chest(advJob(e)), go);
   if (e.kind === "gate") return advSay(e.say, go);
-  if (q.done[e.id]) return advSay([`${e.name} is safe and happy! ♥`]);
-  if (e.final && advLeft()) return advSay(["A shy UNICORN peeks out...", "She only trusts a ranger who has rescued everyone else.", `${advLeft()} more to go!`]);
-  advSay([`A lost ${e.name}!`, e.line, `Get ${advNeed(e)} ${advJob(e)} jobs right to win ${e.final ? "her" : "its"} trust.`], go);
+  if (q.done[e.id]) return advSay(t.safe(e));
+  if (e.final && advLeft()) return advSay(t.finalLocked(advLeft()));
+  advSay(t.meet(e, advNeed(e), advJob(e)), go);
 }
 function advWipe(cb) { Q.wipe = { t: 0, cb }; Q.held = []; chip("enc"); }
 
@@ -1581,20 +1751,19 @@ function advWipe(cb) { Q.wipe = { t: 0, cb }; Q.held = []; chip("enc"); }
 function encStart(e) {
   Q.enc = { e, hearts: 0, need: advNeed(e), hop: 0, shake: 0 }; Q.held = [];
   $("#gbc").height = 72; $("#gb").classList.add("enc"); $("#qslot").appendChild(playPanel); $("#mine").hidden = true; advHud();
+  if (kid.mine) { mineSeq = Array.from({ length: Q.enc.need + 2 }, e.final ? () => "gem" : pickMat); mineHaul = {}; } /* Luca still mines a block for every right answer; the Great Crystal gives crystal blocks */
   roomSel = e.job; idx = 0; roundCoins = 0; total = 1e9; nextProblem();
   try { $("#gb").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (x) {}
 }
-function encEnd() { const E = Q.enc; Q.enc = null; probTok++; stopAudio(); $("#play").appendChild(playPanel); $("#gb").classList.remove("enc"); $("#gbc").height = 144; stage.innerHTML = ""; setFeedback("", ""); actions.innerHTML = ""; advHud(); return E; }
+function encEnd() { const E = Q.enc; Q.enc = null; probTok++; stopAudio(); $("#play").appendChild(playPanel); $("#mine").hidden = true; $("#gb").classList.remove("enc"); $("#gbc").height = 144; stage.innerHTML = ""; setFeedback("", ""); actions.innerHTML = ""; advHud(); return E; }
 function encBar() { const E = Q.enc; $("#counter").textContent = `♥ ${E.hearts} of ${E.need}`; $("#bar").style.width = (E.hearts / E.need * 100) + "%"; }
 function encHeart() { const E = Q.enc; E.hearts++; E.hop = 600; chip("heart"); encBar(); }
-function encAbort() { const E = encEnd(); advSay([`You stepped back. The ${E.e.name || "box"} is still waiting.`]); }
+function encAbort() { const E = encEnd(); advSay(TH.t.abort(E.e)); }
 function encWin() {
-  const e = encEnd().e, q = S.quest; q.done[e.id] = 1; let lines;
-  if (e.kind === "animal") { q.order.push(e.id); q.follow = e.id; Q.fol = { x: Q.x, y: Q.y, fx: Q.x, fy: Q.y }; S.rescues = (S.rescues || 0) + 1; const pay = e.final ? 20 : 5; addCoins(pay);
-    lines = [`${e.name} trusts you now! ♥`, `${e.name} was rescued! +${pay} ${kid.coin}`, e.final ? "You rescued EVERY animal this round!" : `${e.name} will walk with you. The others wait at the Rescue Center.`];
-    if (e.final) lines.push("Read the RESCUE BOARD at home for new calls."); else if (!advLeft()) lines.push("Everyone is safe but one... look for STAR GLADE in CLOVER HILLS."); }
-  else if (e.kind === "chest") { addCoins(3); lines = [`The box popped open! +3 ${kid.coin}`]; }
-  else { advGates(); addCoins(5); lines = [e.won, `+5 ${kid.coin}`]; }
+  const e = encEnd().e, q = S.quest, t = TH.t; q.done[e.id] = 1; let lines;
+  if (e.kind === "animal") { q.order.push(e.id); q.follow = e.id; Q.fol = { x: Q.x, y: Q.y, fx: Q.x, fy: Q.y }; S.rescues = (S.rescues || 0) + 1; const pay = e.final ? 20 : 5; addCoins(pay); lines = t.win(e, pay, advLeft()); }
+  else if (e.kind === "chest") { addCoins(3); lines = t.chestWin(); }
+  else { advGates(); addCoins(5); lines = t.gateWin(e); }
   advKeep(); save(); advHud(); chip(e.kind === "animal" ? "win" : "open"); if (e.kind === "animal") confetti(e.final ? 160 : 60);
   advSay(lines);
 }
@@ -1605,7 +1774,7 @@ function advUpdate(dt) {
   if (Q.title) return;
   if (Q.banner > 0) { Q.banner -= dt; if (Q.banner <= 0) $("#gbban").hidden = true; }
   if (Q.wipe) { Q.wipe.t += dt / 900; if (Q.wipe.t >= 1) { const cb = Q.wipe.cb; Q.wipe = null; cb(); } return; }
-  if (Q.dlg) { const d = Q.dlg, len = d.lines[d.i].length; if (d.n < len) { d.acc += dt; let ch = false; while (d.acc > 26 && d.n < len) { d.acc -= 26; d.n++; ch = true; if (d.n % 3 === 0) chip("blip"); } if (ch) dlgDraw(); } }
+  if (Q.dlg) { const d = Q.dlg, len = d.lines[d.i].length; if (d.n < len) { d.acc += dt; let ch = false; while (d.acc > 26 && d.n < len) { d.acc -= 26; d.n++; ch = true; if (d.n % 3 === 0 && !TH.voice) chip("blip"); } if (ch) dlgDraw(); } }
   if (Q.mv) { Q.mv.t += dt / 170; if (Q.mv.t >= 1) { Q.mv = null; Q.fol.fx = Q.fol.x; Q.fol.fy = Q.fol.y; const a = advArea(Q.x, Q.y); if (a !== Q.area) { Q.area = a; const b = $("#gbban"); b.textContent = a; b.hidden = false; Q.banner = 1800; } } }
   if (!Q.mv && !Q.dlg && !Q.menu && Q.held.length) {
     const d = Q.held[Q.held.length - 1], nx = Q.x + DIRS[d][0], ny = Q.y + DIRS[d][1]; Q.dir = d;
@@ -1621,11 +1790,11 @@ function advDraw() {
   const px = (Q.mv ? lerp(Q.mv.fx, Q.x) : Q.x) * 16, py = (Q.mv ? lerp(Q.mv.fy, Q.y) : Q.y) * 16;
   const cx = Math.round(Math.max(0, Math.min(AW * 16 - 160, px - 72))), cy = Math.round(Math.max(0, Math.min(AH * 16 - 144, py - 64)));
   const wf = Math.floor(Q.clock / 450) % 2, x0 = Math.floor(cx / 16), y0 = Math.floor(cy / 16);
-  for (let ty = y0; ty <= y0 + 9 && ty < AH; ty++) for (let tx = x0; tx <= x0 + 10 && tx < AW; tx++) { const ch = advGrid[ty][tx]; g.drawImage(ch === "~" ? ATILE["~" + wf] : ATILE[ch] || ATILE["."], tx * 16 - cx, ty * 16 - cy); }
+  for (let ty = y0; ty <= y0 + 9 && ty < AH; ty++) for (let tx = x0; tx <= x0 + 10 && tx < AW; tx++) { const ch = advGrid[ty][tx]; g.drawImage(ATILE[ch + wf] || ATILE[ch] || ATILE["."], tx * 16 - cx, ty * 16 - cy); }
   const list = [], bob = Math.floor(Q.clock / 400) % 2, q = S.quest;
   for (const e of advEnts) { if (e.kind === "gate") { if (!q.done[e.id]) list.push({ y: e.y * 16 - 100, bang: [e.x * 16 + 5, e.y * 16 - 7] }); continue; }
     const p = advPos(e); if (!p) continue; const done = !!q.done[e.id];
-    const img = e.kind === "npc" ? AIMG.rosa : e.kind === "chest" ? (done ? AIMG.chestOpen : AIMG.chest) : AIMG[e.id];
+    const img = e.kind === "npc" ? AIMG.npc : e.kind === "chest" ? (done ? AIMG.chestOpen : AIMG.chest) : AIMG[e.id];
     list.push({ y: p.y * 16, img, x: p.x * 16, oy: e.kind === "animal" && ((bob + e.x) % 2) ? -1 : 0, bang: !done && e.kind !== "npc" && !(e.final && advLeft()) ? [p.x * 16 + 5, p.y * 16 - 8] : null }); }
   if (q.follow) { const f = Q.fol; list.push({ y: (Q.mv ? lerp(f.fy, f.y) : f.y) * 16 - 1, x: (Q.mv ? lerp(f.fx, f.x) : f.x) * 16, img: AIMG[q.follow], oy: Q.mv && t < .5 ? -2 : 0 }); }
   const walk = Q.mv ? (Q.steps % 2 ? (t < .5 ? 1 : 0) : (t < .5 ? 2 : 0)) : 0, side = Q.dir === "left" || Q.dir === "right";
@@ -1637,8 +1806,8 @@ function advDraw() {
 }
 function drawSky(g, H, ground) { g.fillStyle = "#bfeaff"; g.fillRect(0, 0, 160, H); g.fillStyle = "#ffffff"; for (const [x, y, w] of [[14, 10, 22], [20, 7, 10], [112, 16, 26], [120, 13, 12], [70, 5, 14]]) g.fillRect((x + Math.floor(Q.clock / 900)) % 180 - 20, y, w, 3); g.fillStyle = "#a7e58a"; for (let x = 0; x < 160; x += 2) { const h = 6 + Math.round(5 * Math.sin(x / 17) + 3 * Math.sin(x / 7)); g.fillRect(x, ground - h, 2, h); } g.fillStyle = "#8ed66a"; g.fillRect(0, ground, 160, H - ground); g.fillStyle = "#6dbd50"; for (let i = 0; i < 14; i++) g.fillRect((i * 37) % 160, ground + 4 + (i * 11) % (H - ground - 5), 2, 1); }
 function drawEnc(g) {
-  const E = Q.enc, e = E.e; drawSky(g, 72, 44);
-  g.fillStyle = "#6dbd50"; g.fillRect(92, 54, 56, 6); g.fillRect(98, 52, 44, 10); g.fillRect(14, 64, 44, 8);
+  const E = Q.enc, e = E.e; TH.sky(g, 72, 44);
+  g.fillStyle = TH.plat; g.fillRect(92, 54, 56, 6); g.fillRect(98, 52, 44, 10); g.fillRect(14, 64, 44, 8);
   const hop = E.hop > 0 ? Math.round(Math.abs(Math.sin(E.hop / 95)) * 7) : (Math.floor(Q.clock / 500) % 2), sx = E.shake > 0 ? Math.round(Math.sin(E.shake / 25) * 3) : 0;
   const img = e.kind === "chest" ? AIMG.chest : AIMG[e.id];
   g.drawImage(img, 0, 0, 16, 16, 96 + sx, 9 - hop, 48, 48);
@@ -1646,8 +1815,8 @@ function drawEnc(g) {
   for (let i = 0; i < E.need; i++) g.drawImage(i < E.hearts ? AIMG.heart : AIMG.heart0, 0, 0, 7, 7, 6 + i * 17, 6, 14, 14);
 }
 function drawTitle(g) {
-  drawSky(g, 144, 104); const row = ["puppy", "kitten", "bunny", "duck", "fox", "pony", "unicorn"];
-  row.forEach((k, i) => { const up = Math.round(Math.abs(Math.sin(Q.clock / 260 + i * .9)) * 5); g.drawImage(AIMG[k], 6 + i * 22, 112 - up); });
+  TH.sky(g, 144, 104); const row = TH.row;
+  row.forEach((k, i) => { const up = Math.round(Math.abs(Math.sin(Q.clock / 260 + i * .9)) * 5); g.drawImage(AIMG[k], 6 + i * 22, 126 - up); });
   g.drawImage(AIMG.down0, 0, 0, 16, 16, 64, 68, 32, 32);
 }
 
