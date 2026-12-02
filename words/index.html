@@ -436,7 +436,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 const PROFILES = {
   camila: {
     name: "Camila", face: "🐾", tagline: "Pet Rescue · spelling", worldTitle: `Camila's <span>Pet Rescue</span>`, quest: true,
-    label: "Week of 11/9 · Long e · Test Friday 11/13",
+    label: "Week of 11/30 · Review week · No test",
     coin: "🐾", coinName: "paw coins", mission: 40, shelfTitle: "My rescue center", shopName: "Adoption center", shopHint: "Spend paw coins to adopt animals and stock the rescue.",
     roomsHint: "Every job uses this week's spelling words. Harder levels pay more paw coins.",
     titles: ["Volunteer", "Helper", "Vet Tech", "Trainer", "Rescue Manager", "Rescue Hero"],
@@ -457,22 +457,22 @@ const PROFILES = {
     shop: [["🐶", "Puppy", 10], ["🐱", "Kitten", 10], ["🐰", "Bunny", 14], ["🐹", "Hamster", 14], ["🐢", "Turtle", 18], ["🐦", "Finch", 18], ["🦜", "Parrot", 24], ["🐷", "Piglet", 26], ["🐑", "Lamb", 28], ["🐴", "Pony", 34], ["🦊", "Fox kit", 36], ["🦉", "Owl", 40], ["🐼", "Panda cub", 48], ["🦩", "Flamingo", 52], ["🐬", "Dolphin", 60], ["🦄", "Unicorn", 72], ["🏡", "New kennel", 20], ["🛁", "Bath station", 24], ["🎾", "Toy chest", 16], ["🏥", "Vet clinic", 56], ["🌳", "Play yard", 64], ["🚐", "Rescue van", 90], ["🏰", "Dream shelter", 120],
       ["🦔", "Hedgehog", 60], ["🐸", "Frog pond", 62], ["🐧", "Penguin", 66], ["🦦", "Otter", 70], ["🐨", "Koala", 74], ["🦘", "Kangaroo", 78], ["🦋", "Butterfly garden", 80], ["🐻", "Bear cub", 86], ["🦒", "Giraffe", 92], ["🦓", "Zebra", 96], ["🐘", "Elephant", 104], ["🐯", "Tiger cub", 110], ["🦁", "Lion cub", 116], ["🎪", "Adoption fair", 130], ["🏖️", "Beach day", 140], ["🚁", "Rescue helicopter", 160], ["🏝️", "Animal island", 190], ["🎓", "Vet school", 220], ["🌟", "Star of the rescue", 260], ["👑", "Rescue Queen crown", 320]],
     words: [
-      { w: "me",         s: "The puppy ran right up to ___.",                    dg: "e",   why: "One e at the end of a short word says its name: m-E. It works the same in he, she, we and be." },
-      { w: "these",      s: "All of ___ kittens need homes.",                    dg: "e_e", why: "The silent e at the end jumps back over the s and makes the first e say its name: th-E-s-E." },
-      { w: "wheel",      s: "The hamster runs on its ___ all night.",            dg: "ee",  why: "Two e's side by side say long e: wh-EE-l." },
-      { w: "dream",      s: "My ___ is to adopt every dog.",                     dg: "ea",  why: "e and a team up to say long e: dr-EA-m." },
-      { w: "funny",      s: "The parrot says ___ things to visitors.",           dg: "y",   why: "A y at the end of a two-beat word says long e: fun-nY. Remember the double n." },
-      { w: "key",        s: "Where is the ___ to the kennel door?",              dg: "ey",  why: "ey at the end of a word can say long e: k-EY, like monkey and donkey." },
-      { w: "field",      s: "The pony runs across the ___.",                     dg: "ie",  why: "i then e says long e here: f-IE-ld, like piece and chief." },
-      { w: "ceiling",    s: "The finch flew up to the ___.",                     dg: "ei",  why: "After c, the e comes first: c-EI-ling. I before e, except after c." },
-      { w: "sixteen",    s: "We fed ___ rabbits this morning.",                  dg: "ee",  why: "six + teen. The double e says long e in teen: six-t-EE-n." },
-      { w: "reread",     s: "Please ___ the note about the cat's medicine.",     dg: "ea",  why: "re + read. ea says long e in read: re-r-EA-d. The re at the front means again." },
-      { w: "volunteer",  s: "Each ___ walks two dogs after school.",             dg: "ee",  why: "The long e hides near the end: volun-t-EE-r, like deer and cheer." },
-      { w: "underneath", s: "The shy kitten hid ___ the couch.",                 dg: "ea",  why: "under + neath. ea says long e in neath: under-n-EA-th." },
-      { w: "which",      s: "Do you know ___ puppy needs a bath?" },
-      { w: "bring",      s: "Please ___ the leash to the front desk." },
-      { w: "with",       s: "The kitten plays ___ a ball of yarn." },
-      { w: "round",      s: "The turtle has a ___ green shell." },
+      { w: "donation",   s: "A kind family made a ___ of dog food." },
+      { w: "silent",     s: "The shy kitten stayed ___ under the bed." },
+      { w: "weight",     s: "The vet checks the ___ of every puppy.",             dg: "eigh", why: "Four letters, one sound: w-EIGH-t says long a, like eight." },
+      { w: "neighbor",   s: "Our ___ adopted the old gray cat.",                  dg: "eigh", why: "n-EIGH-bor. The eigh says long a, like eight and weight." },
+      { w: "invade",     s: "Ants tried to ___ the bag of kibble.",               dg: "a_e",  why: "The silent e at the end jumps back over the d and makes the a say its name: inv-A-d-E." },
+      { w: "about",      s: "Tell me ___ the new bunny.",                         dg: "ou",   why: "o and u team up to say ow: ab-OU-t, like out and loud." },
+      { w: "something",  s: "The parrot wants ___ to chew on.",                   dg: ["th", "ng"], why: "some + thing. th starts thing and ng ends it: some-TH-i-NG." },
+      { w: "whispering", s: "We are ___ so the kittens can sleep.",               dg: ["wh", "ng"], why: "WH starts whisper and NG ends it: WH-isper-i-NG." },
+      { w: "refuse",     s: "The puppies never ___ a treat.",                     dg: "u_e",  why: "The silent e at the end jumps back over the s and makes the u say its name: ref-U-s-E." },
+      { w: "complete",   s: "One more photo will ___ the adoption poster.",       dg: "e_e",  why: "The silent e at the end makes the e before the t say its name: compl-E-t-E." },
+      { w: "there",      s: "Put the water bowl over ___.",                       dg: "th",   why: "there starts with th, like the, this and that. It means a place: here and t-here." },
+      { w: "other",      s: "One kitten is black and the ___ is white.",          dg: "th",   why: "th sits in the middle: o-TH-er, like mother and brother." },
+      { w: "delete",     s: "Do not ___ the photo of the lost dog.",              dg: "e_e",  why: "The silent e at the end makes the e before the t say its name: del-E-t-E." },
+      { w: "freedom",    s: "The pony loves the ___ of the big field.",           dg: "ee",   why: "free + dom. Two e's side by side say long e: fr-EE-dom." },
+      { w: "snowman",    s: "The dog barked at the ___ in the yard.",             dg: "ow",   why: "snow + man. ow says long o in snow: sn-OW-man." },
+      { w: "different",  s: "Every puppy has a ___ color collar." },
     ],
   },
   luca: {
@@ -734,9 +734,9 @@ function hearBtn(item) { actions.innerHTML = `<button class="btn ghost small" id
    Fridge Magnets: L1 first letter placed · L2 full scramble · L3 one extra magnet · L4 two extras, no sentence
    Sound Lab:      which letter team fills the gap (choices come from the week's `dg` values; a word may list several; a split team like a_e is written with _), no levels */
 /* the misspellings a kid actually makes with letter teams, tried first */
-const DIGRAPH_SLIPS = [[/tch/, "ch"], [/([aeiou])ch/, "$1tch"], [/sh/, "ch"], [/ch/, "sh"], [/th/, "f"], [/th/, "t"], [/ck/, "k"], [/ed$/, "t"], [/le$/, "el"], [/ow$/, "ou"], [/wh/, "w"], [/ph/, "f"], [/ng/, "n"], [/nk/, "ngk"], [/nk/, "nck"], [/ai([^aeiou])/, "a$1e"], [/ai/, "ay"], [/ay/, "ai"], [/ea/, "ai"], [/ea/, "ae"], [/eigh/, "ay"], [/eigh/, "a"], [/a([^aeiou])e/, "a$1"], [/a([^aeiou])e/, "ai$1"], [/ee/, "ea"], [/ea/, "ee"], [/ie/, "ei"], [/ei/, "ie"], [/ey$/, "ee"], [/ey$/, "y"], [/([^e])y$/, "$1ey"], [/([^e])y$/, "$1ie"], [/e([^aeiou])e$/, "ee$1"], [/e([^aeiou])e$/, "e$1"], [/^me$/, "mee"], [/^me$/, "mey"], [/ou/, "ow"]];
+const DIGRAPH_SLIPS = [[/tch/, "ch"], [/([aeiou])ch/, "$1tch"], [/sh/, "ch"], [/ch/, "sh"], [/th/, "f"], [/th/, "t"], [/ck/, "k"], [/ed$/, "t"], [/le$/, "el"], [/ow$/, "ou"], [/wh/, "w"], [/ph/, "f"], [/ng/, "n"], [/nk/, "ngk"], [/nk/, "nck"], [/ai([^aeiou])/, "a$1e"], [/ai/, "ay"], [/ay/, "ai"], [/ea/, "ai"], [/ea/, "ae"], [/eigh/, "ay"], [/eigh/, "a"], [/a([^aeiou])e/, "a$1"], [/a([^aeiou])e/, "ai$1"], [/ee/, "ea"], [/ea/, "ee"], [/ie/, "ei"], [/ei/, "ie"], [/ey$/, "ee"], [/ey$/, "y"], [/([^e])y$/, "$1ey"], [/([^e])y$/, "$1ie"], [/e([^aeiou])e$/, "ee$1"], [/e([^aeiou])e$/, "e$1"], [/^me$/, "mee"], [/^me$/, "mey"], [/ou/, "ow"], [/u([^aeiou])e$/, "u$1"], [/u([^aeiou])e$/, "oo$1"], [/ow([^aeiou])/, "o$1"], [/tion$/, "shun"], [/ent$/, "ant"], [/ffer/, "fer"], [/ffer/, "ffr"]];
 /* misspellings that happen to be real words, never shown as the "wrong" spelling */
-const REAL_WORD_SLIPS = ["filed", "wit", "wheal", "kay", "my", "brig", "ring", "bing"];
+const REAL_WORD_SLIPS = ["filed", "wit", "wheal", "kay", "my", "brig", "ring", "bing", "three", "thee", "their", "abut", "wight", "compete", "reuse", "ether", "bout"];
 function misspell(w, avoid) {
   const vow = { a: "e", e: "a", i: "e", o: "u", u: "o" }; const out = new Set(); const slips = shuffle(DIGRAPH_SLIPS.filter(([re]) => re.test(w))); const tries = [
     () => { const s = slips.shift(); return s ? w.replace(s[0], s[1]) : w.endsWith("e") ? w.slice(0, -1) : w + "e"; },
@@ -814,10 +814,10 @@ function renderMagnets(pool, L) {
   $("#tiles").onclick = (e) => { const b = e.target.closest(".tile"); if (!b || locked || picked.includes(+b.dataset.k)) return; picked.push(+b.dataset.k); draw(); if (picked.length === letters.length) $("#checkBtn").click(); };
   setTimeout(() => say(["p_24", "w_" + w]), 300); draw();
 }
-const VOWEL_TEAMS = ["ai", "ay", "a_e", "ea", "ei", "eigh", "ey", "ee", "e_e", "ie", "y"], CONSONANT_TEAMS = ["sh", "ch", "th", "tch", "wh", "ph", "ng", "nk", "ck"];
+const VOWEL_TEAMS = ["ai", "ay", "a_e", "ea", "ei", "eigh", "ey", "ee", "e_e", "ie", "y", "u_e", "ou", "ow", "o_e", "i_e"], CONSONANT_TEAMS = ["sh", "ch", "th", "tch", "wh", "ph", "ng", "nk", "ck"];
 /* where a letter team sits in a word; a split team like a_e spans the consonant between its two letters */
 function teamSlot(w, dg) {
-  if (dg.includes("_")) { const [a, b] = dg.split("_"); let m, at = -1; const re = new RegExp(a + "[^aeiou]" + b, "g"); while ((m = re.exec(w))) at = m.index;
+  if (dg.includes("_")) { const [a, b] = dg.split("_"); let m, at = -1; const re = new RegExp(a + "[^aeiou]" + b, "g"); while ((m = re.exec(w))) { at = m.index; re.lastIndex = m.index + 1; }
     return { at, len: 3, gap: `<span class="v">_</span>${w[at + 1]}<span class="v">_</span>`, show: `<span class="v">${a}</span>${w[at + 1]}<span class="v">${b}</span>` }; }
   const at = w.lastIndexOf(dg); return { at, len: dg.length, gap: `<span class="v">${"_".repeat(Math.max(2, dg.length))}</span>`, show: `<span class="v">${dg}</span>` };
 }
@@ -830,8 +830,8 @@ function withTeam(w, slot, dg, team) {
 }
 function renderLab(pool) {
   const item = cur = pickWord(pool.filter(x => x.dg)); const w = item.w; const dg = Array.isArray(item.dg) ? pick(item.dg) : item.dg; const slot = teamSlot(w, dg);
-  const weekTeams = [...new Set(pool.flatMap(x => x.dg ? [].concat(x.dg) : []))]; const family = weekTeams.some(d => VOWEL_TEAMS.includes(d)) ? VOWEL_TEAMS : CONSONANT_TEAMS; const padTeams = family.filter(d => !weekTeams.includes(d));
-  const teams = shuffle([dg].concat(shuffle(weekTeams.filter(d => d !== dg)).concat(padTeams).slice(0, 3)));
+  const weekTeams = [...new Set(pool.flatMap(x => x.dg ? [].concat(x.dg) : []))]; const family = VOWEL_TEAMS.includes(dg) ? VOWEL_TEAMS : CONSONANT_TEAMS; const padTeams = shuffle(family.filter(d => !weekTeams.includes(d)));
+  const teams = shuffle([dg].concat(shuffle(weekTeams.filter(d => d !== dg && family.includes(d))).concat(padTeams).slice(0, 3)));
   const html = `${w.slice(0, slot.at)}${slot.gap}${w.slice(slot.at + slot.len)}`;
   stage.innerHTML = `<div class="job"><p class="q">Sound Lab test: listen. Which letter team goes in the gap?</p><div class="bigword">${html}</div>
     <div class="choices four" id="choices">${teams.map(d => `<button class="choice" data-d="${d}">${d}</button>`).join("")}</div><div class="rule" hidden id="why"></div></div>`;
