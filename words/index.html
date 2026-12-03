@@ -279,7 +279,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
 .gbtop { display: flex; align-items: center; gap: 8px; color: #fff; font: 10px var(--px); letter-spacing: 1px; margin: 0 4px 8px; text-shadow: 0 2px 0 #c9558a; }
 .gbled { width: 8px; height: 8px; border-radius: 50%; background: #7cff9b; box-shadow: 0 0 6px #7cff9b; }
 .gbscreen { position: relative; box-sizing: border-box; max-width: 100%; margin: 0 auto; background: #2b1b3d; border-radius: 12px; padding: 10px; container-type: inline-size; font-family: var(--px); color: #2b1b3d; user-select: none; -webkit-user-select: none; }
-#gbc { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; border-radius: 3px; background: #8ed66a; }
+#gbc { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; border-radius: 3px; background: #8ed66a; cursor: pointer; }
 .gbbox, .gbdlg, .gbmenu { background: #fff; border: .8cqw solid #2b1b3d; border-radius: 2cqw; box-shadow: inset 0 0 0 .6cqw #ffa9cb; }
 .gbdlg { position: absolute; left: 4.5cqw; right: 4.5cqw; bottom: 4.5cqw; min-height: 21cqw; box-sizing: border-box; padding: 3cqw 3.4cqw; font-size: 4.1cqw; line-height: 1.7; cursor: pointer; }
 .gbdlg i { font-style: normal; color: #ff4f7b; margin-left: 1.5cqw; animation: gbblink .7s steps(2) infinite; }
@@ -349,7 +349,7 @@ canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-
         <div class="gbmid"><button data-k="start">MENU</button></div>
         <div class="ab"><button data-k="b" aria-label="B">B</button><button data-k="a" aria-label="A">A</button></div>
       </div>
-      <p class="gbhelp">Arrow keys walk · Space is A · X is B · Esc opens the menu</p>
+      <p class="gbhelp">Tap the screen to walk there · Keep walking to run · A jumps<br>Arrow keys walk · Space is A · X is B · Esc opens the menu</p>
     </div>
   </section>
 
@@ -1423,7 +1423,7 @@ const ADV_SPR = {
   heart0: [".kk.kk.", "kddkddk", "kdddddk", "kdddddk", ".kdddk.", "..kdk..", "...k..."],
   bang: [".kkk.", "kwwwk", "kwrwk", "kwrwk", "kwwwk", "kwrwk", "kwwwk", ".kkk."],
 };
-const ADV_CHIPS = { ok: [[880, .05]], bump: [[110, .07]], blip: [[620, .025]], start: [[523, .09], [659, .09], [784, .09], [1047, .2]], heart: [[784, .08], [1047, .16]], win: [[523, .1], [659, .1], [784, .1], [1047, .14], [784, .1], [1047, .32]], enc: [[330, .07], [440, .07], [330, .07], [440, .07], [660, .2]], open: [[196, .1], [262, .1], [330, .1], [392, .22]], menu: [[440, .05], [660, .05]] };
+const ADV_CHIPS = { ok: [[880, .05]], bump: [[110, .07]], blip: [[620, .025]], start: [[523, .09], [659, .09], [784, .09], [1047, .2]], heart: [[784, .08], [1047, .16]], win: [[523, .1], [659, .1], [784, .1], [1047, .14], [784, .1], [1047, .32]], enc: [[330, .07], [440, .07], [330, .07], [440, .07], [660, .2]], open: [[196, .1], [262, .1], [330, .1], [392, .22]], menu: [[440, .05], [660, .05]], jump: [[392, .04], [587, .07]] };
 /* ---------- Luca: Crystal Quest ----------
    The same handheld engine with a cave theme. He hunts eight colored shards, then the Great Crystal. Every line of talk is also spoken (he is pre-K), from recorded clips in PHRASES.
    Map legend: . grass  , flowers  : dirt path  T tree  ~ water  ^ roof  h wall  D door  S sign  p stone stand  c cave floor  r rails  M mushroom  W rock wall  O gold ore  I iron ore  t torch  L lava  k crystal floor  X crystal cluster  B stone bridge
@@ -1565,6 +1565,7 @@ const ADV = {
     row: ["puppy", "kitten", "bunny", "duck", "fox", "pony", "unicorn"], art: artCamila, sky: drawSky,
     area: (x, y) => y <= 12 ? (x <= 14 ? "SUNNY MEADOW" : "WHISPER WOODS") : x >= 16 ? "SHELL LAKE" : (y >= 23 && x <= 10) ? "STAR GLADE" : "CLOVER HILLS",
     need: (e, dial) => e.kind === "chest" ? 1 : e.kind === "gate" ? 3 : Math.min(5, Math.max(e.final ? 3 : 2, dial + (e.final ? 2 : 1))),
+    dust: "#f9e6b8", rustle: { ";": "#3f9a3c", ",": "#ffb3e0", "s": "#fdf0c4" }, bugs: { n: 8, on: ".,;", cols: ["#ff8fc0", "#ffd94a", "#ffffff", "#b58cff"] },
     styles: true, cares: ADV_CARE, careAt: [6, 3], wish: ADV_WISH, errands: ADV_ERRANDS, open: ".,;s",
     t: {
       card: (n, all, rounds) => `Rescued ${n} of ${all} this week` + (rounds ? ` · ${rounds} round${rounds > 1 ? "s" : ""} finished` : ""),
@@ -1598,6 +1599,7 @@ const ADV = {
     row: ["shard1", "shard3", "shard4", "crystal", "shard5", "shard6", "shard7"], art: artLuca, sky: skyLuca,
     area: (x, y) => y <= 12 ? (x <= 14 ? "GREEN HILLS" : "OLD MINE") : x >= 15 ? "LAVA CAVE" : y >= 21 ? "CRYSTAL HEART" : "CRYSTAL CAVE",
     need: (e, dial) => e.kind === "chest" ? 1 : e.final ? 3 : e.kind === "gate" ? 2 : Math.min(4, Math.max(1, dial)),
+    dust: "#9a94a6", rustle: { ",": "#ffe56a", "k": "#b58cff" }, bugs: { n: 9, on: "ck.,", glow: true, cols: ["#ffe56a", "#7fe0ff", "#b58cff"] },
     styles: true, open: ".,ck", trail: "#bfefff", /* the same kinds of rescue as Camila's, as kinds of shard; every line below is a recorded clip */
     t: {
       card: (n, all, rounds) => `Found ${n} of ${all} crystals` + (rounds ? ` · ${rounds} quest${rounds > 1 ? "s" : ""} finished` : ""),
@@ -1714,7 +1716,7 @@ function advArea(x, y) { return TH.area(x, y); }
 
 function advOpen(title) {
   advArt(); const q = advQuest(); show("quest"); stopAudio(); $("#coins").textContent = S.coins;
-  Q = { x: q.x, y: q.y, dir: q.dir || "down", mv: null, held: [], dlg: null, menu: null, enc: null, wipe: null, title: !!title, clock: 0, steps: 0, last: performance.now(), running: true, fol: { x: q.x, y: q.y, fx: q.x, fy: q.y }, area: null, banner: 0 };
+  Q = { x: q.x, y: q.y, dir: q.dir || "down", mv: null, held: [], dlg: null, menu: null, enc: null, wipe: null, title: !!title, clock: 0, steps: 0, last: performance.now(), running: true, fol: { x: q.x, y: q.y, fx: q.x, fy: q.y }, area: null, banner: 0, run: 0, path: null, fx: [], jumpAt: -1e9, landed: true, cam: null, cx: 0, cy: 0, bugs: advBugs() };
   if (advBlocked(Q.x, Q.y) && !(Q.x === advStart.x && Q.y === advStart.y)) { Q.x = advStart.x; Q.y = advStart.y; }
   Q.area = advArea(Q.x, Q.y);
   $("#gb").className = "gb" + (TH.cls ? " " + TH.cls : ""); $("#gbname").textContent = TH.name; $("#gbt1").textContent = TH.title[0]; $("#gbt2").textContent = TH.title[1]; $("#gbdlg").hidden = true; $("#gbmenu").hidden = true; $("#gbban").hidden = true; $("#gbtitle").hidden = !Q.title; $("#gbc").height = 144;
@@ -1748,6 +1750,8 @@ addEventListener("blur", () => { if (Q) Q.held = []; });
   for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) pad.addEventListener(ev, (e) => { const k = of(e); if (k) advKey(k, false); });
   pad.addEventListener("contextmenu", (e) => e.preventDefault());
   $("#gbdlg").onclick = () => advKey("a", true); $("#gbtitle").onclick = () => advKey("a", true);
+  $("#gbc").addEventListener("click", (ev) => { if (!advBusy() || Q.enc || Q.wipe || Q.menu) return; if (Q.title || Q.dlg) return advKey("a", true);
+    const r = ev.currentTarget.getBoundingClientRect(); advGo(Math.floor(((ev.clientX - r.left) * 160 / r.width + Q.cx) / 16), Math.floor(((ev.clientY - r.top) * 144 / r.height + Q.cy) / 16)); });
   $("#gbmenu").onclick = (e) => { const b = e.target.closest("button"); if (b && Q && Q.menu) { Q.menu.i = +b.dataset.i; menuPick(); } };
 })();
 function advA() {
@@ -1755,13 +1759,57 @@ function advA() {
   if (Q.title) { Q.title = false; $("#gbtitle").hidden = true; advHud(); chip("start"); advIntro(); return; }
   if (Q.menu) return menuPick();
   if (Q.dlg) return dlgNext();
-  if (Q.mv) return;
+  if (Q.mv) return advJump();
   const [dx, dy] = DIRS[Q.dir], tx = Q.x + dx, ty = Q.y + dy, e = advEntAt(tx, ty);
   if (e) return advTalk(e);
   const t = advTile(tx, ty);
   if (t === "S") return advSign(tx, ty);
   if (t === "D") return advChoose(TH.t.door, ["YES", "NO"], (i) => { if (i === 0) renderLobby(); });
+  advJump();
 }
+/* ----- moving around: a run after a few steps, a jump on A, tap the screen to walk there, and small things that move -----
+   None of it pays or opens anything; hearts still come only from right answers. */
+function advJump() { if (Q.clock - Q.jumpAt < 340) return; Q.jumpAt = Q.clock; Q.landed = false; chip("jump"); }
+const advHop = (delay) => { const k = (Q.clock - Q.jumpAt - delay) / 340; return k > 0 && k < 1 ? -Math.round(Math.sin(Math.PI * k) * 10) : 0; };
+function advPuff(tx, ty, n, col) { for (let i = 0; i < n; i++) Q.fx.push({ x: tx * 16 + 5 + Math.random() * 6, y: ty * 16 + 13 + Math.random() * 2, vx: (Math.random() - .5) * .04, vy: -.012 - Math.random() * .025, life: 260 + Math.random() * 160, col: col || TH.dust }); if (Q.fx.length > 80) Q.fx.splice(0, Q.fx.length - 80); }
+function advXYpx() { const t = Q.mv ? Math.min(1, Q.mv.t) : 1; return [(Q.mv ? Q.mv.fx + (Q.x - Q.mv.fx) * t : Q.x) * 16, (Q.mv ? Q.mv.fy + (Q.y - Q.mv.fy) * t : Q.y) * 16]; }
+/* the camera eases after her and looks a little ahead when she runs */
+function advCam(dt) {
+  const [px, py] = advXYpx(), look = Q.run > 3 ? 14 : 0, [dx, dy] = DIRS[Q.dir], cl = (v, hi) => Math.max(0, Math.min(hi, v));
+  const tx = cl(px - 72 + dx * look, AW * 16 - 160), ty = cl(py - 64 + dy * look, AH * 16 - 144);
+  if (!Q.cam || !dt) Q.cam = { x: tx, y: ty }; else { const k = Math.min(1, dt / 90); Q.cam.x += (tx - Q.cam.x) * k; Q.cam.y += (ty - Q.cam.y) * k; }
+  Q.cam.x = Math.min(Math.max(Q.cam.x, px - 136), px - 8); Q.cam.y = Math.min(Math.max(Q.cam.y, py - 112), py - 8); /* never let her leave the screen */
+  Q.cam.x = cl(Q.cam.x, AW * 16 - 160); Q.cam.y = cl(Q.cam.y, AH * 16 - 144);
+}
+/* butterflies for Camila, fireflies for Luca: they drift around a home spot and scatter when someone walks up */
+function advBugs() {
+  const b = TH.bugs, spots = []; if (!b) return [];
+  advGrid.forEach((row, y) => row.forEach((ch, x) => { if (b.on.includes(ch)) spots.push([x, y]); }));
+  return shuffle(spots).slice(0, b.n).map(([x, y], i) => ({ hx: x * 16 + 8, hy: y * 16 + 4, x: x * 16 + 8, y: y * 16 + 4, ox: 0, oy: 0, ph: Math.random() * 6.28, col: b.cols[i % b.cols.length] }));
+}
+function advLive(dt) {
+  if (!Q.landed && Q.clock - Q.jumpAt >= 340) { Q.landed = true; advPuff(Q.x, Q.y, 4); }
+  for (const p of Q.fx) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; } Q.fx = Q.fx.filter(p => p.life > 0);
+  const [px, py] = advXYpx();
+  for (const b of Q.bugs) {
+    const bx = b.hx + Math.cos(Q.clock / 900 + b.ph) * 11, by = b.hy + Math.sin(Q.clock / 700 + b.ph * 2) * 7, dx = b.x - (px + 8), dy = b.y - (py + 8), d = Math.hypot(dx, dy) || 1;
+    if (d < 24) { b.ox += dx / d * dt * .14; b.oy += dy / d * dt * .14; const m = Math.hypot(b.ox, b.oy); if (m > 44) { b.ox *= 44 / m; b.oy *= 44 / m; } } else { const k = Math.max(0, 1 - dt / 1800); b.ox *= k; b.oy *= k; }
+    b.x = bx + b.ox; b.y = by + b.oy; }
+  advCam(dt);
+}
+/* tap or click the screen: walk to that spot; tap an animal, a sign or the door and she walks up and presses A */
+function advGo(tx, ty) {
+  if (tx < 0 || ty < 0 || tx >= AW || ty >= AH) return;
+  if (tx === Q.x && ty === Q.y) return advJump();
+  const { dist, par } = advBfs(Q.x, Q.y, (x, y) => !!advEntAt(x, y)), key = (x, y) => x + "," + y; let goal = null, face = null;
+  if (dist.has(key(tx, ty))) goal = [tx, ty];
+  else { const act = !!advEntAt(tx, ty) || "SD".includes(advTile(tx, ty)); let best = 1e9;
+    for (const [d, [dx, dy]] of Object.entries(DIRS)) { const k = key(tx - dx, ty - dy); if (dist.has(k) && dist.get(k) < best) { best = dist.get(k); goal = [tx - dx, ty - dy]; face = { dir: d, act }; } }
+    if (!goal) { chip("bump"); return; } }
+  const steps = []; for (let c = goal; !(c[0] === Q.x && c[1] === Q.y);) { const p = par[key(c[0], c[1])]; steps.unshift(Object.keys(DIRS).find(d => DIRS[d][0] === c[0] - p[0] && DIRS[d][1] === c[1] - p[1])); c = p; }
+  Q.path = { steps, face, at: [tx, ty] }; Q.held = []; chip("blip");
+}
+function advArrive() { const p = Q.path; Q.path = null; if (p.face) { Q.dir = p.face.dir; if (p.face.act) advA(); } }
 function advB() { if (Q.title || Q.wipe) return; if (Q.menu) return menuClose(); if (Q.dlg) return dlgNext(); if (!Q.mv) advWhere(); }
 function advMenu() {
   if (Q.title) return advA(); if (Q.wipe || Q.dlg) return; if (Q.menu) return menuClose();
@@ -1769,12 +1817,12 @@ function advMenu() {
     if (i === 1) advWhere(); else if (i === 2) renderLobby(); else if (i === 3) { S.advMute = !S.advMute; save(); chip("ok"); advMenu(); } else if (i === 4) { advHide(); try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); } });
 }
 /* ----- talk boxes and menus (DOM over the canvas, so the text stays sharp) ----- */
-function advSay(lines, cb) { Q.dlg = { lines: [].concat(lines), i: 0, n: 0, acc: 0, cb }; Q.held = []; dlgDraw(); advVoice(Q.dlg.lines[0]); }
+function advSay(lines, cb) { Q.dlg = { lines: [].concat(lines), i: 0, n: 0, acc: 0, cb }; Q.held = []; Q.path = null; dlgDraw(); advVoice(Q.dlg.lines[0]); }
 /* Luca cannot read yet, so his theme speaks every line: a recorded clip when there is one, the browser voice when not */
 function advVoice(line) { if (!TH.voice || !line || line[0] === "+") return; const i = PHRASES.indexOf(line); if (i >= 0) say(["p_" + i]); else speak(line); }
 function dlgDraw() { const d = Q.dlg, el = $("#gbdlg"), line = d.lines[d.i]; el.hidden = false; el.textContent = line.slice(0, d.n); if (d.n >= line.length) { const m = document.createElement("i"); m.textContent = "▼"; el.appendChild(m); } }
 function dlgNext() { const d = Q.dlg, line = d.lines[d.i]; if (d.n < line.length) { d.n = line.length; return dlgDraw(); } chip("ok"); d.i++; d.n = 0; d.acc = 0; if (d.i >= d.lines.length) { Q.dlg = null; $("#gbdlg").hidden = true; if (TH.voice) stopAudio(); if (d.cb) d.cb(); } else { dlgDraw(); advVoice(d.lines[d.i]); } }
-function advChoose(title, opts, cb) { Q.menu = { title, opts, i: 0, cb }; Q.held = []; menuDraw(); advVoice(title); }
+function advChoose(title, opts, cb) { Q.menu = { title, opts, i: 0, cb }; Q.held = []; Q.path = null; menuDraw(); advVoice(title); }
 function menuDraw() { const m = Q.menu, el = $("#gbmenu"); el.hidden = false; el.className = "gbmenu" + (m.title ? " ask" : ""); el.innerHTML = (m.title ? `<div class="mt">${m.title}</div>` : "") + m.opts.map((o, i) => `<button data-i="${i}" class="${i === m.i ? "on" : ""}">${o}</button>`).join(""); }
 function menuPick() { const m = Q.menu; Q.menu = null; $("#gbmenu").hidden = true; chip("ok"); m.cb(m.i); }
 function menuClose() { Q.menu = null; $("#gbmenu").hidden = true; }
@@ -1811,7 +1859,7 @@ function advTalk(e) {
     if (TH.styles && advDial() >= 3 && style !== "shy" && !e.final) advChoose(t.braveAsk, t.braveOpts || ["STEADY", "BRAVE ★"], (i) => go(i === 1 ? { style, adj: 1, need: Math.max(2, need - 1), brave: true } : { style }));
     else go({ style }); });
 }
-function advWipe(cb) { Q.wipe = { t: 0, cb }; Q.held = []; chip("enc"); }
+function advWipe(cb) { Q.wipe = { t: 0, cb }; Q.held = []; Q.path = null; chip("enc"); }
 
 /* ----- encounters: her normal jobs, played inside the handheld until the hearts are full ----- */
 function encStart(e, o) {
@@ -1915,14 +1963,20 @@ function advStep() {
 function advUpdate(dt) {
   if (Q.enc) { Q.enc.hop = Math.max(0, Q.enc.hop - dt); Q.enc.shake = Math.max(0, Q.enc.shake - dt); return; }
   if (Q.title) return;
+  advLive(dt);
   if (Q.banner > 0) { Q.banner -= dt; if (Q.banner <= 0) $("#gbban").hidden = true; }
   if (Q.wipe) { Q.wipe.t += dt / 900; if (Q.wipe.t >= 1) { const cb = Q.wipe.cb; Q.wipe = null; cb(); } return; }
   if (Q.dlg) { const d = Q.dlg, len = d.lines[d.i].length; if (d.n < len) { d.acc += dt; let ch = false; while (d.acc > 26 && d.n < len) { d.acc -= 26; d.n++; ch = true; if (d.n % 3 === 0 && !TH.voice) chip("blip"); } if (ch) dlgDraw(); } }
-  if (Q.mv) { Q.mv.t += dt / 170; if (Q.mv.t >= 1) { Q.mv = null; Q.fol.fx = Q.fol.x; Q.fol.fy = Q.fol.y; const a = advArea(Q.x, Q.y); if (a !== Q.area) { Q.area = a; advBanner(a); } advStep(); } }
-  if (!Q.mv && !Q.dlg && !Q.menu && Q.held.length) {
-    const d = Q.held[Q.held.length - 1], nx = Q.x + DIRS[d][0], ny = Q.y + DIRS[d][1]; Q.dir = d;
-    if (advBlocked(nx, ny)) { if (Q.clock - (Q.bumpAt || 0) > 350) { Q.bumpAt = Q.clock; chip("bump"); } }
-    else { Q.fol = { fx: Q.fol.x, fy: Q.fol.y, x: Q.x, y: Q.y }; Q.mv = { fx: Q.x, fy: Q.y, t: 0 }; Q.x = nx; Q.y = ny; Q.steps++; }
+  if (Q.mv) { Q.mv.t += dt / Q.mv.dur; if (Q.mv.t >= 1) { Q.mv = null; Q.fol.fx = Q.fol.x; Q.fol.fy = Q.fol.y; const a = advArea(Q.x, Q.y); if (a !== Q.area) { Q.area = a; advBanner(a); } advStep(); } }
+  if (!Q.mv && !Q.dlg && !Q.menu) {
+    let d = Q.held.length ? Q.held[Q.held.length - 1] : null; /* the pad wins over a tapped walk */
+    if (d) Q.path = null; else if (Q.path) { d = Q.path.steps.shift() || null; if (!d) advArrive(); }
+    if (!d) { Q.run = 0; return; }
+    const nx = Q.x + DIRS[d][0], ny = Q.y + DIRS[d][1]; Q.dir = d;
+    if (advBlocked(nx, ny)) { Q.run = 0; if (Q.path) Q.path = null; else if (Q.clock - (Q.bumpAt || 0) > 350) { Q.bumpAt = Q.clock; chip("bump"); } }
+    else { const fast = ++Q.run > 3, rc = TH.rustle && TH.rustle[advTile(nx, ny)]; /* the fourth step in a row breaks into a run */
+      if (fast) advPuff(Q.x, Q.y, 2); if (rc) advPuff(nx, ny, 3, rc);
+      Q.fol = { fx: Q.fol.x, fy: Q.fol.y, x: Q.x, y: Q.y }; Q.mv = { fx: Q.x, fy: Q.y, t: 0, dur: fast ? 115 : 170 }; Q.x = nx; Q.y = ny; Q.steps++; }
   }
 }
 function advDraw() {
@@ -1931,7 +1985,7 @@ function advDraw() {
   if (Q.title) return drawTitle(g);
   const t = Q.mv ? Q.mv.t : 1, lerp = (a, b) => a + (b - a) * Math.min(1, t);
   const px = (Q.mv ? lerp(Q.mv.fx, Q.x) : Q.x) * 16, py = (Q.mv ? lerp(Q.mv.fy, Q.y) : Q.y) * 16;
-  const cx = Math.round(Math.max(0, Math.min(AW * 16 - 160, px - 72))), cy = Math.round(Math.max(0, Math.min(AH * 16 - 144, py - 64)));
+  if (!Q.cam) advCam(0); const cx = Q.cx = Math.round(Q.cam.x), cy = Q.cy = Math.round(Q.cam.y), fast = Q.mv && Q.run > 3;
   const wf = Math.floor(Q.clock / 450) % 2, x0 = Math.floor(cx / 16), y0 = Math.floor(cy / 16);
   for (let ty = y0; ty <= y0 + 9 && ty < AH; ty++) for (let tx = x0; tx <= x0 + 10 && tx < AW; tx++) { const ch = advGrid[ty][tx]; g.drawImage(ATILE[ch + wf] || ATILE[ch] || ATILE["."], tx * 16 - cx, ty * 16 - cy); }
   const list = [], bob = Math.floor(Q.clock / 400) % 2, q = S.quest, er = q.errand;
@@ -1942,13 +1996,20 @@ function advDraw() {
   for (const e of advEnts) { if (e.kind === "gate") { if (!q.done[e.id]) list.push({ y: e.y * 16 - 100, bang: [e.x * 16 + 5, e.y * 16 - 7] }); continue; }
     const p = advPos(e); if (!p) continue; const done = !!q.done[e.id];
     const img = e.kind === "npc" ? AIMG.npc : e.kind === "chest" ? (done ? AIMG.chestOpen : AIMG.chest) : AIMG[e.id];
-    list.push({ y: p.y * 16, img, x: p.x * 16, oy: e.kind === "animal" && ((bob + e.x) % 2) ? -1 : 0, bang: (e.kind === "npc" ? advNpcMark() : done ? !!(q.care && q.care.id === e.id) : !(e.final && advLeft())) ? [p.x * 16 + 5, p.y * 16 - 8] : null, heart: done }); }
-  if (q.follow) { const f = Q.fol; list.push({ y: (Q.mv ? lerp(f.fy, f.y) : f.y) * 16 - 1, x: (Q.mv ? lerp(f.fx, f.x) : f.x) * 16, img: AIMG[q.follow], oy: Q.mv && t < .5 ? -2 : 0 }); }
+    list.push({ y: p.y * 16, img, x: p.x * 16, oy: e.kind === "animal" && !done && Math.abs(p.x - Q.x) + Math.abs(p.y - Q.y) <= 2 ? -Math.round(Math.abs(Math.sin(Q.clock / 130)) * 3) : e.kind === "animal" && ((bob + e.x) % 2) ? -1 : 0, bang: (e.kind === "npc" ? advNpcMark() : done ? !!(q.care && q.care.id === e.id) : !(e.final && advLeft())) ? [p.x * 16 + 5, p.y * 16 - 8] : null, heart: done }); }
+  if (q.follow) { const f = Q.fol; list.push({ y: (Q.mv ? lerp(f.fy, f.y) : f.y) * 16 - 1, x: (Q.mv ? lerp(f.fx, f.x) : f.x) * 16, img: AIMG[q.follow], oy: (Q.mv && t < .5 ? -2 : 0) + advHop(130) }); }
   const walk = Q.mv ? (Q.steps % 2 ? (t < .5 ? 1 : 0) : (t < .5 ? 2 : 0)) : 0, side = Q.dir === "left" || Q.dir === "right";
-  list.push({ y: py, x: px, img: AIMG[Q.dir + (side ? Math.min(1, walk) : walk)] });
+  const hop = advHop(0); list.push({ y: py, x: px, img: AIMG[Q.dir + (side ? Math.min(1, walk) : walk)], oy: hop + (fast && t < .5 ? -1 : 0) });
+  if (hop) { g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(Math.round(px - cx) + 4, Math.round(py - cy) + 14, 8, 2); }
+  if (Q.path) { const [mx, my] = Q.path.at, l = mx * 16 - cx + bob, r = mx * 16 - cx + 15 - bob, u = my * 16 - cy + bob, d = my * 16 - cy + 15 - bob; g.fillStyle = "#ffffff"; /* where she is headed */
+    for (const [x, y, w, hh] of [[l, u, 3, 1], [l, u, 1, 3], [r - 2, u, 3, 1], [r, u, 1, 3], [l, d, 3, 1], [l, d - 2, 1, 3], [r - 2, d, 3, 1], [r, d - 2, 1, 3]]) g.fillRect(x, y, w, hh); }
   list.sort((a, b) => a.y - b.y);
   for (const d of list) if (d.img) g.drawImage(d.img, Math.round(d.x - cx), Math.round(d.y - cy + (d.oy || 0)));
   for (const d of list) if (d.bang) g.drawImage(d.heart ? AIMG.heart : AIMG.bang, d.bang[0] - cx - (d.heart ? 1 : 0), d.bang[1] - cy - bob);
+  for (const p of Q.fx) { g.fillStyle = p.col; const s = p.life > 170 ? 2 : 1; g.fillRect(Math.round(p.x - cx), Math.round(p.y - cy), s, s); }
+  for (const b of Q.bugs) { const X = Math.round(b.x - cx), Y = Math.round(b.y - cy); if (X < -4 || Y < -4 || X > 164 || Y > 148) continue; const f = Math.floor(Q.clock / 110 + b.ph) % 2;
+    if (TH.bugs.glow) { const on = Math.floor(Q.clock / 420 + b.ph) % 3; if (on) { g.globalAlpha = .35; g.fillStyle = b.col; g.fillRect(X - 1, Y, 3, 1); g.fillRect(X, Y - 1, 1, 3); g.globalAlpha = 1; } g.fillStyle = on ? "#ffffff" : b.col; g.fillRect(X, Y, 1, 1); }
+    else { g.fillStyle = b.col; g.fillRect(X - (f ? 2 : 1), Y - (f ? 1 : 0), f ? 2 : 1, 2); g.fillRect(X + 1, Y - (f ? 1 : 0), f ? 2 : 1, 2); g.fillStyle = "#2b1b3d"; g.fillRect(X, Y, 1, 2); } }
   if (Q.wipe) { const w = Q.wipe.t; if (w < .4) { if (Math.floor(w * 20) % 2) { g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(0, 0, 160, 144); } } else { const k = (w - .4) / .6; g.fillStyle = "#2b1b3d"; for (let r = 0; r < 9; r++) { const ww = Math.ceil(160 * k); g.fillRect(r % 2 ? 160 - ww : 0, r * 16, ww, 16); } } }
 }
 function drawSky(g, H, ground) { g.fillStyle = "#bfeaff"; g.fillRect(0, 0, 160, H); g.fillStyle = "#ffffff"; for (const [x, y, w] of [[14, 10, 22], [20, 7, 10], [112, 16, 26], [120, 13, 12], [70, 5, 14]]) g.fillRect((x + Math.floor(Q.clock / 900)) % 180 - 20, y, w, 3); g.fillStyle = "#a7e58a"; for (let x = 0; x < 160; x += 2) { const h = 6 + Math.round(5 * Math.sin(x / 17) + 3 * Math.sin(x / 7)); g.fillRect(x, ground - h, 2, h); } g.fillStyle = "#8ed66a"; g.fillRect(0, ground, 160, H - ground); g.fillStyle = "#6dbd50"; for (let i = 0; i < 14; i++) g.fillRect((i * 37) % 160, ground + 4 + (i * 11) % (H - ground - 5), 2, 1); }
