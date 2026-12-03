@@ -564,7 +564,13 @@ const PHRASES = ["Yes!", "Nailed it!", "Super!", "You got it!", "Wow!", "Great j
   "I am hungry for mushroom stew!", "Can you find 5 mushrooms?", "That is all 5 mushrooms!", "Yum! Let's cook the stew.", "The stew is ready! Yummy.",
   "A shard at home lost its shine!", "It is waiting by your house.", "A shard is waiting by your house.", "This shard lost its shine.", "Do your quests to polish it.", "It is shiny again!",
   "The red shard wants to sit by the pond.", "The green shard wants to sit in the flowers.", "Walk it to the sparkle.", "Here is the pond!", "Here are the flowers!", "Do one quest to set it down.",
-  "The red shard is happy by the pond!", "The green shard is happy in the flowers!", "This shard is happy here."];
+  "The red shard is happy by the pond!", "The green shard is happy in the flowers!", "This shard is happy here.",
+  /* more side quests: three more errands, gold stars, and the lines that point him to them */
+  "I am so hungry!", "Can you find 2 apples?", "That is all 2 apples!", "Yum, apples! Let's share them.", "What a good snack!",
+  "My diamonds fell out of the cart!", "Can you find 6 diamonds?", "That is all 6 diamonds!", "So shiny! Let's put them in the chest.", "The diamonds are safe in the chest!",
+  "The furnace is cold!", "Can you find 7 pieces of coal?", "That is all 7 pieces of coal!", "Now we can light the furnace.", "The furnace is hot now!",
+  "You found a gold star!", "Do one quest to keep it.", "The gold star is yours!", "Gold stars and Miner Max have more quests for you!", "Come back! I have another job.",
+  "Miner Max has a job for you.", "Gold stars are hiding. Go find them!", "No more side quests right now."];
 const clipCache = {}; let playingClip = null; let clipsWork = null;
 function clip(k) { if (!clipCache[k]) { const a = new Audio(AUDIO_BASE + encodeURIComponent(k) + ".mp4"); a.preload = "auto"; clipCache[k] = a; } return clipCache[k]; }
 function allWords() { let out = []; for (const pr of Object.values(PROFILES)) out = out.concat(pr.words || [], pr.bonus || []); return out; }
@@ -1429,6 +1435,10 @@ const ADV_SPR = {
   spark: ["...y....", "...y....", ".y.y.y..", "..yyy...", "yyywyyy.", "..yyy...", ".y.y.y..", "...y...."],
   heart: [".kk.kk.", "krrkrrk", "krrrrrk", "krrrrrk", ".krrrk.", "..krk..", "...k..."],
   heart0: [".kk.kk.", "kddkddk", "kdddddk", "kdddddk", ".kdddk.", "..kdk..", "...k..."],
+  ball: ["..kkkk..", ".krrwrk.", "krrrwwrk", "krrrrrrk", "kbbbbbbk", "kbbbbbbk", ".kbbbbk.", "..kkkk.."],
+  feather: ["......kk", ".....kwk", "....kwdk", "...kwdk.", "..kwdk..", ".kwdk...", "kkdk....", "kk......"],
+  bone: ["kk....kk", "kwk..kwk", ".kwkkwk.", "..kwwk..", "..kwwk..", ".kwkkwk.", "kwk..kwk", "kk....kk"],
+  star: ["................", ".......kk.......", "......kyyk......", "......kyyk......", ".....kywyyk.....", ".kkkkkywyykkkkk.", ".kyyyyywyyyyyyk.", "..kyyywyyyyyyk..", "...kyyyyyyyyk...", "....kyyyyyyk....", "....kyyyyyyk....", "...kyyyykyyyyk..", "...kyyykkkyyyk..", "..kyykk...kkyyk.", "..kkk.......kkk.", "................"],
   bang: [".kkk.", "kwwwk", "kwrwk", "kwrwk", "kwwwk", "kwrwk", "kwwwk", ".kkk."],
 };
 const ADV_CHIPS = { ok: [[880, .05]], bump: [[110, .07]], blip: [[620, .025]], start: [[523, .09], [659, .09], [784, .09], [1047, .2]], heart: [[784, .08], [1047, .16]], win: [[523, .1], [659, .1], [784, .1], [1047, .14], [784, .1], [1047, .32]], enc: [[330, .07], [440, .07], [330, .07], [440, .07], [660, .2]], open: [[196, .1], [262, .1], [330, .1], [392, .22]], menu: [[440, .05], [660, .05]], jump: [[392, .04], [587, .07]] };
@@ -1486,8 +1496,11 @@ const LUCA_KIND = { checkup: "It is a rainbow shard! Every quest is a different 
 const LUCA_GO = ["Thank you! Look on the ground.", "Walk over one to pick it up."];
 const LUCA_ERRANDS = [
   { item: "TORCH", spr: "torch", n: 3, job: ["signs", "count"], ask: ["The mine is too dark!", "Can you find 3 torches?"], go: LUCA_GO, all: ["That is all 3 torches!", "Bring them to Miner Max."], back: ["You found them! Now let's light them.", "Do your quests to finish."], won: ["The mine is bright now!"] },
+  { item: "APPLE", spr: "apple", n: 2, job: ["more", "count"], ask: ["I am so hungry!", "Can you find 2 apples?"], go: LUCA_GO, all: ["That is all 2 apples!", "Bring them to Miner Max."], back: ["Yum, apples! Let's share them.", "Do your quests to finish."], won: ["What a good snack!"] },
   { item: "GOLD", spr: "gold", n: 4, job: ["count", "more", "blocks"], ask: ["I dropped my gold!", "Can you find 4 gold nuggets?"], go: LUCA_GO, all: ["That is all 4 gold nuggets!", "Bring them to Miner Max."], back: ["You found my gold! Let's count it.", "Do your quests to finish."], won: ["All the gold is safe!"] },
   { item: "MUSHROOM", spr: "shroom", n: 5, job: ["load", "fixsign", "craft"], ask: ["I am hungry for mushroom stew!", "Can you find 5 mushrooms?"], go: LUCA_GO, all: ["That is all 5 mushrooms!", "Bring them to Miner Max."], back: ["Yum! Let's cook the stew.", "Do your quests to finish."], won: ["The stew is ready! Yummy."] },
+  { item: "DIAMOND", spr: "diamond", n: 6, job: ["tags", "sort", "blocks"], ask: ["My diamonds fell out of the cart!", "Can you find 6 diamonds?"], go: LUCA_GO, all: ["That is all 6 diamonds!", "Bring them to Miner Max."], back: ["So shiny! Let's put them in the chest.", "Do your quests to finish."], won: ["The diamonds are safe in the chest!"] },
+  { item: "COAL", spr: "coal", n: 7, job: ["craft", "dash", "orders"], ask: ["The furnace is cold!", "Can you find 7 pieces of coal?"], go: LUCA_GO, all: ["That is all 7 pieces of coal!", "Bring them to Miner Max."], back: ["Now we can light the furnace.", "Do your quests to finish."], won: ["The furnace is hot now!"] },
 ];
 const LUCA_CARE = { a: { job: "signs" }, b: { job: "load" }, c: { job: "count" }, d: { job: "blocks" }, e: { job: "fixsign" }, f: { job: "more" } }; /* a shard at home lost its shine: one kind of call, the quest leans to what he finds hardest */
 const LUCA_WISH = {
@@ -1498,6 +1511,9 @@ const LUCA_ITEMS = {
   torch: ["...yy...", "..yooy..", "..yooy..", "...oo...", "...nN...", "...nN...", "...nN...", "...nN..."],
   gold: ["........", "..kkkk..", ".kyywyk.", "kyyyyyyk", "kyoyyoyk", "kyyyyyyk", ".kkkkkk.", "........"],
   shroom: ["..kkkk..", ".krrrrk.", "krwrrwrk", "krrrrrrk", ".kkcckk.", "..kcck..", "..kcck..", "..kkkk.."],
+  apple: ["....E...", "...kN...", ".kkrkkk.", "krrrrrrk", "krwrrrrk", "krrrrrrk", ".krrrrk.", "..kkkk.."],
+  diamond: ["........", ".kkkkkk.", "kbwbbbbk", "kbbwbbbk", ".kbbbbk.", "..kbbk..", "...kk...", "........"],
+  coal: ["........", "..kkkk..", ".kGGgGk.", "kGgGGGGk", "kGGGkGGk", "kGGGGGGk", ".kkkkkk.", "........"],
 };
 const LUCA_SHARDS = [["#ff4f5e", "#b3202e"], ["#ff9a3c", "#c2601a"], ["#ffd94a", "#c79a12"], ["#6fd36a", "#2f9a48"], ["#4aa3ff", "#2466c2"], ["#b58cff", "#7a52d1"], ["#ff8fc0", "#d6437c"], ["#f4f7ff", "#aab2bd"]];
 const LUCA_SPR = {
@@ -1581,6 +1597,9 @@ const ADV_ERRANDS = [
   { item: "BERRY", items: "berries", spr: "berry", n: 5, job: ["feed", "frac"], ask: ["The animals love berry treats.", "Can you find 5 wild berries in the valley?"], go: ["Thank you! Berries grow in the grass.", "Walk over one to pick it."], all: ["That is all 5 berries!", "Bring them to RANGER ROSA."], back: ["Yum, 5 berries! Let's bake treats.", "Measure the recipe to finish."], won: ["The treats are baked!", "Every animal got a fair share."] },
   { item: "COLLAR", items: "collars", spr: "collar", n: 4, job: ["notes", "magnets", "sign"], ask: ["The wind blew our new collars away!", "Can you find all 4?"], go: ["Thank you! Look in the grass.", "Walk over one to pick it up."], all: ["That is all 4 collars!", "Bring them to RANGER ROSA."], back: ["You found them! Now the name tags.", "Spell the tags to finish."], won: ["Every collar has a name tag now!"] },
   { item: "SEED", items: "seed bags", spr: "seed", n: 6, job: ["store", "place"], ask: ["I want to plant a flower garden.", "Can you find 6 seed bags?"], go: ["Thank you! They fell in the grass.", "Walk over one to pick it up."], all: ["That is all 6 seed bags!", "Bring them to RANGER ROSA."], back: ["Wonderful! Let's count them out", "and plant the garden."], won: ["The garden is planted!", "The bees will love it."] },
+  { item: "BALL", items: "bouncy balls", spr: "ball", n: 4, job: ["lab", "sentence"], ask: ["The puppies lost their bouncy balls.", "Can you find all 4?"], go: ["Thank you! They rolled into the grass.", "Walk over one to pick it up."], all: ["That is all 4 balls!", "Bring them to RANGER ROSA."], back: ["You found them! Playtime.", "One quick job and the game of fetch is on."], won: ["The puppies are playing fetch!"] },
+  { item: "FEATHER", items: "feathers", spr: "feather", n: 5, job: ["frac", "place"], ask: ["I am making a soft nest for the owl.", "Can you find 5 feathers?"], go: ["Thank you! They blew into the grass.", "Walk over one to pick it up."], all: ["That is all 5 feathers!", "Bring them to RANGER ROSA."], back: ["So soft! Let's build the nest.", "Measure it out to finish."], won: ["The nest is cozy and warm!"] },
+  { item: "BONE", items: "bones", spr: "bone", n: 6, job: ["notes", "sign", "store"], ask: ["Someone buried the dog bones again!", "Can you find 6 bones?"], go: ["Thank you! Look in the grass.", "Walk over one to dig it up."], all: ["That is all 6 bones!", "Bring them to RANGER ROSA."], back: ["Good digging! Let's fill the bone jar.", "Label it to finish."], won: ["The bone jar is full!"] },
 ];
 
 /* ---------- adventure themes: everything that differs between the two kids ---------- */
@@ -1613,6 +1632,9 @@ const ADV = {
       care: (e, c) => [`${e.name} ${c.ask}`, c.todo], careWin: (e, type) => [`${e.name} ${ADV_CARE[type].won}`, `+4 ${kid.coin}`],
       careCall: (e, c) => [`A call from home: ${e.name} ${c.ask}`, "It is waiting by the Rescue Center door."], careWhere: (e) => `${e.name} is waiting by the Rescue Center door.`,
       atHome: (e) => [`${e.name} is happy at home! ♥`], homeWin: (e) => [ADV_WISH[e.id].won, `+5 ${kid.coin}`],
+      star: ["A wishing star fell right here!", "Get one job right to make a wish."], starName: "WISHING STAR", starWin: () => ["Your wish is on its way! ★", `+3 ${kid.coin}`],
+      sideTip: ["New! Side quests are all over the valley.", "Walk onto a ★ star, or find a yellow ! mark.", "RANGER ROSA always has an errand. MENU lists them all."], errandMore: ["Come back soon. I have another errand!"],
+      sideErrand: "RANGER ROSA has an errand for you.", sideLeft: (d, got) => `Errand: ${got} of ${d.n} ${d.items} found.`, sideStars: (n) => `${n} wishing star${n > 1 ? "s are" : " is"} out there. Walk onto one!`, sideNone: "No side quests right now. Rescue someone!",
       errandAsk: "Help with this errand?", errandLeft: (d, got) => [`You have ${got} of ${d.n} ${d.items}.`, "Keep looking! They are in the grass."],
       abort: (e) => [`You stepped back. The ${e.name || "box"} is still waiting.`],
       win: (e, pay, left) => { const l = [`${e.name} trusts you now! ♥`, `${e.name} was rescued! +${pay} ${kid.coin}`, e.final ? "You rescued EVERY animal this round!" : `${e.name} will walk with you. The others wait at the Rescue Center.`]; if (e.final) l.push("Read the RESCUE BOARD at home for new calls."); else if (!left) l.push("Everyone is safe but one... look for STAR GLADE in CLOVER HILLS."); return l; },
@@ -1646,6 +1668,9 @@ const ADV = {
       care: () => ["This shard lost its shine.", "Do your quests to polish it."], careWin: () => ["It is shiny again!", `+4 ${kid.coin}`],
       careCall: () => ["A shard at home lost its shine!", "It is waiting by your house."], careWhere: () => "A shard is waiting by your house.",
       atHome: () => ["This shard is happy here."], homeWin: (e) => [LUCA_WISH[e.id].won, `+5 ${kid.coin}`],
+      star: ["You found a gold star!", "Do one quest to keep it."], starName: "GOLD STAR", starWin: () => ["The gold star is yours!", `+3 ${kid.coin}`],
+      sideTip: ["Gold stars and Miner Max have more quests for you!"], errandMore: ["Come back! I have another job."],
+      sideErrand: "Miner Max has a job for you.", sideLeft: () => "Keep looking! They are on the ground.", sideStars: () => "Gold stars are hiding. Go find them!", sideNone: "No more side quests right now.",
       errandAsk: "Will you help Miner Max?", errandLeft: () => ["Keep looking! They are on the ground."],
       abort: () => ["You stepped back. It is still waiting."],
       win: (e, pay, left) => e.final ? ["You woke the Great Crystal!", "You win! The whole cave is glowing.", `+${pay} ${kid.coin}`, "Read the board by your house to play again."] : [e.won, `+${pay} ${kid.coin}`, "It will float along with you."].concat(left ? [] : ["You have every shard! Now find the Great Crystal."]),
@@ -1669,7 +1694,7 @@ function advBake(rows, swap, flip) {
   return c;
 }
 /* sprites and tiles, drawn once per theme */
-function advArt() { if (!ART[kidId]) ART[kidId] = TH.art(); AIMG = ART[kidId].img; ATILE = ART[kidId].tile; }
+function advArt() { if (!ART[kidId]) { const a = ART[kidId] = TH.art(); a.img.star = advBake(ADV_SPR.star); a.img.quest = advBake(ADV_SPR.bang, { w: "#ffd94a", r: "#2b1b3d" }); /* yellow ! = a side quest */ } AIMG = ART[kidId].img; ATILE = ART[kidId].tile; }
 function artCamila() {
   const AIMG = {}; for (const [k, rows] of Object.entries(ADV_SPR)) AIMG[k] = advBake(rows);
   for (const k of ["left0", "left1"]) AIMG[k.replace("left", "right")] = advBake(ADV_SPR[k], null, true);
@@ -1723,7 +1748,7 @@ const advAnimals = () => advEnts.filter(e => e.kind === "animal");
 const advLeft = () => advAnimals().filter(e => !e.final && !S.quest.done[e.id]).length;
 const advRescued = () => advAnimals().filter(e => S.quest.done[e.id]).length;
 function advDial() { return (S.adv = S.adv || { dial: 2 }).dial; } /* 1-5, follows how her rescues are going; see encDial */
-function advQ() { const q = S.quest; q.pos = q.pos || {}; q.part = q.part || {}; q.home = q.home || {}; return q; }
+function advQ() { const q = S.quest; q.pos = q.pos || {}; q.part = q.part || {}; q.home = q.home || {}; q.stars = q.stars || []; if (q.errand && q.errand.done) { q.errand = null; q.erN = (q.erN || 0) + 1; } /* a save from when there was one errand a round */ return q; }
 function advNeed(e) { return TH.need(e, advDial()); }
 function advQuest() {
   if (advFor !== kidId) { advBuild(); advFor = kidId; }
@@ -1753,7 +1778,7 @@ function advOpen(title) {
   $("#gb").className = "gb" + (TH.cls ? " " + TH.cls : ""); $("#gbname").textContent = TH.name; $("#gbt1").textContent = TH.title[0]; $("#gbt2").textContent = TH.title[1]; $("#gbdlg").hidden = true; $("#gbmenu").hidden = true; $("#gbban").hidden = true; $("#gbtitle").hidden = !Q.title; $("#gbc").height = 144;
   advHud(); advSize(); const tok = ++advTok;
   requestAnimationFrame(function frame(ts) { if (tok !== advTok || !Q || !Q.running) return; const dt = Math.max(0, Math.min(50, ts - Q.last)); Q.last = ts; Q.clock += dt; advUpdate(dt); advDraw(); requestAnimationFrame(frame); });
-  if (!Q.title) advIntro();
+  advStars(); if (!Q.title) advIntro();
 }
 function advKeep() { if (Q && S && S.quest) { S.quest.x = Q.x; S.quest.y = Q.y; S.quest.dir = Q.dir; } }
 function advHide() { if (!Q || !Q.running) return; if (Q.enc) encEnd(); advKeep(); Q.running = false; Q.held = []; advTok++; if (kidId) save(); }
@@ -1761,7 +1786,7 @@ function advHud() { const er = S && S.quest && S.quest.errand, d = er && !er.don
 function advBanner(text) { const b = $("#gbban"); b.textContent = text; b.hidden = false; Q.banner = 1800; }
 function advSize() { const gb = $("#gb"); if (!gb || $("#quest").hidden) return; const availW = gb.clientWidth - 28 - 20, availH = Math.max(216, innerHeight - 330) * 160 / 144; const w = Math.max(160, Math.floor(Math.min(availW, availH) / 80) * 80); $("#gbscreen").style.width = (w + 20) + "px"; }
 addEventListener("resize", advSize);
-function advIntro() { const q = S.quest; if (q.met) return; q.met = true; advSay(TH.t.intro()); }
+function advIntro() { const q = S.quest, t = TH.t; let lines = []; if (!q.met) { q.met = true; lines = lines.concat(t.intro()); } if (t.sideTip && !S.sideTip) { S.sideTip = 1; lines = lines.concat(t.sideTip); } /* told once, also to a player who is mid-week */ if (lines.length) { save(); advSay(lines); } }
 
 /* ----- input ----- */
 function advKey(k, down) {
@@ -1844,8 +1869,8 @@ function advArrive() { const p = Q.path; Q.path = null; if (p.face) { Q.dir = p.
 function advB() { if (Q.title || Q.wipe) return; if (Q.menu) return menuClose(); if (Q.dlg) return dlgNext(); if (!Q.mv) advWhere(); }
 function advMenu() {
   if (Q.title) return advA(); if (Q.wipe || Q.dlg) return; if (Q.menu) return menuClose();
-  chip("menu"); advChoose("", ["KEEP PLAYING", "WHERE NEXT?", TH.home, S.advMute ? "SOUND: OFF" : "SOUND: ON", "SWITCH PLAYER"], (i) => {
-    if (i === 1) advWhere(); else if (i === 2) renderLobby(); else if (i === 3) { S.advMute = !S.advMute; save(); chip("ok"); advMenu(); } else if (i === 4) { advHide(); try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); } });
+  chip("menu"); advChoose("", ["KEEP PLAYING", "WHERE NEXT?", "SIDE QUESTS", TH.home, S.advMute ? "SOUND: OFF" : "SOUND: ON", "SWITCH PLAYER"], (i) => {
+    if (i === 1) advWhere(); else if (i === 2) advSide(); else if (i === 3) renderLobby(); else if (i === 4) { S.advMute = !S.advMute; save(); chip("ok"); advMenu(); } else if (i === 5) { advHide(); try { localStorage.removeItem("wq-last"); } catch (e) {} renderPick(); } });
 }
 /* ----- talk boxes and menus (DOM over the canvas, so the text stays sharp) ----- */
 function advSay(lines, cb) { Q.dlg = { lines: [].concat(lines), i: 0, n: 0, acc: 0, cb }; Q.held = []; Q.path = null; dlgDraw(); advVoice(Q.dlg.lines[0]); }
@@ -1862,7 +1887,7 @@ function advSign(x, y) {
   const q = S.quest, t = TH.t, all = advAnimals().length, n = advRescued();
   if (n < all) return advSay(t.board(q, n, all));
   advSay(t.boardDone, () => advChoose(t.boardAsk, ["YES", "NOT NOW"], (i) => { if (i !== 0) return;
-    S.quest = Object.assign(q, { round: q.round + 1, done: {}, order: [], follow: null, pos: {}, part: {}, home: {}, care: null, errand: null, trail: null }); S.rounds = (S.rounds || 0) + 1; advGates(); save(); advHud(); chip("start");
+    S.quest = Object.assign(q, { round: q.round + 1, done: {}, order: [], follow: null, pos: {}, part: {}, home: {}, care: null, errand: null, erN: 0, trail: null }); S.rounds = (S.rounds || 0) + 1; advGates(); save(); advHud(); chip("start");
     advSay(t.boardNew(q, advNeed({ kind: "animal" }))); }));
 }
 function advWhere() {
@@ -1911,14 +1936,15 @@ function encWin() {
   const E = encEnd(), e = E.e, q = advQ(), t = TH.t; let lines; encDial(E);
   if (E.care) { q.care = null; S.cares = (S.cares || 0) + 1; addCoins(4); lines = t.careWin(e, E.care); chip("win"); }
   else if (E.home) { q.home[e.id] = 1; q.follow = null; q.pos[e.id] = E.home; addCoins(5); lines = t.homeWin(e); chip("win"); confetti(60); }
-  else if (E.errand) { q.errand.done = 1; addCoins(8); lines = E.errand.won.concat(`+8 ${kid.coin}`); chip("win"); confetti(60); }
+  else if (E.errand) { q.errand = null; q.erN = (q.erN || 0) + 1; addCoins(8); lines = E.errand.won.concat(`+8 ${kid.coin}`, advErrK() >= 0 && t.errandMore ? t.errandMore : []); chip("win"); confetti(60); }
+  else if (E.star) { q.stars = q.stars.filter(p => !(p[0] === E.star[0] && p[1] === E.star[1])); S.stars = (S.stars || 0) + 1; addCoins(3); lines = t.starWin(); chip("win"); confetti(40); }
   else { q.done[e.id] = 1;
     if (e.kind === "animal") { delete q.part[e.id]; delete q.pos[e.id]; if (q.trail && q.trail.id === e.id) q.trail = null;
       q.order.push(e.id); q.follow = e.id; Q.fol = { x: Q.x, y: Q.y, fx: Q.x, fy: Q.y }; S.rescues = (S.rescues || 0) + 1; const pay = (e.final ? 20 : 5) + (E.brave ? 3 : 0); addCoins(pay); lines = t.win(e, pay, advLeft()).concat(advAfter(e)); }
     else if (e.kind === "chest") { addCoins(3); lines = t.chestWin(); }
     else { advGates(); addCoins(5); lines = t.gateWin(e); }
     chip(e.kind === "animal" ? "win" : "open"); if (e.kind === "animal") confetti(e.final ? 160 : 60); }
-  advKeep(); save(); advHud(); advSay(lines);
+  advStars(); advKeep(); save(); advHud(); advSay(lines);
 }
 
 /* ----- zone of proximal development, at the level of the adventure -----
@@ -1950,7 +1976,7 @@ function advStyle(e) {
 /* ----- runaways, care calls, wishes, errands ----- */
 function advBfs(sx, sy, block) { const dist = new Map([[sx + "," + sy, 0]]), par = {}, qu = [[sx, sy]]; while (qu.length) { const [x, y] = qu.shift(); for (const [dx, dy] of Object.values(DIRS)) { const nx = x + dx, ny = y + dy, k = nx + "," + ny; if (dist.has(k) || TH.solid.includes(advTile(nx, ny)) || block(nx, ny)) continue; dist.set(k, dist.get(x + "," + y) + 1); par[k] = [x, y]; qu.push([nx, ny]); } } return { dist, par }; }
 const advXY = (k) => k.split(",").map(Number);
-function advTaken(x, y) { const q = S.quest, er = q.errand; if (x === advStart.x && y === advStart.y) return true; if (TH.careAt && x === TH.careAt[0] && y === TH.careAt[1]) return true; if (TH.wish && Object.values(TH.wish).some(w => w.at[0] === x && w.at[1] === y)) return true; return !!(er && !er.done && er.items.some(p => p[0] === x && p[1] === y)); }
+function advTaken(x, y) { const q = S.quest, er = q.errand; if (x === advStart.x && y === advStart.y) return true; if (TH.careAt && x === TH.careAt[0] && y === TH.careAt[1]) return true; if (TH.wish && Object.values(TH.wish).some(w => w.at[0] === x && w.at[1] === y)) return true; if (q.stars && q.stars.some(p => p[0] === x && p[1] === y)) return true; return !!(er && !er.done && er.items.some(p => p[0] === x && p[1] === y)); }
 /* a spot a few steps away for a spooked animal: open ground she can reach, where it will not wall anything off */
 function advFlee(e) {
   const from = advPos(e), ent = (x, y) => { const o = advEntAt(x, y); return !!o && o !== e; };
@@ -1967,25 +1993,45 @@ function encRun() {
 /* what a rescue leads to next: a walk home for a wild animal, or a call from one already at the Rescue Center */
 function advAfter(e) {
   const q = S.quest, w = TH.wish && TH.wish[e.id]; if (w && !e.final) return w.ask;
-  if (!TH.cares || e.final || q.care || q.order.length < 2 || Math.random() > .6 || (Q.x === TH.careAt[0] && Q.y === TH.careAt[1])) return [];
+  if (!TH.cares || e.final || q.care || q.order.length < 2 || Math.random() > .85 || (Q.x === TH.careAt[0] && Q.y === TH.careAt[1])) return [];
   const pool = q.order.filter(id => id !== e.id && !q.home[id]); if (!pool.length) return [];
   const keys = Object.keys(TH.cares), job = zpdPick(keys.map(k => TH.cares[k].job)), type = keys.find(k => TH.cares[k].job === job), who = advEnts.find(x => x.id === pick(pool));
   q.care = { id: who.id, type }; return TH.t.careCall(who, TH.cares[type]);
 }
 function advSpots(n) { const { dist } = advBfs(Q.x, Q.y, (x, y) => !!advEntAt(x, y)); return shuffle([...dist.keys()].map(advXY).filter(([x, y]) => TH.open.includes(advTile(x, y)) && Math.abs(x - Q.x) + Math.abs(y - Q.y) > 3 && !advTaken(x, y))).slice(0, n); }
-const advNpcMark = () => { const q = S.quest, er = q.errand; return !!TH.errands && advRescued() > 0 && (!er || (!er.done && er.got >= TH.errands[er.k].n)); };
+/* errands come one after another, from the first minute: each round starts on a different one and runs through them all */
+const advErrK = () => { const q = S.quest, n = TH.errands ? TH.errands.length : 0; return (q.erN || 0) < n ? (q.round - 1 + (q.erN || 0)) % n : -1; };
+const advNpcMark = () => { const er = S.quest.errand; return !!TH.errands && (er ? er.got >= TH.errands[er.k].n : advErrK() >= 0); };
 function advNpc(e) {
   const q = advQ(), t = TH.t, er = q.errand;
-  if (!TH.errands || !advRescued() || (er && er.done)) return advSay(t.npc(advLeft()));
-  if (!er) { const k = (q.round - 1) % TH.errands.length, d = TH.errands[k], spots = advSpots(d.n); if (spots.length < d.n) return advSay(t.npc(advLeft()));
+  if (!TH.errands || (!er && advErrK() < 0)) return advSay(t.npc(advLeft()));
+  if (!er) { const k = advErrK(), d = TH.errands[k], spots = advSpots(d.n); if (spots.length < d.n) return advSay(t.npc(advLeft()));
     return advSay(d.ask, () => advChoose(t.errandAsk, ["YES", "NOT NOW"], (i) => { if (i) return; q.errand = { k, got: 0, items: spots }; save(); advHud(); chip("start"); advSay(d.go); })); }
   const d = TH.errands[er.k]; if (er.got < d.n) return advSay(t.errandLeft(d, er.got));
   advSay(d.back, () => advWipe(() => encStart(e, { errand: d, job: d.job, need: advDial() >= 4 ? 3 : 2 })));
+}
+/* wishing stars: three are always out on ground she can reach, one of the first near the start. Walking onto one is a one-job side quest. */
+const ADV_STAR = { id: "star", kind: "star" };
+function advStars() {
+  const q = advQ(); if (!TH.t.star || !Q) return;
+  let c = [...advBfs(Q.x, Q.y, (x, y) => !!advEntAt(x, y)).dist].map(([k, d]) => [advXY(k), d]).filter(([[x, y], d]) => d > 3 && TH.open.includes(advTile(x, y)) && !advTaken(x, y));
+  while (q.stars.length < 3 && c.length) { const close = !q.stars.length && !S.stars ? c.filter(([, d]) => d <= 8) : [], [at] = pick(close.length ? close : c); q.stars.push(at); c = c.filter(([o]) => Math.abs(o[0] - at[0]) + Math.abs(o[1] - at[1]) > 5); }
+}
+/* MENU > SIDE QUESTS: everything she could go and do right now */
+function advSide() {
+  const q = advQ(), t = TH.t, er = q.errand, out = [];
+  const wish = q.follow && TH.wish && !q.home[q.follow] && TH.wish[q.follow]; if (wish) out.push(wish.ask[0]);
+  if (q.care) out.push(t.careWhere(advEnts.find(e => e.id === q.care.id)));
+  if (er) { const d = TH.errands[er.k]; out.push(er.got >= d.n ? d.all[1] : t.sideLeft(d, er.got)); } else if (TH.errands && advErrK() >= 0) out.push(t.sideErrand);
+  if (q.stars.length) out.push(t.sideStars(q.stars.length));
+  advSay(out.length ? out : [t.sideNone]);
 }
 /* after every step: pick up an errand item, or notice that the animal walking with her is home */
 function advStep() {
   const q = advQ(), er = q.errand;
   if (er && !er.done) { const i = er.items.findIndex(p => p[0] === Q.x && p[1] === Q.y); if (i >= 0) { const d = TH.errands[er.k]; er.items.splice(i, 1); er.got++; chip("heart"); advHud(); save(); if (TH.voice) sayLead = "n_" + er.got; /* he hears the count for each one he picks up */ if (er.got >= d.n) { Q.held = []; advSay(d.all); } else { advBanner(`${d.item} ${er.got} OF ${d.n}`); if (TH.voice) say([]); } return; } }
+  const star = q.stars.find(p => p[0] === Q.x && p[1] === Q.y);
+  if (star) { Q.held = []; return advSay(TH.t.star, () => advWipe(() => encStart(Object.assign({ name: TH.t.starName }, ADV_STAR), { star, job: zpdJobs(1), need: 1 }))); }
   const w = q.follow && TH.wish && !q.home[q.follow] && TH.wish[q.follow];
   if (w && Math.abs(Q.x - w.at[0]) + Math.abs(Q.y - w.at[1]) === 1 && !advEntAt(w.at[0], w.at[1])) { const e = advEnts.find(x => x.id === q.follow); Q.held = []; advSay(w.here, () => advWipe(() => encStart(e, { home: w.at, job: w.job, need: 1 }))); }
 }
@@ -2023,11 +2069,12 @@ function advDraw() {
   if (q.trail && TH.trail) { g.fillStyle = TH.trail; q.trail.pts.forEach(([x, y], i) => { const ox = x * 16 - cx + 7, oy = y * 16 - cy + 7, big = (bob + i) % 2; g.fillRect(ox, oy - (big ? 2 : 1), 1, big ? 5 : 3); g.fillRect(ox - (big ? 2 : 1), oy, big ? 5 : 3, 1); }); } /* sparkles where a shard rolled */
   else if (q.trail) { g.fillStyle = "rgba(90,50,24,.6)"; q.trail.pts.forEach(([x, y], i) => { const ox = x * 16 - cx + (i % 2 ? 4 : 9), oy = y * 16 - cy + 7; g.fillRect(ox, oy, 3, 3); g.fillRect(ox - 1, oy - 2, 1, 1); g.fillRect(ox + 1, oy - 3, 1, 1); g.fillRect(ox + 3, oy - 2, 1, 1); }); }
   if (er && !er.done) for (const p of er.items) list.push({ y: p[1] * 16, x: p[0] * 16 + 4, img: AIMG[TH.errands[er.k].spr], oy: 5 - bob });
+  for (const p of q.stars || []) list.push({ y: p[1] * 16 - 1, x: p[0] * 16, img: AIMG.star, oy: -1 - Math.round(Math.abs(Math.sin(Q.clock / 300 + p[0])) * 3) });
   const wish = q.follow && TH.wish && !(q.home && q.home[q.follow]) && TH.wish[q.follow]; if (wish) list.push({ y: wish.at[1] * 16, x: wish.at[0] * 16 + 4, img: AIMG.spark, oy: 3 + bob });
   for (const e of advEnts) { if (e.kind === "gate") { if (!q.done[e.id]) list.push({ y: e.y * 16 - 100, bang: [e.x * 16 + 5, e.y * 16 - 7] }); continue; }
     const p = advPos(e); if (!p) continue; const done = !!q.done[e.id];
     const img = e.kind === "npc" ? AIMG.npc : e.kind === "chest" ? (done ? AIMG.chestOpen : AIMG.chest) : AIMG[e.id];
-    list.push({ y: p.y * 16, img, x: p.x * 16, oy: e.kind === "animal" && !done && Math.abs(p.x - Q.x) + Math.abs(p.y - Q.y) <= 2 ? -Math.round(Math.abs(Math.sin(Q.clock / 130)) * 3) : e.kind === "animal" && ((bob + e.x) % 2) ? -1 : 0, bang: (e.kind === "npc" ? advNpcMark() : done ? !!(q.care && q.care.id === e.id) : !(e.final && advLeft())) ? [p.x * 16 + 5, p.y * 16 - 8] : null, heart: done }); }
+    list.push({ y: p.y * 16, img, x: p.x * 16, oy: e.kind === "animal" && !done && Math.abs(p.x - Q.x) + Math.abs(p.y - Q.y) <= 2 ? -Math.round(Math.abs(Math.sin(Q.clock / 130)) * 3) : e.kind === "animal" && ((bob + e.x) % 2) ? -1 : 0, bang: (e.kind === "npc" ? advNpcMark() : done ? !!(q.care && q.care.id === e.id) : !(e.final && advLeft())) ? [p.x * 16 + 5, p.y * 16 - 8] : null, side: e.kind === "npc" || done }); }
   if (q.follow) { const f = Q.fol; list.push({ y: (Q.mv ? lerp(f.fy, f.y) : f.y) * 16 - 1, x: (Q.mv ? lerp(f.fx, f.x) : f.x) * 16, img: AIMG[q.follow], oy: (Q.mv && t < .5 ? -2 : 0) + advHop(130) }); }
   const walk = Q.mv ? (Q.steps % 2 ? (t < .5 ? 1 : 0) : (t < .5 ? 2 : 0)) : 0, side = Q.dir === "left" || Q.dir === "right";
   const hop = advHop(0); list.push({ y: py, x: px, img: AIMG[Q.dir + (side ? Math.min(1, walk) : walk)], oy: hop + (fast && t < .5 ? -1 : 0) });
@@ -2036,7 +2083,7 @@ function advDraw() {
     for (const [x, y, w, hh] of [[l, u, 3, 1], [l, u, 1, 3], [r - 2, u, 3, 1], [r, u, 1, 3], [l, d, 3, 1], [l, d - 2, 1, 3], [r - 2, d, 3, 1], [r, d - 2, 1, 3]]) g.fillRect(x, y, w, hh); }
   list.sort((a, b) => a.y - b.y);
   for (const d of list) if (d.img) g.drawImage(d.img, Math.round(d.x - cx), Math.round(d.y - cy + (d.oy || 0)));
-  for (const d of list) if (d.bang) g.drawImage(d.heart ? AIMG.heart : AIMG.bang, d.bang[0] - cx - (d.heart ? 1 : 0), d.bang[1] - cy - bob);
+  for (const d of list) if (d.bang) g.drawImage(d.side ? AIMG.quest : AIMG.bang, d.bang[0] - cx, d.bang[1] - cy - bob);
   for (const p of Q.fx) { g.fillStyle = p.col; const s = p.life > 170 ? 2 : 1; g.fillRect(Math.round(p.x - cx), Math.round(p.y - cy), s, s); }
   for (const b of Q.bugs) { const X = Math.round(b.x - cx), Y = Math.round(b.y - cy); if (X < -4 || Y < -4 || X > 164 || Y > 148) continue; const f = Math.floor(Q.clock / 110 + b.ph) % 2;
     if (TH.bugs.glow) { const on = Math.floor(Q.clock / 420 + b.ph) % 3; if (on) { g.globalAlpha = .35; g.fillStyle = b.col; g.fillRect(X - 1, Y, 3, 1); g.fillRect(X, Y - 1, 1, 3); g.globalAlpha = 1; } g.fillStyle = on ? "#ffffff" : b.col; g.fillRect(X, Y, 1, 1); }
@@ -2075,7 +2122,7 @@ $("#itemGrid").onclick = (e) => { const b = e.target.closest(".item"); if (!b) r
 /* ---------- grown-ups ---------- */
 let resetArmed = false;
 function renderGrown() {
-  show("grown"); $("#grownHint").textContent = kidId === "camila" ? "Spelling jobs practice this week's list a different way each: dictation, proofreading, letter order, and the week's phonics pattern. Rescue Math starts at 2nd grade (Level 1) and adapts per job: three first-try answers move up, two problems that end wrong move down. A first wrong answer opens a picture hint (array, place columns, fraction bars, number line); solving after the hint pays half and resets the streak. About 1 in 5 math problems is a stretch from the next level that never costs a level. Levels: 1 = 2nd grade, 2 = 3rd grade, 3 = solid 3rd grade, 4 = 4th grade. Pet Rescue Adventure is the same work in a different wrapper: she walks a map, and every lost animal, locked box and blocked path runs these same jobs at her current levels until she has earned its hearts. Only right answers earn hearts. A challenge dial (1 to 5, now " + ((S.adv || {}).dial || 2) + ") follows her: a rescue done mostly on the first try turns it up (more hearts per animal, from 2 up to 5; shy and runaway animals; and an optional BRAVE way in with jobs one level above hers), and a rescue where two jobs end wrong turns it down and brings Ranger Rosa in with easier jobs for the rest of it. Checkups and errands lean toward the jobs she finds hardest. Besides rescues there are care calls from animals already home, walks home for wild animals, and Ranger Rosa's errands. The map resets with each new weekly list." : "Each quest practices sight-word recognition a different way: word-to-meaning, letter order, letter identity, visual memory, sorting, speed recognition, sentence order, and reading aloud. Two wrong taps end a word with no pay, so guessing through every option never works. Three ZPD layers: per-quest levels, bonus words at level 3, and missed words returning more often. Minecraft Math is four tap-only number-sense quests (counting, more and fewer, putting together and taking away, number order) that start with numbers to 5 and climb to 20 on the same three-in-a-row rule; a first wrong answer shows the pictures numbered and counts them out loud. Every problem is a block in the mine: a right answer lets him smash it for building blocks (two on the first try, one after a miss, none when the word ends wrong). He spends blocks in his world, crafts pickaxes that find rarer ore, and fills build orders that count each block out loud as he places it. Crystal Quest is the same work on a cave map, and a challenge dial (1 to 5, now " + ((S.adv || {}).dial || 2) + ") follows how his shards go: one dug out mostly on the first try turns it up (more quests per shard, up to 4), and one where two quests end wrong turns it down and brings Miner Max in with easier quests. From dial 2 some shards are rainbow (every quest a different kind, leaning to the ones he finds hardest) or wiggly (it rolls away halfway and he follows the sparkles; his hearts are kept). Side quests: Miner Max asks him to find 3 torches, 4 gold nuggets or 5 mushrooms (one errand per quest, counted out loud as he picks each one up), a shard at home sometimes loses its shine and needs polishing, and the red and green shards ask to be walked to a special spot. Each ends with his normal quests. From dial 3 some are slippery (a quest that ends wrong slips it back one heart, until Miner Max steps in) and he is offered a harder way in for more emeralds.";
+  show("grown"); $("#grownHint").textContent = kidId === "camila" ? "Spelling jobs practice this week's list a different way each: dictation, proofreading, letter order, and the week's phonics pattern. Rescue Math starts at 2nd grade (Level 1) and adapts per job: three first-try answers move up, two problems that end wrong move down. A first wrong answer opens a picture hint (array, place columns, fraction bars, number line); solving after the hint pays half and resets the streak. About 1 in 5 math problems is a stretch from the next level that never costs a level. Levels: 1 = 2nd grade, 2 = 3rd grade, 3 = solid 3rd grade, 4 = 4th grade. Pet Rescue Adventure is the same work in a different wrapper: she walks a map, and every lost animal, locked box and blocked path runs these same jobs at her current levels until she has earned its hearts. Only right answers earn hearts. A challenge dial (1 to 5, now " + ((S.adv || {}).dial || 2) + ") follows her: a rescue done mostly on the first try turns it up (more hearts per animal, from 2 up to 5; shy and runaway animals; and an optional BRAVE way in with jobs one level above hers), and a rescue where two jobs end wrong turns it down and brings Ranger Rosa in with easier jobs for the rest of it. Checkups and errands lean toward the jobs she finds hardest. Besides rescues there are care calls from animals already home, walks home for wild animals, Ranger Rosa's errands (six of them, one after another, from the start of each round) and wishing stars (three are always out on the map; walking onto one is a single job picked from the ones she finds hardest). A yellow ! marks a side quest, and MENU > SIDE QUESTS lists what is open. The map resets with each new weekly list." : "Each quest practices sight-word recognition a different way: word-to-meaning, letter order, letter identity, visual memory, sorting, speed recognition, sentence order, and reading aloud. Two wrong taps end a word with no pay, so guessing through every option never works. Three ZPD layers: per-quest levels, bonus words at level 3, and missed words returning more often. Minecraft Math is four tap-only number-sense quests (counting, more and fewer, putting together and taking away, number order) that start with numbers to 5 and climb to 20 on the same three-in-a-row rule; a first wrong answer shows the pictures numbered and counts them out loud. Every problem is a block in the mine: a right answer lets him smash it for building blocks (two on the first try, one after a miss, none when the word ends wrong). He spends blocks in his world, crafts pickaxes that find rarer ore, and fills build orders that count each block out loud as he places it. Crystal Quest is the same work on a cave map, and a challenge dial (1 to 5, now " + ((S.adv || {}).dial || 2) + ") follows how his shards go: one dug out mostly on the first try turns it up (more quests per shard, up to 4), and one where two quests end wrong turns it down and brings Miner Max in with easier quests. From dial 2 some shards are rainbow (every quest a different kind, leaning to the ones he finds hardest) or wiggly (it rolls away halfway and he follows the sparkles; his hearts are kept). Side quests: Miner Max always has an errand, six in a row (find 3 torches, 2 apples, 4 gold nuggets, 5 mushrooms, 6 diamonds, 7 pieces of coal, each counted out loud as he picks it up), three gold stars are always out on the map (walking onto one is a single quest), a shard at home sometimes loses its shine and needs polishing, and the red and green shards ask to be walked to a special spot. Each ends with his normal quests. From dial 3 some are slippery (a quest that ends wrong slips it back one heart, until Miner Max steps in) and he is offered a harder way in for more emeralds.";
   $("#statTable").innerHTML = `<tr><th>Job</th><th>Level</th><th>Best</th><th>Done</th><th>First-try %</th></tr>` + kid.rooms.concat(kid.mathRooms || []).map(r => { const L = lv(r.id); return `<tr><td>${r.icon} ${r.name}</td><td>${NOLEVEL[r.id] ? "–" : L.level + " / " + MAX_LEVEL + (MATH[r.id] ? ` (${grades()[L.level - 1]})` : "")}</td><td>${NOLEVEL[r.id] ? "–" : L.best}</td><td>${L.attempts}</td><td>${L.attempts ? Math.round(L.correct / L.attempts * 100) + "%" : "–"}</td></tr>`; }).join("") + `<tr><td><b>Words seen right at least once</b></td><td colspan="4">${Object.keys(S.mastered).length} of ${WORDS.length + (kid.bonus ? kid.bonus.length : 0)}</td></tr>`;
   $("#resetMsg").textContent = ""; $("#resetBtn").textContent = "Reset this player"; resetArmed = false; renderSync();
 }
